@@ -7,6 +7,15 @@ predicted to help enough to merit review. The console is a read-only view over
 precomputed outputs. Synthetic metrics are demonstrations, not real-world
 accuracy claims.
 
+> **What this prototype does and does not show**
+>
+> - It has not been validated on real dealer data.
+> - Fix recommendations are not causal claims.
+> - The slide's header gaps are not reproduced.
+> - Cox slightly outperforms RSF on this Weibull-generated data and is used as
+>   a cross-check.
+> - The autoencoder backup was not built.
+
 ## Architecture
 
 ```text
@@ -73,48 +82,11 @@ The pipeline records stage timings and output SHA-256 hashes in
 
 ## Results (synthetic)
 
-### One standard seed-42 run
+### Headline results: five-seed aggregate
 
-The following values all come from the same standard run (`seed=42`, `n=6,000`),
-written on 2026-12-01. The stage timings and output hashes are recorded in
-[`docs/PIPELINE_RUN.md`](./docs/PIPELINE_RUN.md); the console bundle manifest is
-[`data/console/manifest.json`](./data/console/manifest.json). Inventory SHA-256:
-`ad12016beb2f51ead504043a4ad60bbe88c010d7962f3c92b0c75c4c052c8b6f`.
-
-| Metric | Seed-42 result |
-|---|---:|
-| Held-out RSF IPCW C-index / IBS | 0.690 / 0.173 |
-| Held-out Cox IPCW C-index / IBS | 0.707 / 0.164 |
-| OOF unsold / flagged units | 2,377 / 186 (7.82%) |
-| OOF stall precision / recall | 72.04% / 63.51% |
-| Fix decisions: QUEUE_FIX / QUEUE_FIX_AND_REVIEW / REVIEW | 91 / 8 / 87 |
-| QUEUE_FIX false-comfort (post-hoc) | 35.16% |
-| Combined queued false-comfort (post-hoc) | 38.38% |
-| Oracle closability recall (post-hoc) | 74.23% |
-| Region KM-median gap | 12 days (Southwest 71; Northeast 83) |
-| Price-band KM-median gap | 47 days (<= -5%: 59; >= +5%: 106) |
-
-These are synthetic measurements, not real-world performance claims. Earlier
-Phase 5 console outputs reported 196 flags and a 49-day price-band gap; those
-figures are superseded by this refit. The previous raw inventory/model artifacts
-were overwritten and there is no prior Git snapshot to compare. Removing the
-ground-truth fair-price correlation from the training module changed an
-evaluation-only metric, not model inputs. The recorded standard pipeline did
-regenerate the seed-42 inventory and refit/re-tune the models, so the current
-outputs are a new run; a matching seed alone does not establish that the old
-generator bytes and model configuration were identical. The flagged count
-depends on the regenerated OOF fair-value and survival predictions. The
-price-band gap also uses cross-fitted fair-value `price_position` from
-[`crossfit.py`](./src/detect/crossfit.py), so
-refitting that model can move units between price bands; the raw inventory
-seed alone does not freeze that calculation.
-
-### Five-seed robustness (separate runs)
-
-This table is a summary across seeds 11, 22, 33, 44, and 55; it is deliberately
-kept separate from the single seed-42 run above. Values are mean ± sample
-standard deviation, followed by the observed min–max range. Full results and
-the decision gate are in [`docs/SEED_ROBUSTNESS.md`](./docs/SEED_ROBUSTNESS.md).
+This is the headline results table; values are mean ± sample standard
+deviation across seeds 11, 22, 33, 44, and 55. Full results and the decision
+gate are in [`docs/SEED_ROBUSTNESS.md`](./docs/SEED_ROBUSTNESS.md).
 
 | Metric | Mean ± SD | Min–max |
 |---|---:|---:|
@@ -143,7 +115,45 @@ Across the five seeds, Cox had a higher mean IPCW C-index and lower mean IBS
 than RSF; RSF remains the configured model, so this is a reason to review model
 selection rather than to claim RSF superiority.
 
-## What this does not show
+### One run: seed 42 (not the headline result)
+
+The following values all come from the same standard run (`seed=42`, `n=6,000`),
+written on 2026-12-01. Stage timings and output hashes are in
+[`docs/PIPELINE_RUN.md`](./docs/PIPELINE_RUN.md); the console bundle manifest is
+[`data/console/manifest.json`](./data/console/manifest.json). Inventory SHA-256:
+`ad12016beb2f51ead504043a4ad60bbe88c010d7962f3c92b0c75c4c052c8b6f`.
+
+| Metric | Seed-42 result |
+|---|---:|
+| Held-out RSF IPCW C-index / IBS | 0.690 / 0.173 |
+| Held-out Cox IPCW C-index / IBS | 0.707 / 0.164 |
+| OOF unsold / flagged units | 2,377 / 186 (7.82%) |
+| OOF stall precision / recall | 72.04% / 63.51% |
+| Fix decisions: QUEUE_FIX / QUEUE_FIX_AND_REVIEW / REVIEW | 91 / 8 / 87 |
+| QUEUE_FIX false-comfort (post-hoc) | 35.16% |
+| Combined queued false-comfort (post-hoc) | 38.38% |
+| Oracle closability recall (post-hoc) | 74.23% |
+| Region KM-median gap | 12 days (Southwest 71; Northeast 83) |
+| Price-band KM-median gap | 47 days (<= -5%: 59; >= +5%: 106) |
+
+Seed-42 numbers changed slightly between two full regenerations (196 vs 186 flagged units); the cause was not isolated because earlier artifacts were overwritten. Headline claims use the five-seed aggregate.
+The 196 figure is from the earlier overwritten run; 186 is the current standard
+seed-42 run above.
+
+These are synthetic measurements, not real-world performance claims. Earlier
+Phase 5 console outputs also reported a 49-day price-band gap; that figure is
+superseded by this refit. Removing the ground-truth fair-price correlation from
+the training module changed an evaluation-only metric, not model inputs. The
+recorded standard pipeline regenerated the seed-42 inventory and refit/re-tuned
+the models, so the current outputs are a new run; a matching seed alone does
+not establish that the old generator bytes and model configuration were
+identical. The flagged count depends on regenerated OOF fair-value and survival
+predictions. The price-band gap also uses cross-fitted fair-value
+`price_position` from [`crossfit.py`](./src/detect/crossfit.py), so refitting
+that model can move units between price bands; the raw inventory seed alone
+does not freeze that calculation.
+
+## Additional limitations and implementation notes
 
 - No real dealer data or real-world outcome validation.
 - The slide's dealer-to-dealer and price-band header values are not reproduced;
@@ -183,6 +193,7 @@ selection rather than to claim RSF superiority.
 
 - [Data contract](./docs/DATA_CONTRACT.md)
 - [Slide claim audit](./docs/SLIDE_CLAIM_AUDIT.md)
+- [Number consistency audit](./docs/NUMBER_AUDIT.md)
 - [Temporal backtest protocol and results](./docs/BACKTEST.md)
 - [Real-data adapter](./docs/REAL_DATA_ADAPTER.md)
 - [Direct dependencies and license metadata](./docs/THIRD_PARTY.md)

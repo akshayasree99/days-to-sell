@@ -185,6 +185,17 @@ def test_app_pages_run_without_exceptions(page: str) -> None:
     assert not app.exception
 
 
+def test_model_health_page_has_calibration_figure() -> None:
+    app = AppTest.from_file(str(DASHBOARD), default_timeout=20).run()
+    app.switch_page("views/model_health.py").run()
+    assert not app.exception
+    assert (ROOT / "docs" / "figures" / "calibration.png").is_file()
+    assert not any(
+        "calibration figure is unavailable" in warning.value.lower()
+        for warning in app.warning
+    )
+
+
 @pytest.mark.parametrize("decision", DECISIONS)
 def test_diagnosis_runs_for_each_decision(decision: str) -> None:
     units = pd.read_parquet(CONSOLE / "units.parquet")

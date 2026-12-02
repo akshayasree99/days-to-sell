@@ -4,7 +4,11 @@ data/raw/
 data/processed/
 data/console/
 models/
-docs/figures/
+docs/figures/*
+!docs/figures/calibration.png
+!docs/figures/survival_examples.png
+!docs/figures/attribution_validation.png
+!docs/figures/bucket_mix.png
 __pycache__/
 .pytest_cache/
 .DS_Store

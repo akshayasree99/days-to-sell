@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ast
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,12 +33,16 @@ def test_required_docs_exist_and_audit_rows_have_evidence():
     required = (
         ROOT / "README.md",
         ROOT / "docs" / "SLIDE_CLAIM_AUDIT.md",
+        ROOT / "docs" / "NUMBER_AUDIT.md",
         ROOT / "docs" / "BACKTEST.md",
         ROOT / "docs" / "REAL_DATA_ADAPTER.md",
         ROOT / "docs" / "THIRD_PARTY.md",
     )
     assert all(path.is_file() for path in required)
     audit = required[1].read_text(encoding="utf-8")
+    assert "## Slide claims" in audit
+    assert "## Project-added items and limitations (not slide claims)" in audit
+    assert audit.count("| claim | status | evidence | note |") == 2
     valid_statuses = {
         "Implemented",
         "Implemented differently",
@@ -47,7 +52,7 @@ def test_required_docs_exist_and_audit_rows_have_evidence():
     rows = [
         row
         for row in audit.splitlines()
-        if row.startswith("|") and not row.startswith("| Claim")
+        if row.startswith("|") and not row.startswith("| claim")
         and not row.startswith("|---")
     ]
     assert rows
@@ -56,6 +61,10 @@ def test_required_docs_exist_and_audit_rows_have_evidence():
         assert len(cells) >= 4
         assert cells[1] in valid_statuses
         assert cells[2] and cells[3]
+        evidence_paths = re.findall(r"`([^`]+)`", cells[2])
+        assert evidence_paths, cells[2]
+        for evidence_path in evidence_paths:
+            assert (ROOT / evidence_path).is_file(), evidence_path
 
 
 def test_readme_commands_reference_existing_entry_points():
