@@ -1,0 +1,13 @@
+.venv/
+references/
+data/raw/
+data/processed/
+data/console/
+models/
+docs/figures/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.pkl
+*.joblib
+*.parquet

@@ -1,0 +1,26 @@
+# Map each canonical schema field to its source CSV/Parquet column.
+vin_id: vin
+make: make
+model: model
+trim: trim
+age_months: age_months
+mileage: mileage
+region: region
+season: season
+price_ask: price_ask
+photo_count: photo_count
+angle_coverage: angle_coverage
+photo_quality_score: photo_quality_score
+brightness: brightness
+background_clutter: background_clutter
+missing_specs_count: missing_specs_count
+has_inspection_report: has_inspection_report
+has_warranty_info: has_warranty_info
+spec_completeness_pct: spec_completeness_pct
+avg_daily_views: avg_daily_views
+list_date: list_date
+snapshot_date: snapshot_date
+days_on_lot: days_on_lot
+sold: sold
+# Optional. Include only if available in the source.
+# dealer_id: dealer_id

@@ -1,0 +1,29 @@
+# Slide claim audit
+
+Statuses reflect the code and available synthetic results, not slide intent.
+Synthetic metrics do not validate real-dealer performance or causal effects.
+
+| Claim | Status | Evidence | Note |
+|---|---|---|---|
+| Header: dealer-to-dealer gap 46.9 days versus price-band gap 5.5 days | Not supported by synthetic data | `src/console/network_gaps.py`; `tests/test_real_data_loader.py`; `data/console/network_gaps.json` | The generator has no dealer dimension. Current output measures region-to-region, not dealer-to-dealer, and the synthetic price-band gap differs from the slide. Do not tune the generator to reproduce these values. |
+| DETECT uses an RSF to estimate S_hat(t given x) | Implemented | `src/detect/crossfit.py`; `src/detect/console_curves.py`; `tests/test_detect.py` | Fold-routed RSF survival curves are model estimates. |
+| DETECT trains on sold and right-censored cars | Implemented | `src/common/schema.py`; `src/detect/train.py`; `tests/test_schema_and_data.py` | `sold` is the event and unsold cars are censored at observed snapshot exposure. |
+| DETECT feature set includes vehicle/context and listing attributes | Implemented differently | `src/detect/features.py`; `src/common/schema.py`; `docs/DATA_CONTRACT.md` | `avg_daily_views` is excluded as a mediator, despite the slide feature list. |
+| Stall rule is S_hat(age given x) < 0.25 | Implemented | `src/detect/crossfit.py`; `src/common/config.py`; `tests/test_detect.py` | Applied to current unsold rows; threshold is configured. |
+| Autoencoder backup ranks stalled cars | Not implemented | `docs/BACKTEST.md`; `src/pipeline.py` | Optional MLP evaluation was time-boxed and skipped; it is not in the pipeline and has no measured benefit result. |
+| Metrics displayed include C-index and IBS | Implemented | `src/console/health.py`; `app/views/model_health.py`; `tests/test_console.py` | Aggregated synthetic test metrics only. |
+| EXPLAIN uses a contrastive similar on-time car | Implemented differently | `src/explain/peers.py`; `src/explain/run.py`; `tests/test_explain.py` | Up to five matched peers are selected by vehicle/context rules, with fallbacks; this is not a single guaranteed twin. |
+| Delta_days decomposes into photo, listing, price, and other contributions | Implemented | `src/explain/attribution.py`; `tests/test_explain.py` | Exact four-group coalition values decompose the model contrast. |
+| EXPLAIN uses the SHAP library | Implemented differently | `src/explain/attribution.py`; `docs/THIRD_PARTY.md` | Exact group/nested Shapley calculations are used; SHAP package is not imported. |
+| Photo bucket uses CNN score, angle coverage out of 8, brightness, and background clutter | Implemented differently | `src/explain/photo_score.py`; `src/common/synthetic_data.py`; `docs/DATA_CONTRACT.md` | The quality score is synthetic/PIL heuristic, not a CNN. Angle coverage is bounded to eight; brightness and clutter are synthetic. |
+| Listing bucket includes photo count, missing specs, inspection/warranty, and views | Implemented differently | `src/detect/features.py`; `src/common/config.py`; `docs/DATA_CONTRACT.md` | Photo count, missing specs, inspection/warranty fields are represented; daily views are excluded from the model. |
+| Price bucket uses price position against an XGBoost fair-value benchmark | Implemented | `src/common/fair_value.py`; `src/detect/crossfit.py`; `tests/test_detect.py` | Price position is `(price_ask - price_fair_hat) / price_fair_hat`; ask remains immutable. |
+| FIX uses DiCE to search editable non-price counterfactual features only | Implemented differently | `src/fix/actions.py`; `src/fix/engine.py`; `tests/test_fix.py` | The project uses exact enumeration, not DiCE; it searches only editable non-price features and preserves asking price and price position. |
+| FIX solves minimum action cost subject to predicted time at/below T_normal | Implemented differently | `src/fix/engine.py`; `docs/DATA_CONTRACT.md`; `tests/test_fix.py` | Default target is peer-parity capped at 80 days, with a safety margin and RSF/Cox agreement gate; fixed-T-normal remains a comparison mode. |
+| FIX selects the cheapest non-price fix | Implemented differently | `src/fix/engine.py`; `tests/test_fix.py` | Cheapest selection applies only among actions meeting the pre-registered closure, effort, savings, and agreement rules. |
+| At least five days saved at low effort queues the fix | Implemented differently | `src/fix/engine.py`; `config.yaml`; `tests/test_fix.py` | Five-day savings and low effort are necessary but not sufficient: the full queue also requires RSF/Cox safety agreement; disagreement or partial plans require manager review. |
+| No feasible non-price closure is flagged for manager review | Implemented differently | `src/fix/engine.py`; `tests/test_fix.py` | Review reason codes distinguish effort, savings, model disagreement, and price-led cases. |
+| Trust Gap photo-survey chart is shown | Not implemented | `app/views/model_health.py`; `tests/test_console.py` | There is no survey dataset; the limitation is disclosed instead of recreating a chart. |
+| Effort-to-dollar comparison uses $50 per effort point | Implemented differently | `config.yaml`; `src/fix/benchmark.py`; `docs/DATA_CONTRACT.md` | The $50 value is an ASSUMPTION, not dealership cost data; benchmark is informational only. |
+| Console pages load models or calculate live explanations | Implemented differently | `app/lib.py`; `src/console/export.py`; `tests/test_console.py` | Pages read precomputed parquet/JSON; offline export builds curves and hashes model inputs. No model is loaded by the UI. |
+| Fix recommendations demonstrate causal reductions in days-to-sale | Not supported by synthetic data | `src/fix/validate.py`; `docs/BACKTEST.md` | Post-hoc truth evaluation checks prediction behavior only. An intervention A/B test is required for causal evidence. |

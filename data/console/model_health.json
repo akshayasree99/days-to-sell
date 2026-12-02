@@ -1,0 +1,128 @@
+{
+  "generated_at_utc": "2026-12-01T16:30:13.137512+00:00",
+  "data_label": "Synthetic demonstration data; model estimates, not guarantees.",
+  "validation_split": "held-out test split for survival metrics",
+  "survival_metrics": {
+    "RSF": {
+      "ipcw_c_index": 0.6900491343956435,
+      "integrated_brier_score": 0.1725191346223736,
+      "auc_at_30_60_90": {
+        "30": 0.7106466720904153,
+        "60": 0.7402818838063061,
+        "90": 0.7749649539513117
+      }
+    },
+    "Cox": {
+      "ipcw_c_index": 0.7070006583517526,
+      "integrated_brier_score": 0.16408187247741593,
+      "auc_at_30_60_90": {
+        "30": 0.7231194617295895,
+        "60": 0.7602332612659934,
+        "90": 0.7904260544775713
+      }
+    },
+    "Kaplan-Meier": {
+      "ipcw_c_index": 0.5,
+      "integrated_brier_score": 0.21377597634847673,
+      "auc_at_30_60_90": {
+        "30": 0.5,
+        "60": 0.5,
+        "90": 0.5
+      }
+    }
+  },
+  "oof_stall": {
+    "n_unsold": 2377,
+    "n_flagged": 186,
+    "flag_rate": 0.07824989482541019,
+    "threshold": 0.25,
+    "precision": 0.7204301075268817,
+    "recall": 0.6350710900473934,
+    "f1": 0.6750629722921916,
+    "label_scope": "aggregate synthetic-truth evaluation only"
+  },
+  "fix": {
+    "decision_counts": {
+      "QUEUE_FIX": 91,
+      "QUEUE_FIX_AND_REVIEW": 8,
+      "FLAG_FOR_MANAGER_REVIEW": 87
+    },
+    "reason_counts": {
+      "CLOSING_FIX_WITHIN_BUDGET": 91,
+      "MODELS_DISAGREE": 4,
+      "NO_MODEL_GAP": 87,
+      "PARTIAL_FIX": 4
+    },
+    "false_comfort_queue_fix_only": 0.3516483516483516,
+    "false_comfort_all_queued": 0.38383838383838387,
+    "oracle_closability_recall": 0.7422680412371134,
+    "selected_rsf_to_true_savings_ratio": 0.759120351405034,
+    "candidate_savings_mae_days": 14.958132529273179,
+    "mean_peer_agreement": 0.5559139784946237,
+    "peer_consistency_counts": {
+      "moderate": 111,
+      "low": 75
+    },
+    "high_confidence_explanations": 0,
+    "max_group_additivity_error": 2.842170943040401e-14,
+    "bucket_mix_absolute_share": {
+      "photo": 0.4292193821973775,
+      "listing": 0.23835672570763272,
+      "price": 0.31128254388704524,
+      "other": 0.02114134820794447
+    }
+  },
+  "economics_assumption": {
+    "effort_usd_per_point": 50.0,
+    "is_assumption": true,
+    "comparison_is_informational": true,
+    "mean_queued_effort_points": 2.7135190568499685,
+    "mean_comparable_effort_points": 2.3797076270380204,
+    "mean_fix_cost_usd_at_default": 118.98538135190103,
+    "mean_discount_cost_usd": 1208.5072720959333,
+    "n_queue_plans_with_discount_comparison": 70,
+    "share_fix_cheaper_than_discount_at_default": 1.0,
+    "break_even_usd_per_effort_point_mean": 589.5186702783823,
+    "break_even_usd_per_effort_point_median": 388.1727628408021
+  },
+  "thresholds": {
+    "T_NORMAL_DAYS": 80.0,
+    "stall_survival_threshold": 0.25,
+    "gap_tolerance_days": 2.0,
+    "safety_margin_days": 3.0,
+    "require_cox_agreement": true,
+    "low_effort_max": 6.0
+  },
+  "figures": {
+    "calibration": "docs/figures/calibration.png",
+    "survival_examples": "docs/figures/survival_examples.png",
+    "attribution_validation": "docs/figures/attribution_validation.png",
+    "bucket_mix": "docs/figures/bucket_mix.png"
+  },
+  "assumption_flags": {
+    "synthetic_data_only": true,
+    "per_unit_truth_used": false,
+    "real_world_outcomes_validated": false,
+    "effort_to_dollar_conversion_assumed": true,
+    "price_cut_comparison_is_recommendation": false
+  },
+  "input_sha256": {
+    "inventory": "ad12016beb2f51ead504043a4ad60bbe88c010d7962f3c92b0c75c4c052c8b6f",
+    "stall_flags_oof": "a641e1f26115a16a8d4fe1d09f9f68f7a1bce2190b1ea145158bf3877b2421df",
+    "crossfit_features": "8af3445962f4e39adfaf2b34eb115d1b95a101b36f8f1a6ad24cc72ea1f23e5a",
+    "explanations": "00f4b4388e6eed23bf63ff12b1569feeedc4f5a2ece5ea5f804f1f9920231af7",
+    "fix_plans_parquet": "4dc867e8ccff7d32cd379edb6a11a8c0ac2c27077f0cffdf94fec0eb8cde32b6",
+    "fix_plans_json": "530a13f175302305d6f7378191175786110e2af608dfe41c826870b6a4b7209c",
+    "metrics": "566924d6ae05572f4c024581ccd888dbec3da907080513e64fb8a433e0a89061",
+    "oof_stall_metrics": "48ad947197fac0ff409de628db264867938c6a59e2c1f1871ea1ac9b5bc5aef5",
+    "fix_summary": "a50b9e959034ea818e91242f9e1d2a8dbf2f70b9e1082b7cebd2785359ee57fe",
+    "fix_validation_aggregates": "ebb3b609784f8543aaa41972213f36a61cc1ca392b3d2e76c54c9e12019b7e7c",
+    "fix_benchmark": "373b2bdb100fa780600efd938e8dbcb53ecb0a5be51cfba5e9a05a965eeed739",
+    "folds": "1a05e5b4dbb963278f2a400adddbf9f688e2805edef0b8cf260f6dd9ce707060",
+    "rsf_cox_fold_0": "5959e5f5e30d98f6bdb6cb9af535d47f85d42aee5d4370d3a723cdf51777577e",
+    "rsf_cox_fold_1": "c28b8ce26ea55ed0d2640349b63466a5bccafbe586f800583bc428573448f569",
+    "rsf_cox_fold_2": "1d26de1662a1ea7698456ad31eede592b829fa6c783abb27e4ce9bfbfbb6fb46",
+    "rsf_cox_fold_3": "79d7061d8bc4545dce4a9f0e0ae90543b20a127033900cdfaa1d9d02aed33612",
+    "rsf_cox_fold_4": "f91467cbf9f2d64a4bac9167758c028a7c31bfdbef55edc96ee6d4e7e53f3a4a"
+  }
+}

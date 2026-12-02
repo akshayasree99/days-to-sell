@@ -1,0 +1,168 @@
+{
+  "label": "computed on synthetic data; not the slide's figures",
+  "method": "Kaplan-Meier on days_on_lot with sold as the event and unsold as right-censored; median is first time S(t) <= 0.5.",
+  "dealer_to_dealer": {
+    "gap_days": null,
+    "available": false,
+    "note": "no dealer dimension",
+    "minimum_group_size": 30,
+    "groups": []
+  },
+  "region_to_region": {
+    "gap_days": 12.0,
+    "minimum_group": "Southwest",
+    "maximum_group": "Northeast",
+    "groups": [
+      {
+        "group": "Midwest",
+        "n": 1176,
+        "km_median_days": 82.0
+      },
+      {
+        "group": "Northeast",
+        "n": 1223,
+        "km_median_days": 83.0
+      },
+      {
+        "group": "Southeast",
+        "n": 1220,
+        "km_median_days": 80.0
+      },
+      {
+        "group": "Southwest",
+        "n": 1187,
+        "km_median_days": 71.0
+      },
+      {
+        "group": "West",
+        "n": 1194,
+        "km_median_days": 79.0
+      }
+    ]
+  },
+  "make_model_groups_n_at_least_30": {
+    "gap_days": 15.0,
+    "minimum_group": "Ford / F-150",
+    "maximum_group": "Honda / Civic",
+    "minimum_group_size": 30,
+    "groups": [
+      {
+        "group": "Chevrolet / Equinox",
+        "n": 348,
+        "km_median_days": 83.0
+      },
+      {
+        "group": "Chevrolet / Malibu",
+        "n": 325,
+        "km_median_days": 78.0
+      },
+      {
+        "group": "Chevrolet / Silverado",
+        "n": 320,
+        "km_median_days": 82.0
+      },
+      {
+        "group": "Ford / Escape",
+        "n": 325,
+        "km_median_days": 78.0
+      },
+      {
+        "group": "Ford / F-150",
+        "n": 338,
+        "km_median_days": 74.0
+      },
+      {
+        "group": "Ford / Focus",
+        "n": 335,
+        "km_median_days": 78.0
+      },
+      {
+        "group": "Honda / Accord",
+        "n": 346,
+        "km_median_days": 79.0
+      },
+      {
+        "group": "Honda / CR-V",
+        "n": 317,
+        "km_median_days": 75.0
+      },
+      {
+        "group": "Honda / Civic",
+        "n": 350,
+        "km_median_days": 89.0
+      },
+      {
+        "group": "Hyundai / Elantra",
+        "n": 318,
+        "km_median_days": 75.0
+      },
+      {
+        "group": "Hyundai / Sonata",
+        "n": 346,
+        "km_median_days": 80.0
+      },
+      {
+        "group": "Hyundai / Tucson",
+        "n": 339,
+        "km_median_days": 85.0
+      },
+      {
+        "group": "Subaru / Forester",
+        "n": 316,
+        "km_median_days": 81.0
+      },
+      {
+        "group": "Subaru / Impreza",
+        "n": 339,
+        "km_median_days": 89.0
+      },
+      {
+        "group": "Subaru / Outback",
+        "n": 329,
+        "km_median_days": 84.0
+      },
+      {
+        "group": "Toyota / Camry",
+        "n": 381,
+        "km_median_days": 81.0
+      },
+      {
+        "group": "Toyota / Corolla",
+        "n": 317,
+        "km_median_days": 74.0
+      },
+      {
+        "group": "Toyota / RAV4",
+        "n": 311,
+        "km_median_days": 77.0
+      }
+    ]
+  },
+  "price_band": {
+    "gap_days": 47.0,
+    "minimum_group": "<= -5%",
+    "maximum_group": ">= +5%",
+    "groups": [
+      {
+        "group": "-5% to +5%",
+        "n": 2606,
+        "km_median_days": 81.0
+      },
+      {
+        "group": "<= -5%",
+        "n": 1621,
+        "km_median_days": 59.0
+      },
+      {
+        "group": ">= +5%",
+        "n": 1773,
+        "km_median_days": 106.0
+      }
+    ],
+    "definitions": {
+      "<= -5%": "price_position <= -0.05",
+      "-5% to +5%": "-0.05 < price_position < 0.05",
+      ">= +5%": "price_position >= 0.05"
+    }
+  }
+}

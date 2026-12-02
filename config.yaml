@@ -1,0 +1,81 @@
+stall_survival_threshold: 0.25
+# Operational maximum for the default car-relative peer-parity target.
+t_normal_days: 80
+DETECT_MODEL: "rsf"
+min_days_saved: 5
+low_effort_max: 6.0
+target_mode: "peer_parity"
+gap_tolerance_days: 2.0
+safety_margin_days: 3.0
+require_cox_agreement: true
+# ASSUMPTION: dealership must supply the real effort-to-dollar conversion.
+effort_usd_per_point: 50.0
+random_seed: 42
+snapshot_date: "2025-12-31"
+
+# Fix action grid. Angle coverage is capped at the sold-car maximum; photo
+# quality increases are capped at the sold-car 90th percentile.
+fix_action_grid:
+  photo_quality_increase_steps: [0.1, 0.2, 0.3]
+  photo_quality_cap_sold_quantile: 0.9
+
+feature_groups:
+  PHOTO:
+    - photo_count
+    - angle_coverage
+    - photo_quality_score
+    - brightness
+    - background_clutter
+  LISTING:
+    - missing_specs_count
+    - has_inspection_report
+    - has_warranty_info
+    - spec_completeness_pct
+  PRICE:
+    - price_position
+  IMMUTABLE:
+    - make
+    - model
+    - trim
+    - mileage
+    - age_months
+    - region
+    - season
+    - price_ask
+  EDITABLE_NON_PRICE:
+    - photo_count
+    - angle_coverage
+    - photo_quality_score
+    - missing_specs_count
+    - has_inspection_report
+    - spec_completeness_pct
+
+# Effort points per unit change; these are planning assumptions.
+effort_cost_per_unit:
+  photo_count: 1.0
+  angle_coverage: 1.0
+  photo_quality_score: 4.0
+  missing_specs_count: 0.5
+  has_inspection_report: 3.0
+  spec_completeness_pct: 0.05
+
+# Inclusive permitted values for editable features.
+permitted_ranges:
+  photo_count: [0, 30]
+  angle_coverage: [0, 8]
+  photo_quality_score: [0, 1]
+  missing_specs_count: [0, 10]
+  has_inspection_report: [0, 1]
+  spec_completeness_pct: [0, 100]
+
+# Counterfactual sanity-check edits; coupled columns are kept physically consistent.
+counterfactual_edit_steps:
+  photo_count: 2
+  angle_coverage: 1
+  photo_quality_score: 0.1
+  missing_specs_count: 1
+  has_inspection_report: 1
+  spec_completeness_pct: 8.5
+feature_couplings:
+  - [photo_count, angle_coverage]
+  - [missing_specs_count, spec_completeness_pct]
