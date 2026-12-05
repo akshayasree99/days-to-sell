@@ -3,7 +3,10 @@ references/
 data/raw/
 data/processed/
 data/console/
-models/
+models/*
+!models/v2/
+models/v2/*
+!models/v2/*.json
 docs/figures/*
 !docs/figures/calibration.png
 !docs/figures/survival_examples.png
@@ -15,3 +18,4 @@ __pycache__/
 *.pkl
 *.joblib
 *.parquet
+data/v2/

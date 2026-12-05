@@ -1,0 +1,9 @@
+# Development, benchmark and test dependencies of v2 (dts/). The service image
+# installs only deploy/requirements-serving.lock (no GPL, no dev packages).
+-r deploy/requirements-serving.in
+lifelines==0.30.0          # Cox / Weibull AFT challengers (MIT)
+xgboost==3.2.0             # XGBoost AFT challenger (Apache-2.0)
+scikit-survival==0.28.0    # GPL-3.0: RSF benchmark and metric cross-checks only, never shipped
+httpx==0.29.0              # API tests
+pytest==9.2.0
+streamlit==1.67.0          # read-only v2 console (app_v2/)

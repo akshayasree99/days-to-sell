@@ -1,0 +1,328 @@
+{
+  "as_of": "2025-10-31",
+  "risk_model": "landmark_cr_gbm",
+  "eligible_units": 1066,
+  "flagged_stall_units": 420,
+  "unit_task_pairs": 2097,
+  "min_uplift": 0.03,
+  "value_per_sale_usd": 1500.0,
+  "policies": {
+    "v2_hybrid": {
+      "queued_tasks": 773,
+      "units_with_a_task": 656,
+      "false_comfort_rate": 0.0298,
+      "money_losing_rate": 0.0427,
+      "mean_true_effect_of_queued": 0.1169,
+      "expected_extra_sales_in_30d": 90.36,
+      "task_cost_usd": 54180.0,
+      "net_value_usd": 81363.0,
+      "recall_of_worthwhile_tasks": 0.6345
+    },
+    "v2_causal": {
+      "queued_tasks": 486,
+      "units_with_a_task": 445,
+      "false_comfort_rate": 0.0514,
+      "money_losing_rate": 0.1173,
+      "mean_true_effect_of_queued": 0.1212,
+      "expected_extra_sales_in_30d": 58.91,
+      "task_cost_usd": 38475.0,
+      "net_value_usd": 49897.0,
+      "recall_of_worthwhile_tasks": 0.3619
+    },
+    "predictive_whatif": {
+      "queued_tasks": 882,
+      "units_with_a_task": 722,
+      "false_comfort_rate": 0.0329,
+      "money_losing_rate": 0.0374,
+      "mean_true_effect_of_queued": 0.111,
+      "expected_extra_sales_in_30d": 97.94,
+      "task_cost_usd": 55815.0,
+      "net_value_usd": 91089.0,
+      "recall_of_worthwhile_tasks": 0.7257
+    },
+    "v1_replica": {
+      "queued_tasks": 0,
+      "units_with_a_task": 0,
+      "false_comfort_rate": null,
+      "money_losing_rate": null,
+      "mean_true_effect_of_queued": null,
+      "expected_extra_sales_in_30d": 0.0,
+      "task_cost_usd": 0.0,
+      "net_value_usd": 0.0,
+      "recall_of_worthwhile_tasks": 0.0
+    },
+    "oracle": {
+      "queued_tasks": 1130,
+      "units_with_a_task": 813,
+      "false_comfort_rate": 0.0,
+      "money_losing_rate": 0.0,
+      "mean_true_effect_of_queued": 0.1084,
+      "expected_extra_sales_in_30d": 122.45,
+      "task_cost_usd": 82065.0,
+      "net_value_usd": 101613.0,
+      "recall_of_worthwhile_tasks": 1.0
+    }
+  },
+  "v1_mean_predicted_days_saved": {
+    "v1_days_static_cox": -10.27,
+    "v1_days_static_rsf": -5.78
+  },
+  "true_mean_effect_by_task": {
+    "RESHOOT_PHOTOS": 0.1169,
+    "COMPLETE_SPECS": 0.0576,
+    "ADD_INSPECTION_REPORT": 0.0516
+  },
+  "by_task": {
+    "RESHOOT_PHOTOS": {
+      "v2_hybrid": {
+        "queued_tasks": 403,
+        "units_with_a_task": 403,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.0794,
+        "mean_true_effect_of_queued": 0.158,
+        "expected_extra_sales_in_30d": 63.69,
+        "task_cost_usd": 48360.0,
+        "net_value_usd": 47179.0,
+        "recall_of_worthwhile_tasks": 0.745
+      },
+      "v2_causal": {
+        "queued_tasks": 297,
+        "units_with_a_task": 297,
+        "false_comfort_rate": 0.0135,
+        "money_losing_rate": 0.1886,
+        "mean_true_effect_of_queued": 0.1521,
+        "expected_extra_sales_in_30d": 45.16,
+        "task_cost_usd": 35640.0,
+        "net_value_usd": 32103.0,
+        "recall_of_worthwhile_tasks": 0.4839
+      },
+      "predictive_whatif": {
+        "queued_tasks": 403,
+        "units_with_a_task": 403,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.0794,
+        "mean_true_effect_of_queued": 0.158,
+        "expected_extra_sales_in_30d": 63.69,
+        "task_cost_usd": 48360.0,
+        "net_value_usd": 47179.0,
+        "recall_of_worthwhile_tasks": 0.745
+      },
+      "v1_replica": {
+        "queued_tasks": 0,
+        "units_with_a_task": 0,
+        "false_comfort_rate": null,
+        "money_losing_rate": null,
+        "mean_true_effect_of_queued": null,
+        "expected_extra_sales_in_30d": 0.0,
+        "task_cost_usd": 0.0,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": 0.0
+      },
+      "oracle": {
+        "queued_tasks": 498,
+        "units_with_a_task": 498,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.0,
+        "mean_true_effect_of_queued": 0.1498,
+        "expected_extra_sales_in_30d": 74.62,
+        "task_cost_usd": 59760.0,
+        "net_value_usd": 52171.0,
+        "recall_of_worthwhile_tasks": 1.0
+      }
+    },
+    "COMPLETE_SPECS": {
+      "v2_hybrid": {
+        "queued_tasks": 368,
+        "units_with_a_task": 368,
+        "false_comfort_rate": 0.0625,
+        "money_losing_rate": 0.0,
+        "mean_true_effect_of_queued": 0.0719,
+        "expected_extra_sales_in_30d": 26.46,
+        "task_cost_usd": 5520.0,
+        "net_value_usd": 34174.0,
+        "recall_of_worthwhile_tasks": 0.6425
+      },
+      "v2_causal": {
+        "queued_tasks": 189,
+        "units_with_a_task": 189,
+        "false_comfort_rate": 0.1111,
+        "money_losing_rate": 0.0053,
+        "mean_true_effect_of_queued": 0.0728,
+        "expected_extra_sales_in_30d": 13.75,
+        "task_cost_usd": 2835.0,
+        "net_value_usd": 17794.0,
+        "recall_of_worthwhile_tasks": 0.3128
+      },
+      "predictive_whatif": {
+        "queued_tasks": 477,
+        "units_with_a_task": 477,
+        "false_comfort_rate": 0.0608,
+        "money_losing_rate": 0.0,
+        "mean_true_effect_of_queued": 0.0714,
+        "expected_extra_sales_in_30d": 34.04,
+        "task_cost_usd": 7155.0,
+        "net_value_usd": 43901.0,
+        "recall_of_worthwhile_tasks": 0.8343
+      },
+      "v1_replica": {
+        "queued_tasks": 0,
+        "units_with_a_task": 0,
+        "false_comfort_rate": null,
+        "money_losing_rate": null,
+        "mean_true_effect_of_queued": null,
+        "expected_extra_sales_in_30d": 0.0,
+        "task_cost_usd": 0.0,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": 0.0
+      },
+      "oracle": {
+        "queued_tasks": 537,
+        "units_with_a_task": 537,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.0,
+        "mean_true_effect_of_queued": 0.0697,
+        "expected_extra_sales_in_30d": 37.42,
+        "task_cost_usd": 8055.0,
+        "net_value_usd": 48079.0,
+        "recall_of_worthwhile_tasks": 1.0
+      }
+    },
+    "ADD_INSPECTION_REPORT": {
+      "v2_hybrid": {
+        "queued_tasks": 2,
+        "units_with_a_task": 2,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.5,
+        "mean_true_effect_of_queued": 0.103,
+        "expected_extra_sales_in_30d": 0.21,
+        "task_cost_usd": 300.0,
+        "net_value_usd": 9.0,
+        "recall_of_worthwhile_tasks": 0.0105
+      },
+      "v2_causal": {
+        "queued_tasks": 0,
+        "units_with_a_task": 0,
+        "false_comfort_rate": null,
+        "money_losing_rate": null,
+        "mean_true_effect_of_queued": null,
+        "expected_extra_sales_in_30d": 0.0,
+        "task_cost_usd": 0.0,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": 0.0
+      },
+      "predictive_whatif": {
+        "queued_tasks": 2,
+        "units_with_a_task": 2,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.5,
+        "mean_true_effect_of_queued": 0.103,
+        "expected_extra_sales_in_30d": 0.21,
+        "task_cost_usd": 300.0,
+        "net_value_usd": 9.0,
+        "recall_of_worthwhile_tasks": 0.0105
+      },
+      "v1_replica": {
+        "queued_tasks": 0,
+        "units_with_a_task": 0,
+        "false_comfort_rate": null,
+        "money_losing_rate": null,
+        "mean_true_effect_of_queued": null,
+        "expected_extra_sales_in_30d": 0.0,
+        "task_cost_usd": 0.0,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": 0.0
+      },
+      "oracle": {
+        "queued_tasks": 95,
+        "units_with_a_task": 95,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.0,
+        "mean_true_effect_of_queued": 0.1096,
+        "expected_extra_sales_in_30d": 10.41,
+        "task_cost_usd": 14250.0,
+        "net_value_usd": 1364.0,
+        "recall_of_worthwhile_tasks": 1.0
+      }
+    }
+  },
+  "by_tier": {
+    "ELEVATED": {
+      "v2_hybrid": {
+        "queued_tasks": 310,
+        "units_with_a_task": 253,
+        "false_comfort_rate": 0.0387,
+        "money_losing_rate": 0.0516,
+        "mean_true_effect_of_queued": 0.1161,
+        "expected_extra_sales_in_30d": 35.98,
+        "task_cost_usd": 22710.0,
+        "net_value_usd": 31261.0,
+        "recall_of_worthwhile_tasks": 0.6779
+      },
+      "oracle": {
+        "queued_tasks": 416,
+        "units_with_a_task": 288,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.0,
+        "mean_true_effect_of_queued": 0.1086,
+        "expected_extra_sales_in_30d": 45.17,
+        "task_cost_usd": 29160.0,
+        "net_value_usd": 38599.0,
+        "recall_of_worthwhile_tasks": 1.0
+      }
+    },
+    "HIGH": {
+      "v2_hybrid": {
+        "queued_tasks": 37,
+        "units_with_a_task": 32,
+        "false_comfort_rate": 0.0811,
+        "money_losing_rate": 0.1081,
+        "mean_true_effect_of_queued": 0.0978,
+        "expected_extra_sales_in_30d": 3.62,
+        "task_cost_usd": 2685.0,
+        "net_value_usd": 2745.0,
+        "recall_of_worthwhile_tasks": 0.7143
+      },
+      "oracle": {
+        "queued_tasks": 42,
+        "units_with_a_task": 33,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.0,
+        "mean_true_effect_of_queued": 0.1016,
+        "expected_extra_sales_in_30d": 4.27,
+        "task_cost_usd": 3195.0,
+        "net_value_usd": 3209.0,
+        "recall_of_worthwhile_tasks": 1.0
+      }
+    },
+    "WATCH": {
+      "v2_hybrid": {
+        "queued_tasks": 426,
+        "units_with_a_task": 371,
+        "false_comfort_rate": 0.0188,
+        "money_losing_rate": 0.0305,
+        "mean_true_effect_of_queued": 0.1192,
+        "expected_extra_sales_in_30d": 50.76,
+        "task_cost_usd": 28785.0,
+        "net_value_usd": 47357.0,
+        "recall_of_worthwhile_tasks": 0.6027
+      },
+      "oracle": {
+        "queued_tasks": 672,
+        "units_with_a_task": 492,
+        "false_comfort_rate": 0.0,
+        "money_losing_rate": 0.0,
+        "mean_true_effect_of_queued": 0.1086,
+        "expected_extra_sales_in_30d": 73.01,
+        "task_cost_usd": 49710.0,
+        "net_value_usd": 59806.0,
+        "recall_of_worthwhile_tasks": 1.0
+      }
+    }
+  },
+  "hybrid_misses_blocked_by": {
+    "n": 413,
+    "whatif_below_bar": 106,
+    "roi_on_whatif": 204,
+    "causal_lcb_not_positive": 136
+  }
+}

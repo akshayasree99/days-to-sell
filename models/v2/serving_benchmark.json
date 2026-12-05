@@ -1,0 +1,22 @@
+{
+  "units": 100000,
+  "score_seconds": 88.6,
+  "units_per_second": 1128.0,
+  "explain_batch_units": 2000,
+  "explain_batch_flagged": 626,
+  "explain_batch_seconds": 27.3,
+  "peak_rss_gb": 1.58,
+  "host": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "python": "3.11.18"
+  },
+  "decision_mix": {
+    "MONITOR": 68029,
+    "QUEUE_FIX": 17605,
+    "REVIEW_OTHER": 5733,
+    "REVIEW_PRICE": 3481,
+    "REVIEW_INPUT": 3159,
+    "HOLDOUT_NO_ACTION": 1993
+  }
+}

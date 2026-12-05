@@ -1,0 +1,5189 @@
+{
+  "origins": [
+    {
+      "origin": "2025-05-31",
+      "observe_until": "2025-07-29",
+      "n_train_rows": 68828,
+      "metrics": {
+        "landmark_cr_gbm": {
+          "n": 1433,
+          "uno_c_tau60": 0.6036,
+          "ibs_1_60": 0.1769,
+          "calibration_mae_30d": 0.0483,
+          "d_calibration_p": 0.1286,
+          "coverage_80": 0.7989,
+          "stall_flag_rate": 0.15,
+          "stall_precision": 0.7023,
+          "stall_recall": 0.1916,
+          "stall_base_rate": 0.5499,
+          "stall_ap": 0.648,
+          "stall_brier": 0.2514,
+          "stall_calibration_mae": 0.0855,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.5834,
+              "precision": 0.6148,
+              "recall": 0.6523
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.4717,
+              "precision": 0.6257,
+              "recall": 0.5368
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.3601,
+              "precision": 0.6318,
+              "recall": 0.4137
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.2477,
+              "precision": 0.6676,
+              "recall": 0.3008
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.15,
+              "precision": 0.7023,
+              "recall": 0.1916
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0579,
+              "precision": 0.8193,
+              "recall": 0.0863
+            }
+          ],
+          "fit_and_score_seconds": 29.5
+        },
+        "landmark_pem_gbm": {
+          "n": 1433,
+          "uno_c_tau60": 0.6038,
+          "ibs_1_60": 0.1788,
+          "calibration_mae_30d": 0.0395,
+          "d_calibration_p": 0.2274,
+          "coverage_80": 0.8007,
+          "stall_flag_rate": 0.1486,
+          "stall_precision": 0.7089,
+          "stall_recall": 0.1916,
+          "stall_base_rate": 0.5499,
+          "stall_ap": 0.6472,
+          "stall_brier": 0.2526,
+          "stall_calibration_mae": 0.0738,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.5848,
+              "precision": 0.605,
+              "recall": 0.6434
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.471,
+              "precision": 0.6267,
+              "recall": 0.5368
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.3601,
+              "precision": 0.6531,
+              "recall": 0.4277
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.2498,
+              "precision": 0.6788,
+              "recall": 0.3084
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.1486,
+              "precision": 0.7089,
+              "recall": 0.1916
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0551,
+              "precision": 0.7595,
+              "recall": 0.0761
+            }
+          ],
+          "fit_and_score_seconds": 21.6
+        },
+        "pem_gbm": {
+          "n": 1433,
+          "uno_c_tau60": 0.589,
+          "ibs_1_60": 0.187,
+          "calibration_mae_30d": 0.0644,
+          "d_calibration_p": 0.0113,
+          "coverage_80": 0.8154,
+          "stall_flag_rate": 0.2596,
+          "stall_precision": 0.6478,
+          "stall_recall": 0.3058,
+          "stall_base_rate": 0.5499,
+          "stall_ap": 0.6217,
+          "stall_brier": 0.2538,
+          "stall_calibration_mae": 0.0855,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.6671,
+              "precision": 0.5774,
+              "recall": 0.7005
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.5645,
+              "precision": 0.5958,
+              "recall": 0.6117
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.4585,
+              "precision": 0.6104,
+              "recall": 0.5089
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.344,
+              "precision": 0.6369,
+              "recall": 0.3985
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.2596,
+              "precision": 0.6478,
+              "recall": 0.3058
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.1814,
+              "precision": 0.6885,
+              "recall": 0.2272
+            }
+          ],
+          "fit_and_score_seconds": 25.4
+        },
+        "pem_glm": {
+          "n": 1433,
+          "uno_c_tau60": 0.5918,
+          "ibs_1_60": 0.186,
+          "calibration_mae_30d": 0.0516,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.8304,
+          "stall_flag_rate": 0.238,
+          "stall_precision": 0.6774,
+          "stall_recall": 0.2931,
+          "stall_base_rate": 0.5499,
+          "stall_ap": 0.636,
+          "stall_brier": 0.2456,
+          "stall_calibration_mae": 0.0483,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.7271,
+              "precision": 0.5787,
+              "recall": 0.7652
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.6141,
+              "precision": 0.6,
+              "recall": 0.6701
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.4815,
+              "precision": 0.6174,
+              "recall": 0.5406
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.3454,
+              "precision": 0.6485,
+              "recall": 0.4074
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.238,
+              "precision": 0.6774,
+              "recall": 0.2931
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.1431,
+              "precision": 0.6976,
+              "recall": 0.1815
+            }
+          ],
+          "fit_and_score_seconds": 0.6
+        },
+        "static_cox": {
+          "n": 1433,
+          "uno_c_tau60": 0.4867,
+          "ibs_1_60": 0.2254,
+          "calibration_mae_30d": 0.1896,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.7016,
+          "stall_flag_rate": 0.0684,
+          "stall_precision": 0.5408,
+          "stall_recall": 0.0673,
+          "stall_base_rate": 0.5499,
+          "stall_ap": 0.5425,
+          "stall_brier": 0.3037,
+          "stall_calibration_mae": 0.2056,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.3901,
+              "precision": 0.5152,
+              "recall": 0.3655
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.2931,
+              "precision": 0.5048,
+              "recall": 0.269
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.2114,
+              "precision": 0.5347,
+              "recall": 0.2056
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1333,
+              "precision": 0.555,
+              "recall": 0.1345
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0684,
+              "precision": 0.5408,
+              "recall": 0.0673
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0258,
+              "precision": 0.5676,
+              "recall": 0.0266
+            }
+          ],
+          "fit_and_score_seconds": 1.0
+        },
+        "static_weibull_aft": {
+          "n": 1433,
+          "uno_c_tau60": 0.4843,
+          "ibs_1_60": 0.2272,
+          "calibration_mae_30d": 0.1844,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.7033,
+          "stall_flag_rate": 0.0607,
+          "stall_precision": 0.5517,
+          "stall_recall": 0.0609,
+          "stall_base_rate": 0.5499,
+          "stall_ap": 0.5419,
+          "stall_brier": 0.3039,
+          "stall_calibration_mae": 0.203,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.3908,
+              "precision": 0.5232,
+              "recall": 0.3718
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.2882,
+              "precision": 0.5085,
+              "recall": 0.2665
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.1961,
+              "precision": 0.5302,
+              "recall": 0.1891
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1256,
+              "precision": 0.5556,
+              "recall": 0.1269
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0607,
+              "precision": 0.5517,
+              "recall": 0.0609
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0209,
+              "precision": 0.5333,
+              "recall": 0.0203
+            }
+          ],
+          "fit_and_score_seconds": 1.0
+        },
+        "static_xgb_aft": {
+          "n": 1433,
+          "uno_c_tau60": 0.4992,
+          "ibs_1_60": 0.3003,
+          "calibration_mae_30d": 0.3105,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.6462,
+          "stall_flag_rate": 0.977,
+          "stall_precision": 0.5479,
+          "stall_recall": 0.9734,
+          "stall_base_rate": 0.5499,
+          "stall_ap": 0.5717,
+          "stall_brier": 0.3259,
+          "stall_calibration_mae": 0.2746,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 1.0,
+              "precision": 0.5499,
+              "recall": 1.0
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.9993,
+              "precision": 0.5496,
+              "recall": 0.9987
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.9986,
+              "precision": 0.5493,
+              "recall": 0.9975
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.9958,
+              "precision": 0.5487,
+              "recall": 0.9937
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.977,
+              "precision": 0.5479,
+              "recall": 0.9734
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.9386,
+              "precision": 0.545,
+              "recall": 0.9302
+            }
+          ],
+          "fit_and_score_seconds": 1.6
+        },
+        "static_rsf_benchmark_only": {
+          "n": 1433,
+          "uno_c_tau60": 0.4706,
+          "ibs_1_60": 0.2233,
+          "calibration_mae_30d": 0.1331,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.8263,
+          "stall_flag_rate": 0.2366,
+          "stall_precision": 0.5634,
+          "stall_recall": 0.2424,
+          "stall_base_rate": 0.5499,
+          "stall_ap": 0.557,
+          "stall_brier": 0.2589,
+          "stall_calibration_mae": 0.0775,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.9498,
+              "precision": 0.5474,
+              "recall": 0.9454
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.8374,
+              "precision": 0.5467,
+              "recall": 0.8325
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.6622,
+              "precision": 0.5364,
+              "recall": 0.6459
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.4592,
+              "precision": 0.5395,
+              "recall": 0.4505
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.2366,
+              "precision": 0.5634,
+              "recall": 0.2424
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0984,
+              "precision": 0.5674,
+              "recall": 0.1015
+            }
+          ],
+          "fit_and_score_seconds": 18.4
+        },
+        "marginal_km": {
+          "n": 1433,
+          "uno_c_tau60": 0.5582,
+          "ibs_1_60": 0.1857,
+          "calibration_mae_30d": 0.0367,
+          "d_calibration_p": 0.4477,
+          "coverage_80": 0.8107,
+          "stall_flag_rate": 0.0495,
+          "stall_precision": 0.6338,
+          "stall_recall": 0.0571,
+          "stall_base_rate": 0.5499,
+          "stall_ap": 0.5822,
+          "stall_brier": 0.2527,
+          "stall_calibration_mae": 0.042,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.7369,
+              "precision": 0.5407,
+              "recall": 0.7246
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.5687,
+              "precision": 0.5706,
+              "recall": 0.5901
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.381,
+              "precision": 0.5824,
+              "recall": 0.4036
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.2003,
+              "precision": 0.6237,
+              "recall": 0.2272
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0495,
+              "precision": 0.6338,
+              "recall": 0.0571
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0,
+              "precision": NaN,
+              "recall": 0.0
+            }
+          ],
+          "fit_and_score_seconds": 0.0
+        }
+      }
+    },
+    {
+      "origin": "2025-07-31",
+      "observe_until": "2025-09-28",
+      "n_train_rows": 81833,
+      "metrics": {
+        "landmark_cr_gbm": {
+          "n": 1336,
+          "uno_c_tau60": 0.616,
+          "ibs_1_60": 0.178,
+          "calibration_mae_30d": 0.0359,
+          "d_calibration_p": 0.6764,
+          "coverage_80": 0.8007,
+          "stall_flag_rate": 0.2148,
+          "stall_precision": 0.6969,
+          "stall_recall": 0.2762,
+          "stall_base_rate": 0.5419,
+          "stall_ap": 0.6628,
+          "stall_brier": 0.2273,
+          "stall_calibration_mae": 0.0267,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.7373,
+              "precision": 0.6183,
+              "recall": 0.8412
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.631,
+              "precision": 0.6335,
+              "recall": 0.7376
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5052,
+              "precision": 0.6563,
+              "recall": 0.6119
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.3525,
+              "precision": 0.6815,
+              "recall": 0.4434
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.2148,
+              "precision": 0.6969,
+              "recall": 0.2762
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0936,
+              "precision": 0.728,
+              "recall": 0.1257
+            }
+          ],
+          "fit_and_score_seconds": 29.7,
+          "recalibrated": {
+            "n": 1336,
+            "uno_c_tau60": 0.6156,
+            "ibs_1_60": 0.1789,
+            "calibration_mae_30d": 0.0346,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7521,
+            "stall_flag_rate": 0.1811,
+            "stall_precision": 0.6942,
+            "stall_recall": 0.232,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.6437,
+            "stall_brier": 0.2502,
+            "stall_calibration_mae": 0.0758,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6055,
+                "precision": 0.6032,
+                "recall": 0.674
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.5696,
+                "precision": 0.6084,
+                "recall": 0.6395
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.497,
+                "precision": 0.619,
+                "recall": 0.5677
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2867,
+                "precision": 0.6606,
+                "recall": 0.3494
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1811,
+                "precision": 0.6942,
+                "recall": 0.232
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0876,
+                "precision": 0.7521,
+                "recall": 0.1215
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1336,
+            "uno_c_tau60": 0.616,
+            "ibs_1_60": 0.1786,
+            "calibration_mae_30d": 0.0394,
+            "d_calibration_p": 0.0002,
+            "coverage_80": 0.7583,
+            "stall_flag_rate": 0.1939,
+            "stall_precision": 0.695,
+            "stall_recall": 0.2486,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.6414,
+            "stall_brier": 0.2494,
+            "stall_calibration_mae": 0.0828,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5853,
+                "precision": 0.6061,
+                "recall": 0.6547
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.494,
+                "precision": 0.6197,
+                "recall": 0.5649
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.396,
+                "precision": 0.6352,
+                "recall": 0.4641
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2852,
+                "precision": 0.6614,
+                "recall": 0.3481
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1939,
+                "precision": 0.695,
+                "recall": 0.2486
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.101,
+                "precision": 0.763,
+                "recall": 0.1423
+              }
+            ],
+            "params": {
+              "a": 1.1174,
+              "b": 1.1837
+            }
+          }
+        },
+        "landmark_pem_gbm": {
+          "n": 1336,
+          "uno_c_tau60": 0.6186,
+          "ibs_1_60": 0.1786,
+          "calibration_mae_30d": 0.0276,
+          "d_calibration_p": 0.9053,
+          "coverage_80": 0.8016,
+          "stall_flag_rate": 0.1617,
+          "stall_precision": 0.713,
+          "stall_recall": 0.2127,
+          "stall_base_rate": 0.5419,
+          "stall_ap": 0.6457,
+          "stall_brier": 0.2407,
+          "stall_calibration_mae": 0.0506,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.6377,
+              "precision": 0.608,
+              "recall": 0.7155
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.5307,
+              "precision": 0.6164,
+              "recall": 0.6036
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.4072,
+              "precision": 0.6452,
+              "recall": 0.4848
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.2829,
+              "precision": 0.6667,
+              "recall": 0.3481
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.1617,
+              "precision": 0.713,
+              "recall": 0.2127
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0651,
+              "precision": 0.7011,
+              "recall": 0.0843
+            }
+          ],
+          "fit_and_score_seconds": 15.9,
+          "recalibrated": {
+            "n": 1336,
+            "uno_c_tau60": 0.6182,
+            "ibs_1_60": 0.1798,
+            "calibration_mae_30d": 0.0301,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7577,
+            "stall_flag_rate": 0.1078,
+            "stall_precision": 0.75,
+            "stall_recall": 0.1492,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.6476,
+            "stall_brier": 0.2467,
+            "stall_calibration_mae": 0.0704,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.613,
+                "precision": 0.6044,
+                "recall": 0.6837
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4656,
+                "precision": 0.6367,
+                "recall": 0.547
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.4603,
+                "precision": 0.6374,
+                "recall": 0.5414
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.3129,
+                "precision": 0.6579,
+                "recall": 0.3798
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1078,
+                "precision": 0.75,
+                "recall": 0.1492
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0958,
+                "precision": 0.7422,
+                "recall": 0.1312
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1336,
+            "uno_c_tau60": 0.6186,
+            "ibs_1_60": 0.1793,
+            "calibration_mae_30d": 0.0275,
+            "d_calibration_p": 0.0002,
+            "coverage_80": 0.7556,
+            "stall_flag_rate": 0.1811,
+            "stall_precision": 0.7107,
+            "stall_recall": 0.2376,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.6457,
+            "stall_brier": 0.2459,
+            "stall_calibration_mae": 0.0745,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5846,
+                "precision": 0.612,
+                "recall": 0.6602
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.482,
+                "precision": 0.632,
+                "recall": 0.5622
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3802,
+                "precision": 0.6457,
+                "recall": 0.453
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2807,
+                "precision": 0.6667,
+                "recall": 0.3453
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1811,
+                "precision": 0.7107,
+                "recall": 0.2376
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0928,
+                "precision": 0.7419,
+                "recall": 0.1271
+              }
+            ],
+            "params": {
+              "a": 1.1349,
+              "b": 1.1817
+            }
+          }
+        },
+        "pem_gbm": {
+          "n": 1336,
+          "uno_c_tau60": 0.596,
+          "ibs_1_60": 0.19,
+          "calibration_mae_30d": 0.0602,
+          "d_calibration_p": 0.0009,
+          "coverage_80": 0.8054,
+          "stall_flag_rate": 0.2807,
+          "stall_precision": 0.6507,
+          "stall_recall": 0.337,
+          "stall_base_rate": 0.5419,
+          "stall_ap": 0.6268,
+          "stall_brier": 0.245,
+          "stall_calibration_mae": 0.0684,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.7238,
+              "precision": 0.5863,
+              "recall": 0.7831
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.6048,
+              "precision": 0.604,
+              "recall": 0.674
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5,
+              "precision": 0.6108,
+              "recall": 0.5635
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.3982,
+              "precision": 0.6184,
+              "recall": 0.4544
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.2807,
+              "precision": 0.6507,
+              "recall": 0.337
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.1894,
+              "precision": 0.6838,
+              "recall": 0.239
+            }
+          ],
+          "fit_and_score_seconds": 23.0,
+          "recalibrated": {
+            "n": 1336,
+            "uno_c_tau60": 0.5956,
+            "ibs_1_60": 0.1878,
+            "calibration_mae_30d": 0.0561,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7928,
+            "stall_flag_rate": 0.1497,
+            "stall_precision": 0.695,
+            "stall_recall": 0.192,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.6295,
+            "stall_brier": 0.253,
+            "stall_calibration_mae": 0.1018,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5846,
+                "precision": 0.6069,
+                "recall": 0.6547
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4251,
+                "precision": 0.6162,
+                "recall": 0.4834
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3675,
+                "precision": 0.6253,
+                "recall": 0.424
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2395,
+                "precision": 0.6438,
+                "recall": 0.2845
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1497,
+                "precision": 0.695,
+                "recall": 0.192
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1355,
+                "precision": 0.6961,
+                "recall": 0.174
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1336,
+            "uno_c_tau60": 0.596,
+            "ibs_1_60": 0.1872,
+            "calibration_mae_30d": 0.0569,
+            "d_calibration_p": 0.0618,
+            "coverage_80": 0.7766,
+            "stall_flag_rate": 0.1856,
+            "stall_precision": 0.6935,
+            "stall_recall": 0.2376,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.6268,
+            "stall_brier": 0.2539,
+            "stall_calibration_mae": 0.1041,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5299,
+                "precision": 0.6088,
+                "recall": 0.5953
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4386,
+                "precision": 0.6109,
+                "recall": 0.4945
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3525,
+                "precision": 0.6327,
+                "recall": 0.4116
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.256,
+                "precision": 0.6462,
+                "recall": 0.3052
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1856,
+                "precision": 0.6935,
+                "recall": 0.2376
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1272,
+                "precision": 0.6882,
+                "recall": 0.1616
+              }
+            ],
+            "params": {
+              "a": 1.3276,
+              "b": 1.0764
+            }
+          }
+        },
+        "pem_glm": {
+          "n": 1336,
+          "uno_c_tau60": 0.6005,
+          "ibs_1_60": 0.1903,
+          "calibration_mae_30d": 0.0666,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.8211,
+          "stall_flag_rate": 0.2867,
+          "stall_precision": 0.6632,
+          "stall_recall": 0.3508,
+          "stall_base_rate": 0.5419,
+          "stall_ap": 0.6301,
+          "stall_brier": 0.2434,
+          "stall_calibration_mae": 0.0428,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.7575,
+              "precision": 0.58,
+              "recall": 0.8108
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.6534,
+              "precision": 0.5991,
+              "recall": 0.7224
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5292,
+              "precision": 0.6153,
+              "recall": 0.6008
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.4124,
+              "precision": 0.6298,
+              "recall": 0.4793
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.2867,
+              "precision": 0.6632,
+              "recall": 0.3508
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.1774,
+              "precision": 0.6667,
+              "recall": 0.2182
+            }
+          ],
+          "fit_and_score_seconds": 0.5,
+          "recalibrated": {
+            "n": 1336,
+            "uno_c_tau60": 0.5996,
+            "ibs_1_60": 0.1869,
+            "calibration_mae_30d": 0.0463,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7669,
+            "stall_flag_rate": 0.1519,
+            "stall_precision": 0.6749,
+            "stall_recall": 0.1892,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.6308,
+            "stall_brier": 0.2541,
+            "stall_calibration_mae": 0.0959,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.4716,
+                "precision": 0.6238,
+                "recall": 0.5428
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4618,
+                "precision": 0.6272,
+                "recall": 0.5345
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3391,
+                "precision": 0.6468,
+                "recall": 0.4047
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.3241,
+                "precision": 0.649,
+                "recall": 0.3881
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1519,
+                "precision": 0.6749,
+                "recall": 0.1892
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.125,
+                "precision": 0.6647,
+                "recall": 0.1533
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1336,
+            "uno_c_tau60": 0.6005,
+            "ibs_1_60": 0.1862,
+            "calibration_mae_30d": 0.0532,
+            "d_calibration_p": 0.041,
+            "coverage_80": 0.7609,
+            "stall_flag_rate": 0.1849,
+            "stall_precision": 0.668,
+            "stall_recall": 0.2279,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.6301,
+            "stall_brier": 0.2544,
+            "stall_calibration_mae": 0.0999,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5322,
+                "precision": 0.6146,
+                "recall": 0.6036
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4446,
+                "precision": 0.6313,
+                "recall": 0.518
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.36,
+                "precision": 0.6403,
+                "recall": 0.4254
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2627,
+                "precision": 0.6638,
+                "recall": 0.3218
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1849,
+                "precision": 0.668,
+                "recall": 0.2279
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1257,
+                "precision": 0.6607,
+                "recall": 0.1533
+              }
+            ],
+            "params": {
+              "a": 1.4848,
+              "b": 1.2236
+            }
+          }
+        },
+        "static_cox": {
+          "n": 1336,
+          "uno_c_tau60": 0.4793,
+          "ibs_1_60": 0.236,
+          "calibration_mae_30d": 0.1984,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.6762,
+          "stall_flag_rate": 0.0591,
+          "stall_precision": 0.5443,
+          "stall_recall": 0.0594,
+          "stall_base_rate": 0.5419,
+          "stall_ap": 0.5225,
+          "stall_brier": 0.3126,
+          "stall_calibration_mae": 0.2021,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.3645,
+              "precision": 0.5031,
+              "recall": 0.3384
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.268,
+              "precision": 0.514,
+              "recall": 0.2541
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.1879,
+              "precision": 0.5219,
+              "recall": 0.1809
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.116,
+              "precision": 0.5484,
+              "recall": 0.1174
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0591,
+              "precision": 0.5443,
+              "recall": 0.0594
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0262,
+              "precision": 0.6,
+              "recall": 0.029
+            }
+          ],
+          "fit_and_score_seconds": 0.3,
+          "recalibrated": {
+            "n": 1336,
+            "uno_c_tau60": 0.4799,
+            "ibs_1_60": 0.2215,
+            "calibration_mae_30d": 0.1802,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8113,
+            "stall_flag_rate": 0.1025,
+            "stall_precision": 0.5328,
+            "stall_recall": 0.1008,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.5222,
+            "stall_brier": 0.2844,
+            "stall_calibration_mae": 0.1698,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5876,
+                "precision": 0.507,
+                "recall": 0.5497
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4798,
+                "precision": 0.493,
+                "recall": 0.4365
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.4274,
+                "precision": 0.5009,
+                "recall": 0.395
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1519,
+                "precision": 0.5123,
+                "recall": 0.1436
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1025,
+                "precision": 0.5328,
+                "recall": 0.1008
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0172,
+                "precision": 0.5652,
+                "recall": 0.018
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1336,
+            "uno_c_tau60": 0.4793,
+            "ibs_1_60": 0.221,
+            "calibration_mae_30d": 0.1702,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.787,
+            "stall_flag_rate": 0.0868,
+            "stall_precision": 0.5345,
+            "stall_recall": 0.0856,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.5225,
+            "stall_brier": 0.2818,
+            "stall_calibration_mae": 0.1571,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5576,
+                "precision": 0.4993,
+                "recall": 0.5138
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4199,
+                "precision": 0.4991,
+                "recall": 0.3867
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.2897,
+                "precision": 0.5116,
+                "recall": 0.2735
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1699,
+                "precision": 0.5154,
+                "recall": 0.1616
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0868,
+                "precision": 0.5345,
+                "recall": 0.0856
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0307,
+                "precision": 0.5854,
+                "recall": 0.0331
+              }
+            ],
+            "params": {
+              "a": 0.782,
+              "b": 0.7883
+            }
+          }
+        },
+        "static_weibull_aft": {
+          "n": 1336,
+          "uno_c_tau60": 0.4755,
+          "ibs_1_60": 0.238,
+          "calibration_mae_30d": 0.2032,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.6783,
+          "stall_flag_rate": 0.0554,
+          "stall_precision": 0.5405,
+          "stall_recall": 0.0552,
+          "stall_base_rate": 0.5419,
+          "stall_ap": 0.5182,
+          "stall_brier": 0.3149,
+          "stall_calibration_mae": 0.2051,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.3578,
+              "precision": 0.4958,
+              "recall": 0.3273
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.2552,
+              "precision": 0.5103,
+              "recall": 0.2403
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.1796,
+              "precision": 0.5083,
+              "recall": 0.1685
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1093,
+              "precision": 0.5274,
+              "recall": 0.1064
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0554,
+              "precision": 0.5405,
+              "recall": 0.0552
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0225,
+              "precision": 0.5667,
+              "recall": 0.0235
+            }
+          ],
+          "fit_and_score_seconds": 0.6,
+          "recalibrated": {
+            "n": 1336,
+            "uno_c_tau60": 0.4754,
+            "ibs_1_60": 0.2222,
+            "calibration_mae_30d": 0.1787,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8235,
+            "stall_flag_rate": 0.1063,
+            "stall_precision": 0.5352,
+            "stall_recall": 0.105,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.5189,
+            "stall_brier": 0.2845,
+            "stall_calibration_mae": 0.1661,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6385,
+                "precision": 0.5158,
+                "recall": 0.6077
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4805,
+                "precision": 0.4922,
+                "recall": 0.4365
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3211,
+                "precision": 0.4965,
+                "recall": 0.2942
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1579,
+                "precision": 0.5071,
+                "recall": 0.1478
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1063,
+                "precision": 0.5352,
+                "recall": 0.105
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.018,
+                "precision": 0.5417,
+                "recall": 0.018
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1336,
+            "uno_c_tau60": 0.4755,
+            "ibs_1_60": 0.2221,
+            "calibration_mae_30d": 0.1743,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7917,
+            "stall_flag_rate": 0.0793,
+            "stall_precision": 0.5377,
+            "stall_recall": 0.0787,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.5182,
+            "stall_brier": 0.2825,
+            "stall_calibration_mae": 0.1613,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5629,
+                "precision": 0.5013,
+                "recall": 0.5207
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4214,
+                "precision": 0.492,
+                "recall": 0.3826
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.2799,
+                "precision": 0.5053,
+                "recall": 0.261
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1684,
+                "precision": 0.5022,
+                "recall": 0.1561
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0793,
+                "precision": 0.5377,
+                "recall": 0.0787
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0284,
+                "precision": 0.5789,
+                "recall": 0.0304
+              }
+            ],
+            "params": {
+              "a": 0.7754,
+              "b": 0.7808
+            }
+          }
+        },
+        "static_xgb_aft": {
+          "n": 1336,
+          "uno_c_tau60": 0.4489,
+          "ibs_1_60": 0.2377,
+          "calibration_mae_30d": 0.1845,
+          "d_calibration_p": 0.2494,
+          "coverage_80": 0.801,
+          "stall_flag_rate": 0.1939,
+          "stall_precision": 0.5212,
+          "stall_recall": 0.1865,
+          "stall_base_rate": 0.5419,
+          "stall_ap": 0.5459,
+          "stall_brier": 0.2779,
+          "stall_calibration_mae": 0.1404,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.6235,
+              "precision": 0.5222,
+              "recall": 0.6008
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.5157,
+              "precision": 0.521,
+              "recall": 0.4959
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.3975,
+              "precision": 0.5292,
+              "recall": 0.3881
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.2942,
+              "precision": 0.5293,
+              "recall": 0.2873
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.1939,
+              "precision": 0.5212,
+              "recall": 0.1865
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0853,
+              "precision": 0.614,
+              "recall": 0.0967
+            }
+          ],
+          "fit_and_score_seconds": 1.3,
+          "recalibrated": {
+            "n": 1336,
+            "uno_c_tau60": 0.4534,
+            "ibs_1_60": 0.3489,
+            "calibration_mae_30d": 0.3777,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.4872,
+            "stall_flag_rate": 0.0,
+            "stall_precision": NaN,
+            "stall_recall": 0.0,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.5524,
+            "stall_brier": 0.4419,
+            "stall_calibration_mae": 0.4274,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.0112,
+                "precision": 0.6,
+                "recall": 0.0124
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1336,
+            "uno_c_tau60": 0.4489,
+            "ibs_1_60": 0.3391,
+            "calibration_mae_30d": 0.3608,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.5407,
+            "stall_flag_rate": 0.0,
+            "stall_precision": NaN,
+            "stall_recall": 0.0,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.5459,
+            "stall_brier": 0.4258,
+            "stall_calibration_mae": 0.4084,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.003,
+                "precision": 0.75,
+                "recall": 0.0041
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              }
+            ],
+            "params": {
+              "a": 3.0515,
+              "b": 0.8424
+            }
+          }
+        },
+        "static_rsf_benchmark_only": {
+          "n": 1336,
+          "uno_c_tau60": 0.465,
+          "ibs_1_60": 0.2215,
+          "calibration_mae_30d": 0.1557,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.7912,
+          "stall_flag_rate": 0.0292,
+          "stall_precision": 0.8462,
+          "stall_recall": 0.0456,
+          "stall_base_rate": 0.5419,
+          "stall_ap": 0.571,
+          "stall_brier": 0.2708,
+          "stall_calibration_mae": 0.1248,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.3585,
+              "precision": 0.5428,
+              "recall": 0.3591
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.2118,
+              "precision": 0.5936,
+              "recall": 0.232
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.1078,
+              "precision": 0.6181,
+              "recall": 0.1229
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.0509,
+              "precision": 0.6912,
+              "recall": 0.0649
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0292,
+              "precision": 0.8462,
+              "recall": 0.0456
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.015,
+              "precision": 1.0,
+              "recall": 0.0276
+            }
+          ],
+          "fit_and_score_seconds": 30.8,
+          "recalibrated": {
+            "n": 1336,
+            "uno_c_tau60": 0.4664,
+            "ibs_1_60": 0.263,
+            "calibration_mae_30d": 0.2384,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7124,
+            "stall_flag_rate": 0.0127,
+            "stall_precision": 1.0,
+            "stall_recall": 0.0235,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.5733,
+            "stall_brier": 0.338,
+            "stall_calibration_mae": 0.2749,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.0823,
+                "precision": 0.6273,
+                "recall": 0.0953
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.0397,
+                "precision": 0.7547,
+                "recall": 0.0552
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.0389,
+                "precision": 0.7692,
+                "recall": 0.0552
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.015,
+                "precision": 1.0,
+                "recall": 0.0276
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0127,
+                "precision": 1.0,
+                "recall": 0.0235
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0082,
+                "precision": 1.0,
+                "recall": 0.0152
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1336,
+            "uno_c_tau60": 0.465,
+            "ibs_1_60": 0.2522,
+            "calibration_mae_30d": 0.2279,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.6614,
+            "stall_flag_rate": 0.0127,
+            "stall_precision": 1.0,
+            "stall_recall": 0.0235,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.571,
+            "stall_brier": 0.3258,
+            "stall_calibration_mae": 0.2613,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.0651,
+                "precision": 0.6092,
+                "recall": 0.0732
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.0397,
+                "precision": 0.7547,
+                "recall": 0.0552
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.0254,
+                "precision": 0.8235,
+                "recall": 0.0387
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.015,
+                "precision": 1.0,
+                "recall": 0.0276
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0127,
+                "precision": 1.0,
+                "recall": 0.0235
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0097,
+                "precision": 1.0,
+                "recall": 0.018
+              }
+            ],
+            "params": {
+              "a": 1.5211,
+              "b": 1.0756
+            }
+          }
+        },
+        "marginal_km": {
+          "n": 1336,
+          "uno_c_tau60": 0.5691,
+          "ibs_1_60": 0.1884,
+          "calibration_mae_30d": 0.0412,
+          "d_calibration_p": 0.8305,
+          "coverage_80": 0.8128,
+          "stall_flag_rate": 0.0344,
+          "stall_precision": 0.5652,
+          "stall_recall": 0.0359,
+          "stall_base_rate": 0.5419,
+          "stall_ap": 0.579,
+          "stall_brier": 0.2514,
+          "stall_calibration_mae": 0.042,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.7223,
+              "precision": 0.543,
+              "recall": 0.7238
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.5404,
+              "precision": 0.5651,
+              "recall": 0.5635
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.3473,
+              "precision": 0.6013,
+              "recall": 0.3854
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1811,
+              "precision": 0.6074,
+              "recall": 0.203
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0344,
+              "precision": 0.5652,
+              "recall": 0.0359
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0,
+              "precision": NaN,
+              "recall": 0.0
+            }
+          ],
+          "fit_and_score_seconds": 0.0,
+          "recalibrated": {
+            "n": 1336,
+            "uno_c_tau60": 0.5677,
+            "ibs_1_60": 0.1924,
+            "calibration_mae_30d": 0.0382,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7088,
+            "stall_flag_rate": 0.0344,
+            "stall_precision": 0.5652,
+            "stall_recall": 0.0359,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.5778,
+            "stall_brier": 0.2557,
+            "stall_calibration_mae": 0.0549,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5951,
+                "precision": 0.561,
+                "recall": 0.616
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.5719,
+                "precision": 0.5668,
+                "recall": 0.5981
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.2238,
+                "precision": 0.5987,
+                "recall": 0.2472
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1033,
+                "precision": 0.6232,
+                "recall": 0.1188
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0344,
+                "precision": 0.5652,
+                "recall": 0.0359
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1336,
+            "uno_c_tau60": 0.5691,
+            "ibs_1_60": 0.191,
+            "calibration_mae_30d": 0.0469,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.709,
+            "stall_flag_rate": 0.0344,
+            "stall_precision": 0.5652,
+            "stall_recall": 0.0359,
+            "stall_base_rate": 0.5419,
+            "stall_ap": 0.579,
+            "stall_brier": 0.2631,
+            "stall_calibration_mae": 0.0939,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5045,
+                "precision": 0.5638,
+                "recall": 0.5249
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.3623,
+                "precision": 0.6074,
+                "recall": 0.4061
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.2238,
+                "precision": 0.5987,
+                "recall": 0.2472
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1198,
+                "precision": 0.625,
+                "recall": 0.1381
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0344,
+                "precision": 0.5652,
+                "recall": 0.0359
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0007,
+                "precision": 1.0,
+                "recall": 0.0014
+              }
+            ],
+            "params": {
+              "a": 1.3578,
+              "b": 1.3311
+            }
+          }
+        }
+      }
+    },
+    {
+      "origin": "2025-09-30",
+      "observe_until": "2025-11-28",
+      "n_train_rows": 95005,
+      "metrics": {
+        "landmark_cr_gbm": {
+          "n": 1444,
+          "uno_c_tau60": 0.6002,
+          "ibs_1_60": 0.1808,
+          "calibration_mae_30d": 0.0399,
+          "d_calibration_p": 0.7031,
+          "coverage_80": 0.795,
+          "stall_flag_rate": 0.25,
+          "stall_precision": 0.7091,
+          "stall_recall": 0.32,
+          "stall_base_rate": 0.554,
+          "stall_ap": 0.6696,
+          "stall_brier": 0.2316,
+          "stall_calibration_mae": 0.0201,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.8054,
+              "precision": 0.601,
+              "recall": 0.8738
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.7119,
+              "precision": 0.6158,
+              "recall": 0.7913
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5658,
+              "precision": 0.6279,
+              "recall": 0.6412
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.4301,
+              "precision": 0.6506,
+              "recall": 0.505
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.25,
+              "precision": 0.7091,
+              "recall": 0.32
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.1219,
+              "precision": 0.7386,
+              "recall": 0.1625
+            }
+          ],
+          "fit_and_score_seconds": 35.8,
+          "recalibrated": {
+            "n": 1444,
+            "uno_c_tau60": 0.5983,
+            "ibs_1_60": 0.183,
+            "calibration_mae_30d": 0.0564,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7455,
+            "stall_flag_rate": 0.1295,
+            "stall_precision": 0.7112,
+            "stall_recall": 0.1663,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6339,
+            "stall_brier": 0.2617,
+            "stall_calibration_mae": 0.0933,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6475,
+                "precision": 0.5807,
+                "recall": 0.6787
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.5436,
+                "precision": 0.6038,
+                "recall": 0.5925
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.4855,
+                "precision": 0.6091,
+                "recall": 0.5337
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2029,
+                "precision": 0.686,
+                "recall": 0.2512
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1295,
+                "precision": 0.7112,
+                "recall": 0.1663
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1233,
+                "precision": 0.7079,
+                "recall": 0.1575
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1444,
+            "uno_c_tau60": 0.6002,
+            "ibs_1_60": 0.1825,
+            "calibration_mae_30d": 0.057,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7312,
+            "stall_flag_rate": 0.1676,
+            "stall_precision": 0.7066,
+            "stall_recall": 0.2137,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6351,
+            "stall_brier": 0.2595,
+            "stall_calibration_mae": 0.1023,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5748,
+                "precision": 0.5988,
+                "recall": 0.6212
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4702,
+                "precision": 0.6097,
+                "recall": 0.5175
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3809,
+                "precision": 0.6255,
+                "recall": 0.43
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2597,
+                "precision": 0.6533,
+                "recall": 0.3063
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1676,
+                "precision": 0.7066,
+                "recall": 0.2137
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.081,
+                "precision": 0.7521,
+                "recall": 0.11
+              }
+            ],
+            "params": {
+              "a": 1.2382,
+              "b": 1.2099
+            }
+          }
+        },
+        "landmark_pem_gbm": {
+          "n": 1444,
+          "uno_c_tau60": 0.5995,
+          "ibs_1_60": 0.183,
+          "calibration_mae_30d": 0.0277,
+          "d_calibration_p": 0.8154,
+          "coverage_80": 0.7916,
+          "stall_flag_rate": 0.1821,
+          "stall_precision": 0.6996,
+          "stall_recall": 0.23,
+          "stall_base_rate": 0.554,
+          "stall_ap": 0.6379,
+          "stall_brier": 0.2449,
+          "stall_calibration_mae": 0.0573,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.6877,
+              "precision": 0.5871,
+              "recall": 0.7288
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.5762,
+              "precision": 0.5998,
+              "recall": 0.6238
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.4439,
+              "precision": 0.61,
+              "recall": 0.4888
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.3137,
+              "precision": 0.6402,
+              "recall": 0.3625
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.1821,
+              "precision": 0.6996,
+              "recall": 0.23
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0831,
+              "precision": 0.7333,
+              "recall": 0.11
+            }
+          ],
+          "fit_and_score_seconds": 15.2,
+          "recalibrated": {
+            "n": 1444,
+            "uno_c_tau60": 0.5997,
+            "ibs_1_60": 0.1856,
+            "calibration_mae_30d": 0.0567,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7426,
+            "stall_flag_rate": 0.1773,
+            "stall_precision": 0.6953,
+            "stall_recall": 0.2225,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6362,
+            "stall_brier": 0.2539,
+            "stall_calibration_mae": 0.0794,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.705,
+                "precision": 0.5904,
+                "recall": 0.7512
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.5623,
+                "precision": 0.6034,
+                "recall": 0.6125
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.4321,
+                "precision": 0.617,
+                "recall": 0.4813
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2008,
+                "precision": 0.6828,
+                "recall": 0.2475
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1773,
+                "precision": 0.6953,
+                "recall": 0.2225
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1226,
+                "precision": 0.7006,
+                "recall": 0.155
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1444,
+            "uno_c_tau60": 0.5995,
+            "ibs_1_60": 0.185,
+            "calibration_mae_30d": 0.0505,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7229,
+            "stall_flag_rate": 0.1669,
+            "stall_precision": 0.6846,
+            "stall_recall": 0.2062,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6379,
+            "stall_brier": 0.2551,
+            "stall_calibration_mae": 0.0981,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5762,
+                "precision": 0.5998,
+                "recall": 0.6238
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4695,
+                "precision": 0.615,
+                "recall": 0.5212
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3788,
+                "precision": 0.638,
+                "recall": 0.4363
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2625,
+                "precision": 0.6464,
+                "recall": 0.3063
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1669,
+                "precision": 0.6846,
+                "recall": 0.2062
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0838,
+                "precision": 0.7355,
+                "recall": 0.1113
+              }
+            ],
+            "params": {
+              "a": 1.2536,
+              "b": 1.2201
+            }
+          }
+        },
+        "pem_gbm": {
+          "n": 1444,
+          "uno_c_tau60": 0.5784,
+          "ibs_1_60": 0.1948,
+          "calibration_mae_30d": 0.0763,
+          "d_calibration_p": 0.0001,
+          "coverage_80": 0.7967,
+          "stall_flag_rate": 0.3137,
+          "stall_precision": 0.6026,
+          "stall_recall": 0.3412,
+          "stall_base_rate": 0.554,
+          "stall_ap": 0.6152,
+          "stall_brier": 0.2517,
+          "stall_calibration_mae": 0.0717,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.795,
+              "precision": 0.5723,
+              "recall": 0.8213
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.6904,
+              "precision": 0.5848,
+              "recall": 0.7288
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5727,
+              "precision": 0.5901,
+              "recall": 0.61
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.4342,
+              "precision": 0.6077,
+              "recall": 0.4763
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.3137,
+              "precision": 0.6026,
+              "recall": 0.3412
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.1974,
+              "precision": 0.6105,
+              "recall": 0.2175
+            }
+          ],
+          "fit_and_score_seconds": 20.5,
+          "recalibrated": {
+            "n": 1444,
+            "uno_c_tau60": 0.5791,
+            "ibs_1_60": 0.1926,
+            "calibration_mae_30d": 0.0846,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7682,
+            "stall_flag_rate": 0.1752,
+            "stall_precision": 0.6245,
+            "stall_recall": 0.1975,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6136,
+            "stall_brier": 0.265,
+            "stall_calibration_mae": 0.1216,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.588,
+                "precision": 0.5878,
+                "recall": 0.6238
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4114,
+                "precision": 0.6077,
+                "recall": 0.4512
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3241,
+                "precision": 0.609,
+                "recall": 0.3563
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2244,
+                "precision": 0.6235,
+                "recall": 0.2525
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1752,
+                "precision": 0.6245,
+                "recall": 0.1975
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1177,
+                "precision": 0.6353,
+                "recall": 0.135
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1444,
+            "uno_c_tau60": 0.5784,
+            "ibs_1_60": 0.192,
+            "calibration_mae_30d": 0.0878,
+            "d_calibration_p": 0.0001,
+            "coverage_80": 0.7605,
+            "stall_flag_rate": 0.169,
+            "stall_precision": 0.6311,
+            "stall_recall": 0.1925,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6152,
+            "stall_brier": 0.2647,
+            "stall_calibration_mae": 0.1223,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5436,
+                "precision": 0.5962,
+                "recall": 0.585
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4266,
+                "precision": 0.612,
+                "recall": 0.4713
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3317,
+                "precision": 0.6096,
+                "recall": 0.365
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2396,
+                "precision": 0.6243,
+                "recall": 0.27
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.169,
+                "precision": 0.6311,
+                "recall": 0.1925
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1101,
+                "precision": 0.6289,
+                "recall": 0.125
+              }
+            ],
+            "params": {
+              "a": 1.4703,
+              "b": 1.1087
+            }
+          }
+        },
+        "pem_glm": {
+          "n": 1444,
+          "uno_c_tau60": 0.5804,
+          "ibs_1_60": 0.1956,
+          "calibration_mae_30d": 0.0686,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.8062,
+          "stall_flag_rate": 0.3158,
+          "stall_precision": 0.625,
+          "stall_recall": 0.3563,
+          "stall_base_rate": 0.554,
+          "stall_ap": 0.6253,
+          "stall_brier": 0.2473,
+          "stall_calibration_mae": 0.0695,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.8234,
+              "precision": 0.5803,
+              "recall": 0.8625
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.7188,
+              "precision": 0.5906,
+              "recall": 0.7662
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5997,
+              "precision": 0.6016,
+              "recall": 0.6512
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.4578,
+              "precision": 0.5976,
+              "recall": 0.4938
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.3158,
+              "precision": 0.625,
+              "recall": 0.3563
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.2064,
+              "precision": 0.6275,
+              "recall": 0.2338
+            }
+          ],
+          "fit_and_score_seconds": 0.4,
+          "recalibrated": {
+            "n": 1444,
+            "uno_c_tau60": 0.5795,
+            "ibs_1_60": 0.1943,
+            "calibration_mae_30d": 0.0946,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7497,
+            "stall_flag_rate": 0.2237,
+            "stall_precision": 0.6285,
+            "stall_recall": 0.2537,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6239,
+            "stall_brier": 0.2648,
+            "stall_calibration_mae": 0.1308,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5048,
+                "precision": 0.6049,
+                "recall": 0.5513
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.356,
+                "precision": 0.6128,
+                "recall": 0.3937
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3483,
+                "precision": 0.6103,
+                "recall": 0.3837
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2327,
+                "precision": 0.628,
+                "recall": 0.2637
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.2237,
+                "precision": 0.6285,
+                "recall": 0.2537
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.106,
+                "precision": 0.6601,
+                "recall": 0.1263
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1444,
+            "uno_c_tau60": 0.5804,
+            "ibs_1_60": 0.1932,
+            "calibration_mae_30d": 0.1009,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.743,
+            "stall_flag_rate": 0.1794,
+            "stall_precision": 0.6332,
+            "stall_recall": 0.205,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6253,
+            "stall_brier": 0.263,
+            "stall_calibration_mae": 0.1229,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5346,
+                "precision": 0.6023,
+                "recall": 0.5813
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4266,
+                "precision": 0.599,
+                "recall": 0.4612
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3345,
+                "precision": 0.6149,
+                "recall": 0.3713
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2458,
+                "precision": 0.6338,
+                "recall": 0.2812
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1794,
+                "precision": 0.6332,
+                "recall": 0.205
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1122,
+                "precision": 0.6543,
+                "recall": 0.1325
+              }
+            ],
+            "params": {
+              "a": 1.6469,
+              "b": 1.2303
+            }
+          }
+        },
+        "static_cox": {
+          "n": 1444,
+          "uno_c_tau60": 0.4979,
+          "ibs_1_60": 0.2328,
+          "calibration_mae_30d": 0.1781,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.6774,
+          "stall_flag_rate": 0.0831,
+          "stall_precision": 0.4833,
+          "stall_recall": 0.0725,
+          "stall_base_rate": 0.554,
+          "stall_ap": 0.5369,
+          "stall_brier": 0.2996,
+          "stall_calibration_mae": 0.1924,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.428,
+              "precision": 0.5437,
+              "recall": 0.42
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.3276,
+              "precision": 0.5307,
+              "recall": 0.3137
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.2368,
+              "precision": 0.5351,
+              "recall": 0.2288
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1544,
+              "precision": 0.5202,
+              "recall": 0.145
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0831,
+              "precision": 0.4833,
+              "recall": 0.0725
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0353,
+              "precision": 0.4314,
+              "recall": 0.0275
+            }
+          ],
+          "fit_and_score_seconds": 0.3,
+          "recalibrated": {
+            "n": 1444,
+            "uno_c_tau60": 0.4977,
+            "ibs_1_60": 0.2169,
+            "calibration_mae_30d": 0.115,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8083,
+            "stall_flag_rate": 0.1073,
+            "stall_precision": 0.4839,
+            "stall_recall": 0.0938,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.5339,
+            "stall_brier": 0.2685,
+            "stall_calibration_mae": 0.1182,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6891,
+                "precision": 0.5508,
+                "recall": 0.685
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4675,
+                "precision": 0.5437,
+                "recall": 0.4587
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3864,
+                "precision": 0.5376,
+                "recall": 0.375
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1939,
+                "precision": 0.5286,
+                "recall": 0.185
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1073,
+                "precision": 0.4839,
+                "recall": 0.0938
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0263,
+                "precision": 0.4211,
+                "recall": 0.02
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1444,
+            "uno_c_tau60": 0.4979,
+            "ibs_1_60": 0.2163,
+            "calibration_mae_30d": 0.1096,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8199,
+            "stall_flag_rate": 0.1066,
+            "stall_precision": 0.487,
+            "stall_recall": 0.0938,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.5369,
+            "stall_brier": 0.2668,
+            "stall_calibration_mae": 0.1139,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6524,
+                "precision": 0.5499,
+                "recall": 0.6475
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.5042,
+                "precision": 0.5508,
+                "recall": 0.5012
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3615,
+                "precision": 0.5307,
+                "recall": 0.3463
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2209,
+                "precision": 0.5298,
+                "recall": 0.2112
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1066,
+                "precision": 0.487,
+                "recall": 0.0938
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0339,
+                "precision": 0.4286,
+                "recall": 0.0262
+              }
+            ],
+            "params": {
+              "a": 0.7495,
+              "b": 0.7085
+            }
+          }
+        },
+        "static_weibull_aft": {
+          "n": 1444,
+          "uno_c_tau60": 0.4942,
+          "ibs_1_60": 0.2341,
+          "calibration_mae_30d": 0.1742,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.6794,
+          "stall_flag_rate": 0.0817,
+          "stall_precision": 0.4831,
+          "stall_recall": 0.0712,
+          "stall_base_rate": 0.554,
+          "stall_ap": 0.5363,
+          "stall_brier": 0.3004,
+          "stall_calibration_mae": 0.1923,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.4176,
+              "precision": 0.534,
+              "recall": 0.4025
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.3199,
+              "precision": 0.539,
+              "recall": 0.3113
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.232,
+              "precision": 0.5284,
+              "recall": 0.2213
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1461,
+              "precision": 0.5118,
+              "recall": 0.135
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0817,
+              "precision": 0.4831,
+              "recall": 0.0712
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0298,
+              "precision": 0.4419,
+              "recall": 0.0238
+            }
+          ],
+          "fit_and_score_seconds": 0.8,
+          "recalibrated": {
+            "n": 1444,
+            "uno_c_tau60": 0.4948,
+            "ibs_1_60": 0.2173,
+            "calibration_mae_30d": 0.1354,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8434,
+            "stall_flag_rate": 0.1087,
+            "stall_precision": 0.5032,
+            "stall_recall": 0.0988,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.5362,
+            "stall_brier": 0.2677,
+            "stall_calibration_mae": 0.1102,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6814,
+                "precision": 0.5528,
+                "recall": 0.68
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.5062,
+                "precision": 0.5486,
+                "recall": 0.5012
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3719,
+                "precision": 0.5307,
+                "recall": 0.3563
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2064,
+                "precision": 0.5268,
+                "recall": 0.1963
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1087,
+                "precision": 0.5032,
+                "recall": 0.0988
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0235,
+                "precision": 0.5,
+                "recall": 0.0213
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1444,
+            "uno_c_tau60": 0.4942,
+            "ibs_1_60": 0.2167,
+            "calibration_mae_30d": 0.109,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8268,
+            "stall_flag_rate": 0.099,
+            "stall_precision": 0.4895,
+            "stall_recall": 0.0875,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.5363,
+            "stall_brier": 0.2663,
+            "stall_calibration_mae": 0.1124,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6586,
+                "precision": 0.5489,
+                "recall": 0.6525
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4979,
+                "precision": 0.548,
+                "recall": 0.4925
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3594,
+                "precision": 0.5318,
+                "recall": 0.345
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2168,
+                "precision": 0.5272,
+                "recall": 0.2062
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.099,
+                "precision": 0.4895,
+                "recall": 0.0875
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0263,
+                "precision": 0.4737,
+                "recall": 0.0225
+              }
+            ],
+            "params": {
+              "a": 0.7426,
+              "b": 0.6996
+            }
+          }
+        },
+        "static_xgb_aft": {
+          "n": 1444,
+          "uno_c_tau60": 0.4912,
+          "ibs_1_60": 0.2582,
+          "calibration_mae_30d": 0.2092,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.7261,
+          "stall_flag_rate": 0.5997,
+          "stall_precision": 0.5635,
+          "stall_recall": 0.61,
+          "stall_base_rate": 0.554,
+          "stall_ap": 0.5713,
+          "stall_brier": 0.2853,
+          "stall_calibration_mae": 0.175,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.8857,
+              "precision": 0.559,
+              "recall": 0.8938
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.8255,
+              "precision": 0.5579,
+              "recall": 0.8313
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.7715,
+              "precision": 0.5583,
+              "recall": 0.7775
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.687,
+              "precision": 0.5544,
+              "recall": 0.6875
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.5997,
+              "precision": 0.5635,
+              "recall": 0.61
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.5076,
+              "precision": 0.5634,
+              "recall": 0.5162
+            }
+          ],
+          "fit_and_score_seconds": 1.8,
+          "recalibrated": {
+            "n": 1444,
+            "uno_c_tau60": 0.492,
+            "ibs_1_60": 0.2436,
+            "calibration_mae_30d": 0.1663,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.9211,
+            "stall_flag_rate": 0.5173,
+            "stall_precision": 0.5636,
+            "stall_recall": 0.5262,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.577,
+            "stall_brier": 0.2694,
+            "stall_calibration_mae": 0.1312,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.8753,
+                "precision": 0.5601,
+                "recall": 0.885
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.7825,
+                "precision": 0.5584,
+                "recall": 0.7887
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.7202,
+                "precision": 0.5587,
+                "recall": 0.7262
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.5235,
+                "precision": 0.5661,
+                "recall": 0.535
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.5173,
+                "precision": 0.5636,
+                "recall": 0.5262
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.3587,
+                "precision": 0.5849,
+                "recall": 0.3787
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1444,
+            "uno_c_tau60": 0.4912,
+            "ibs_1_60": 0.2429,
+            "calibration_mae_30d": 0.1703,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8012,
+            "stall_flag_rate": 0.4952,
+            "stall_precision": 0.5608,
+            "stall_recall": 0.5012,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.5713,
+            "stall_brier": 0.2692,
+            "stall_calibration_mae": 0.1258,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.8767,
+                "precision": 0.56,
+                "recall": 0.8862
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.8047,
+                "precision": 0.5585,
+                "recall": 0.8113
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.714,
+                "precision": 0.5606,
+                "recall": 0.7225
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.606,
+                "precision": 0.5634,
+                "recall": 0.6162
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.4952,
+                "precision": 0.5608,
+                "recall": 0.5012
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.3691,
+                "precision": 0.5835,
+                "recall": 0.3887
+              }
+            ],
+            "params": {
+              "a": 0.953,
+              "b": 0.7489
+            }
+          }
+        },
+        "static_rsf_benchmark_only": {
+          "n": 1444,
+          "uno_c_tau60": 0.5261,
+          "ibs_1_60": 0.2134,
+          "calibration_mae_30d": 0.0841,
+          "d_calibration_p": 0.0003,
+          "coverage_80": 0.7906,
+          "stall_flag_rate": 0.2542,
+          "stall_precision": 0.5831,
+          "stall_recall": 0.2675,
+          "stall_base_rate": 0.554,
+          "stall_ap": 0.6031,
+          "stall_brier": 0.2492,
+          "stall_calibration_mae": 0.0555,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.9522,
+              "precision": 0.5556,
+              "recall": 0.955
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.8587,
+              "precision": 0.5702,
+              "recall": 0.8838
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.6835,
+              "precision": 0.5826,
+              "recall": 0.7188
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.4633,
+              "precision": 0.577,
+              "recall": 0.4825
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.2542,
+              "precision": 0.5831,
+              "recall": 0.2675
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.1274,
+              "precision": 0.6467,
+              "recall": 0.1487
+            }
+          ],
+          "fit_and_score_seconds": 29.2,
+          "recalibrated": {
+            "n": 1444,
+            "uno_c_tau60": 0.5263,
+            "ibs_1_60": 0.2204,
+            "calibration_mae_30d": 0.1199,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7693,
+            "stall_flag_rate": 0.349,
+            "stall_precision": 0.5774,
+            "stall_recall": 0.3638,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6018,
+            "stall_brier": 0.2524,
+            "stall_calibration_mae": 0.0849,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.9875,
+                "precision": 0.5533,
+                "recall": 0.9862
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.9501,
+                "precision": 0.5554,
+                "recall": 0.9525
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.8677,
+                "precision": 0.5666,
+                "recall": 0.8875
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.6807,
+                "precision": 0.5829,
+                "recall": 0.7163
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.349,
+                "precision": 0.5774,
+                "recall": 0.3638
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1648,
+                "precision": 0.6261,
+                "recall": 0.1862
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1444,
+            "uno_c_tau60": 0.5261,
+            "ibs_1_60": 0.2199,
+            "calibration_mae_30d": 0.1216,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7778,
+            "stall_flag_rate": 0.4211,
+            "stall_precision": 0.5773,
+            "stall_recall": 0.4387,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.6031,
+            "stall_brier": 0.2539,
+            "stall_calibration_mae": 0.0884,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.9903,
+                "precision": 0.5531,
+                "recall": 0.9888
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.9467,
+                "precision": 0.556,
+                "recall": 0.95
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.8435,
+                "precision": 0.5722,
+                "recall": 0.8712
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.6607,
+                "precision": 0.5828,
+                "recall": 0.695
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.4211,
+                "precision": 0.5773,
+                "recall": 0.4387
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.2175,
+                "precision": 0.5955,
+                "recall": 0.2338
+              }
+            ],
+            "params": {
+              "a": 0.8829,
+              "b": 1.0264
+            }
+          }
+        },
+        "marginal_km": {
+          "n": 1444,
+          "uno_c_tau60": 0.5563,
+          "ibs_1_60": 0.191,
+          "calibration_mae_30d": 0.0372,
+          "d_calibration_p": 0.7898,
+          "coverage_80": 0.7944,
+          "stall_flag_rate": 0.0215,
+          "stall_precision": 0.6774,
+          "stall_recall": 0.0262,
+          "stall_base_rate": 0.554,
+          "stall_ap": 0.5889,
+          "stall_brier": 0.2537,
+          "stall_calibration_mae": 0.0601,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.6911,
+              "precision": 0.5521,
+              "recall": 0.6887
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.5325,
+              "precision": 0.5618,
+              "recall": 0.54
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.3428,
+              "precision": 0.5697,
+              "recall": 0.3525
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1807,
+              "precision": 0.6284,
+              "recall": 0.205
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0215,
+              "precision": 0.6774,
+              "recall": 0.0262
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0,
+              "precision": NaN,
+              "recall": 0.0
+            }
+          ],
+          "fit_and_score_seconds": 0.0,
+          "recalibrated": {
+            "n": 1444,
+            "uno_c_tau60": 0.557,
+            "ibs_1_60": 0.1961,
+            "calibration_mae_30d": 0.0544,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.6604,
+            "stall_flag_rate": 0.0,
+            "stall_precision": NaN,
+            "stall_recall": 0.0,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.5904,
+            "stall_brier": 0.2557,
+            "stall_calibration_mae": 0.0811,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.7396,
+                "precision": 0.5524,
+                "recall": 0.7375
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4252,
+                "precision": 0.5749,
+                "recall": 0.4412
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3601,
+                "precision": 0.5712,
+                "recall": 0.3713
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1357,
+                "precision": 0.6582,
+                "recall": 0.1613
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1444,
+            "uno_c_tau60": 0.5563,
+            "ibs_1_60": 0.1949,
+            "calibration_mae_30d": 0.0782,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7035,
+            "stall_flag_rate": 0.0,
+            "stall_precision": NaN,
+            "stall_recall": 0.0,
+            "stall_base_rate": 0.554,
+            "stall_ap": 0.5889,
+            "stall_brier": 0.2669,
+            "stall_calibration_mae": 0.1204,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5145,
+                "precision": 0.5653,
+                "recall": 0.525
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.3594,
+                "precision": 0.5703,
+                "recall": 0.37
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.2181,
+                "precision": 0.5937,
+                "recall": 0.2338
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1046,
+                "precision": 0.702,
+                "recall": 0.1325
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              }
+            ],
+            "params": {
+              "a": 1.3225,
+              "b": 1.283
+            }
+          }
+        }
+      }
+    },
+    {
+      "origin": "2025-10-31",
+      "observe_until": "2025-12-29",
+      "n_train_rows": 102004,
+      "metrics": {
+        "landmark_cr_gbm": {
+          "n": 1472,
+          "uno_c_tau60": 0.6133,
+          "ibs_1_60": 0.1786,
+          "calibration_mae_30d": 0.0342,
+          "d_calibration_p": 0.5587,
+          "coverage_80": 0.8034,
+          "stall_flag_rate": 0.2853,
+          "stall_precision": 0.7405,
+          "stall_recall": 0.3534,
+          "stall_base_rate": 0.5978,
+          "stall_ap": 0.7181,
+          "stall_brier": 0.2268,
+          "stall_calibration_mae": 0.0347,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.8227,
+              "precision": 0.6383,
+              "recall": 0.8784
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.7242,
+              "precision": 0.6548,
+              "recall": 0.7932
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5965,
+              "precision": 0.6834,
+              "recall": 0.6818
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.4395,
+              "precision": 0.7079,
+              "recall": 0.5205
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.2853,
+              "precision": 0.7405,
+              "recall": 0.3534
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.1223,
+              "precision": 0.7833,
+              "recall": 0.1602
+            }
+          ],
+          "fit_and_score_seconds": 25.7,
+          "recalibrated": {
+            "n": 1472,
+            "uno_c_tau60": 0.6116,
+            "ibs_1_60": 0.183,
+            "calibration_mae_30d": 0.0765,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7477,
+            "stall_flag_rate": 0.1977,
+            "stall_precision": 0.7216,
+            "stall_recall": 0.2386,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6729,
+            "stall_brier": 0.2649,
+            "stall_calibration_mae": 0.1187,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.7045,
+                "precision": 0.6287,
+                "recall": 0.7409
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.536,
+                "precision": 0.6553,
+                "recall": 0.5875
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.409,
+                "precision": 0.6694,
+                "recall": 0.458
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.4022,
+                "precision": 0.6706,
+                "recall": 0.4511
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1977,
+                "precision": 0.7216,
+                "recall": 0.2386
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0713,
+                "precision": 0.7524,
+                "recall": 0.0898
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1472,
+            "uno_c_tau60": 0.6133,
+            "ibs_1_60": 0.1822,
+            "calibration_mae_30d": 0.081,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7292,
+            "stall_flag_rate": 0.1746,
+            "stall_precision": 0.7588,
+            "stall_recall": 0.2216,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6737,
+            "stall_brier": 0.2638,
+            "stall_calibration_mae": 0.1316,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5611,
+                "precision": 0.6477,
+                "recall": 0.608
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4728,
+                "precision": 0.6595,
+                "recall": 0.5216
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3655,
+                "precision": 0.684,
+                "recall": 0.4182
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2812,
+                "precision": 0.6908,
+                "recall": 0.325
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1746,
+                "precision": 0.7588,
+                "recall": 0.2216
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0713,
+                "precision": 0.7524,
+                "recall": 0.0898
+              }
+            ],
+            "params": {
+              "a": 1.2836,
+              "b": 1.2359
+            }
+          }
+        },
+        "landmark_pem_gbm": {
+          "n": 1472,
+          "uno_c_tau60": 0.612,
+          "ibs_1_60": 0.1802,
+          "calibration_mae_30d": 0.0431,
+          "d_calibration_p": 0.2707,
+          "coverage_80": 0.7996,
+          "stall_flag_rate": 0.2011,
+          "stall_precision": 0.7297,
+          "stall_recall": 0.2455,
+          "stall_base_rate": 0.5978,
+          "stall_ap": 0.6741,
+          "stall_brier": 0.245,
+          "stall_calibration_mae": 0.0793,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.6957,
+              "precision": 0.6377,
+              "recall": 0.742
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.587,
+              "precision": 0.6481,
+              "recall": 0.6364
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.4606,
+              "precision": 0.6637,
+              "recall": 0.5114
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.3349,
+              "precision": 0.6795,
+              "recall": 0.3807
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.2011,
+              "precision": 0.7297,
+              "recall": 0.2455
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0788,
+              "precision": 0.7414,
+              "recall": 0.0977
+            }
+          ],
+          "fit_and_score_seconds": 18.3,
+          "recalibrated": {
+            "n": 1472,
+            "uno_c_tau60": 0.6123,
+            "ibs_1_60": 0.1852,
+            "calibration_mae_30d": 0.0796,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7517,
+            "stall_flag_rate": 0.199,
+            "stall_precision": 0.7372,
+            "stall_recall": 0.2455,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6759,
+            "stall_brier": 0.2615,
+            "stall_calibration_mae": 0.1215,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6936,
+                "precision": 0.6376,
+                "recall": 0.7398
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4959,
+                "precision": 0.6658,
+                "recall": 0.5523
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3845,
+                "precision": 0.6767,
+                "recall": 0.4352
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.3702,
+                "precision": 0.6752,
+                "recall": 0.4182
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.199,
+                "precision": 0.7372,
+                "recall": 0.2455
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.051,
+                "precision": 0.7333,
+                "recall": 0.0625
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1472,
+            "uno_c_tau60": 0.612,
+            "ibs_1_60": 0.1842,
+            "calibration_mae_30d": 0.0812,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7243,
+            "stall_flag_rate": 0.159,
+            "stall_precision": 0.7222,
+            "stall_recall": 0.192,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6741,
+            "stall_brier": 0.2609,
+            "stall_calibration_mae": 0.1326,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.57,
+                "precision": 0.6508,
+                "recall": 0.6205
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4654,
+                "precision": 0.6642,
+                "recall": 0.517
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3655,
+                "precision": 0.6766,
+                "recall": 0.4136
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2656,
+                "precision": 0.7008,
+                "recall": 0.3114
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.159,
+                "precision": 0.7222,
+                "recall": 0.192
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0679,
+                "precision": 0.73,
+                "recall": 0.083
+              }
+            ],
+            "params": {
+              "a": 1.2923,
+              "b": 1.2262
+            }
+          }
+        },
+        "pem_gbm": {
+          "n": 1472,
+          "uno_c_tau60": 0.5916,
+          "ibs_1_60": 0.1861,
+          "calibration_mae_30d": 0.062,
+          "d_calibration_p": 0.8225,
+          "coverage_80": 0.8091,
+          "stall_flag_rate": 0.286,
+          "stall_precision": 0.6793,
+          "stall_recall": 0.325,
+          "stall_base_rate": 0.5978,
+          "stall_ap": 0.6654,
+          "stall_brier": 0.2451,
+          "stall_calibration_mae": 0.0795,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.7656,
+              "precision": 0.6176,
+              "recall": 0.7909
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.6549,
+              "precision": 0.6224,
+              "recall": 0.6818
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5319,
+              "precision": 0.6373,
+              "recall": 0.567
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.4022,
+              "precision": 0.6537,
+              "recall": 0.4398
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.286,
+              "precision": 0.6793,
+              "recall": 0.325
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.1827,
+              "precision": 0.7361,
+              "recall": 0.225
+            }
+          ],
+          "fit_and_score_seconds": 22.0,
+          "recalibrated": {
+            "n": 1472,
+            "uno_c_tau60": 0.5891,
+            "ibs_1_60": 0.19,
+            "calibration_mae_30d": 0.1077,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7633,
+            "stall_flag_rate": 0.1372,
+            "stall_precision": 0.7574,
+            "stall_recall": 0.1739,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6636,
+            "stall_brier": 0.2734,
+            "stall_calibration_mae": 0.1505,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.4341,
+                "precision": 0.6463,
+                "recall": 0.4693
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4307,
+                "precision": 0.6467,
+                "recall": 0.4659
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.4164,
+                "precision": 0.646,
+                "recall": 0.45
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1916,
+                "precision": 0.7305,
+                "recall": 0.2341
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1372,
+                "precision": 0.7574,
+                "recall": 0.1739
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1216,
+                "precision": 0.7598,
+                "recall": 0.1545
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1472,
+            "uno_c_tau60": 0.5916,
+            "ibs_1_60": 0.1892,
+            "calibration_mae_30d": 0.1056,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.76,
+            "stall_flag_rate": 0.1501,
+            "stall_precision": 0.7557,
+            "stall_recall": 0.1898,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6654,
+            "stall_brier": 0.272,
+            "stall_calibration_mae": 0.1527,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.4823,
+                "precision": 0.6423,
+                "recall": 0.5182
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.3798,
+                "precision": 0.6547,
+                "recall": 0.4159
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.2901,
+                "precision": 0.6838,
+                "recall": 0.3318
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2092,
+                "precision": 0.7143,
+                "recall": 0.25
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1501,
+                "precision": 0.7557,
+                "recall": 0.1898
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0985,
+                "precision": 0.7586,
+                "recall": 0.125
+              }
+            ],
+            "params": {
+              "a": 1.5159,
+              "b": 1.1109
+            }
+          }
+        },
+        "pem_glm": {
+          "n": 1472,
+          "uno_c_tau60": 0.5911,
+          "ibs_1_60": 0.1873,
+          "calibration_mae_30d": 0.0507,
+          "d_calibration_p": 0.0914,
+          "coverage_80": 0.8203,
+          "stall_flag_rate": 0.3111,
+          "stall_precision": 0.6747,
+          "stall_recall": 0.3511,
+          "stall_base_rate": 0.5978,
+          "stall_ap": 0.6766,
+          "stall_brier": 0.2422,
+          "stall_calibration_mae": 0.06,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.8111,
+              "precision": 0.6131,
+              "recall": 0.8318
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.7004,
+              "precision": 0.6237,
+              "recall": 0.7307
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5707,
+              "precision": 0.631,
+              "recall": 0.6023
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.4518,
+              "precision": 0.6586,
+              "recall": 0.4977
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.3111,
+              "precision": 0.6747,
+              "recall": 0.3511
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.2011,
+              "precision": 0.723,
+              "recall": 0.2432
+            }
+          ],
+          "fit_and_score_seconds": 0.5,
+          "recalibrated": {
+            "n": 1472,
+            "uno_c_tau60": 0.588,
+            "ibs_1_60": 0.1897,
+            "calibration_mae_30d": 0.1109,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7651,
+            "stall_flag_rate": 0.2432,
+            "stall_precision": 0.6927,
+            "stall_recall": 0.2818,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6732,
+            "stall_brier": 0.27,
+            "stall_calibration_mae": 0.1514,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.555,
+                "precision": 0.6353,
+                "recall": 0.5898
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.2976,
+                "precision": 0.6735,
+                "recall": 0.3352
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.2636,
+                "precision": 0.6933,
+                "recall": 0.3057
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2507,
+                "precision": 0.6911,
+                "recall": 0.2898
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.2432,
+                "precision": 0.6927,
+                "recall": 0.2818
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.1012,
+                "precision": 0.7987,
+                "recall": 0.1352
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1472,
+            "uno_c_tau60": 0.5911,
+            "ibs_1_60": 0.1889,
+            "calibration_mae_30d": 0.1046,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7625,
+            "stall_flag_rate": 0.1596,
+            "stall_precision": 0.7404,
+            "stall_recall": 0.1977,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6766,
+            "stall_brier": 0.2688,
+            "stall_calibration_mae": 0.1433,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5088,
+                "precision": 0.6462,
+                "recall": 0.55
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4022,
+                "precision": 0.6588,
+                "recall": 0.4432
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.3071,
+                "precision": 0.6748,
+                "recall": 0.3466
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2208,
+                "precision": 0.7138,
+                "recall": 0.2636
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1596,
+                "precision": 0.7404,
+                "recall": 0.1977
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0992,
+                "precision": 0.7945,
+                "recall": 0.1318
+              }
+            ],
+            "params": {
+              "a": 1.6143,
+              "b": 1.1662
+            }
+          }
+        },
+        "static_cox": {
+          "n": 1472,
+          "uno_c_tau60": 0.4897,
+          "ibs_1_60": 0.2304,
+          "calibration_mae_30d": 0.1616,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.6998,
+          "stall_flag_rate": 0.1012,
+          "stall_precision": 0.5839,
+          "stall_recall": 0.0989,
+          "stall_base_rate": 0.5978,
+          "stall_ap": 0.5933,
+          "stall_brier": 0.2973,
+          "stall_calibration_mae": 0.1847,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.5014,
+              "precision": 0.5908,
+              "recall": 0.4955
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.3995,
+              "precision": 0.5935,
+              "recall": 0.3966
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.284,
+              "precision": 0.61,
+              "recall": 0.2898
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1793,
+              "precision": 0.6023,
+              "recall": 0.1807
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.1012,
+              "precision": 0.5839,
+              "recall": 0.0989
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0428,
+              "precision": 0.5873,
+              "recall": 0.042
+            }
+          ],
+          "fit_and_score_seconds": 0.4,
+          "recalibrated": {
+            "n": 1472,
+            "uno_c_tau60": 0.4896,
+            "ibs_1_60": 0.2167,
+            "calibration_mae_30d": 0.1382,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8406,
+            "stall_flag_rate": 0.1189,
+            "stall_precision": 0.5943,
+            "stall_recall": 0.1182,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.5954,
+            "stall_brier": 0.2691,
+            "stall_calibration_mae": 0.1174,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5958,
+                "precision": 0.5838,
+                "recall": 0.5818
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.5761,
+                "precision": 0.5849,
+                "recall": 0.5636
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.5496,
+                "precision": 0.5896,
+                "recall": 0.542
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2683,
+                "precision": 0.6127,
+                "recall": 0.275
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1189,
+                "precision": 0.5943,
+                "recall": 0.1182
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.051,
+                "precision": 0.6,
+                "recall": 0.0511
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1472,
+            "uno_c_tau60": 0.4897,
+            "ibs_1_60": 0.2159,
+            "calibration_mae_30d": 0.1123,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8081,
+            "stall_flag_rate": 0.1311,
+            "stall_precision": 0.5959,
+            "stall_recall": 0.1307,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.5933,
+            "stall_brier": 0.267,
+            "stall_calibration_mae": 0.1153,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.68,
+                "precision": 0.5894,
+                "recall": 0.6705
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.5611,
+                "precision": 0.5823,
+                "recall": 0.5466
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.4212,
+                "precision": 0.6,
+                "recall": 0.4227
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2568,
+                "precision": 0.6111,
+                "recall": 0.2625
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1311,
+                "precision": 0.5959,
+                "recall": 0.1307
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0448,
+                "precision": 0.5909,
+                "recall": 0.0443
+              }
+            ],
+            "params": {
+              "a": 0.7731,
+              "b": 0.7616
+            }
+          }
+        },
+        "static_weibull_aft": {
+          "n": 1472,
+          "uno_c_tau60": 0.4882,
+          "ibs_1_60": 0.2319,
+          "calibration_mae_30d": 0.1633,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.7036,
+          "stall_flag_rate": 0.0958,
+          "stall_precision": 0.5816,
+          "stall_recall": 0.0932,
+          "stall_base_rate": 0.5978,
+          "stall_ap": 0.5898,
+          "stall_brier": 0.2994,
+          "stall_calibration_mae": 0.1884,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.4905,
+              "precision": 0.59,
+              "recall": 0.4841
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.3879,
+              "precision": 0.5884,
+              "recall": 0.3818
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.2704,
+              "precision": 0.603,
+              "recall": 0.2727
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1753,
+              "precision": 0.6008,
+              "recall": 0.1761
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0958,
+              "precision": 0.5816,
+              "recall": 0.0932
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0367,
+              "precision": 0.537,
+              "recall": 0.033
+            }
+          ],
+          "fit_and_score_seconds": 0.5,
+          "recalibrated": {
+            "n": 1472,
+            "uno_c_tau60": 0.4853,
+            "ibs_1_60": 0.2173,
+            "calibration_mae_30d": 0.1322,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8424,
+            "stall_flag_rate": 0.1236,
+            "stall_precision": 0.5824,
+            "stall_recall": 0.1205,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.5882,
+            "stall_brier": 0.27,
+            "stall_calibration_mae": 0.1216,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6114,
+                "precision": 0.5844,
+                "recall": 0.5977
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.606,
+                "precision": 0.5852,
+                "recall": 0.5932
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.5408,
+                "precision": 0.5842,
+                "recall": 0.5284
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2704,
+                "precision": 0.603,
+                "recall": 0.2727
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1236,
+                "precision": 0.5824,
+                "recall": 0.1205
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0605,
+                "precision": 0.5843,
+                "recall": 0.0591
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1472,
+            "uno_c_tau60": 0.4882,
+            "ibs_1_60": 0.2165,
+            "calibration_mae_30d": 0.1112,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8129,
+            "stall_flag_rate": 0.1243,
+            "stall_precision": 0.5847,
+            "stall_recall": 0.1216,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.5898,
+            "stall_brier": 0.2674,
+            "stall_calibration_mae": 0.1199,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.6827,
+                "precision": 0.594,
+                "recall": 0.6784
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.5591,
+                "precision": 0.5857,
+                "recall": 0.5477
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.4151,
+                "precision": 0.5957,
+                "recall": 0.4136
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.2609,
+                "precision": 0.6016,
+                "recall": 0.2625
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.1243,
+                "precision": 0.5847,
+                "recall": 0.1216
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0455,
+                "precision": 0.5821,
+                "recall": 0.0443
+              }
+            ],
+            "params": {
+              "a": 0.765,
+              "b": 0.7575
+            }
+          }
+        },
+        "static_xgb_aft": {
+          "n": 1472,
+          "uno_c_tau60": 0.4418,
+          "ibs_1_60": 0.2401,
+          "calibration_mae_30d": 0.1892,
+          "d_calibration_p": 0.2606,
+          "coverage_80": 0.7907,
+          "stall_flag_rate": 0.4076,
+          "stall_precision": 0.5883,
+          "stall_recall": 0.4011,
+          "stall_base_rate": 0.5978,
+          "stall_ap": 0.6038,
+          "stall_brier": 0.2684,
+          "stall_calibration_mae": 0.1496,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.8098,
+              "precision": 0.5814,
+              "recall": 0.7875
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.7072,
+              "precision": 0.5735,
+              "recall": 0.6784
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.5958,
+              "precision": 0.5724,
+              "recall": 0.5705
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.5183,
+              "precision": 0.5714,
+              "recall": 0.4955
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.4076,
+              "precision": 0.5883,
+              "recall": 0.4011
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.284,
+              "precision": 0.6053,
+              "recall": 0.2875
+            }
+          ],
+          "fit_and_score_seconds": 1.5,
+          "recalibrated": {
+            "n": 1472,
+            "uno_c_tau60": 0.4407,
+            "ibs_1_60": 0.2406,
+            "calibration_mae_30d": 0.1409,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8773,
+            "stall_flag_rate": 0.002,
+            "stall_precision": 0.3333,
+            "stall_recall": 0.0011,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6048,
+            "stall_brier": 0.2772,
+            "stall_calibration_mae": 0.1555,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.4158,
+                "precision": 0.5833,
+                "recall": 0.4057
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.3404,
+                "precision": 0.5948,
+                "recall": 0.3386
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.0883,
+                "precision": 0.6846,
+                "recall": 0.1011
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.0428,
+                "precision": 0.6984,
+                "recall": 0.05
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.002,
+                "precision": 0.3333,
+                "recall": 0.0011
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1472,
+            "uno_c_tau60": 0.4418,
+            "ibs_1_60": 0.2384,
+            "calibration_mae_30d": 0.145,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.8892,
+            "stall_flag_rate": 0.002,
+            "stall_precision": 0.3333,
+            "stall_recall": 0.0011,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6038,
+            "stall_brier": 0.2778,
+            "stall_calibration_mae": 0.1581,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.4755,
+                "precision": 0.5814,
+                "recall": 0.4625
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.3003,
+                "precision": 0.6109,
+                "recall": 0.3068
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.1338,
+                "precision": 0.6447,
+                "recall": 0.1443
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.0306,
+                "precision": 0.7556,
+                "recall": 0.0386
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.002,
+                "precision": 0.3333,
+                "recall": 0.0011
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              }
+            ],
+            "params": {
+              "a": 1.188,
+              "b": 0.5371
+            }
+          }
+        },
+        "static_rsf_benchmark_only": {
+          "n": 1472,
+          "uno_c_tau60": 0.4706,
+          "ibs_1_60": 0.2166,
+          "calibration_mae_30d": 0.1234,
+          "d_calibration_p": 0.0,
+          "coverage_80": 0.788,
+          "stall_flag_rate": 0.0666,
+          "stall_precision": 0.6531,
+          "stall_recall": 0.0727,
+          "stall_base_rate": 0.5978,
+          "stall_ap": 0.6036,
+          "stall_brier": 0.2653,
+          "stall_calibration_mae": 0.1291,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.5883,
+              "precision": 0.5774,
+              "recall": 0.5682
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.3825,
+              "precision": 0.5915,
+              "recall": 0.3784
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.212,
+              "precision": 0.5994,
+              "recall": 0.2125
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1168,
+              "precision": 0.657,
+              "recall": 0.1284
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0666,
+              "precision": 0.6531,
+              "recall": 0.0727
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0312,
+              "precision": 0.587,
+              "recall": 0.0307
+            }
+          ],
+          "fit_and_score_seconds": 34.9,
+          "recalibrated": {
+            "n": 1472,
+            "uno_c_tau60": 0.4706,
+            "ibs_1_60": 0.2565,
+            "calibration_mae_30d": 0.2232,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.6242,
+            "stall_flag_rate": 0.0442,
+            "stall_precision": 0.6462,
+            "stall_recall": 0.0477,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6047,
+            "stall_brier": 0.3283,
+            "stall_calibration_mae": 0.262,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.216,
+                "precision": 0.5912,
+                "recall": 0.2136
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.1433,
+                "precision": 0.6398,
+                "recall": 0.1534
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.0645,
+                "precision": 0.6526,
+                "recall": 0.0705
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.0469,
+                "precision": 0.6522,
+                "recall": 0.0511
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0442,
+                "precision": 0.6462,
+                "recall": 0.0477
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0143,
+                "precision": 0.7143,
+                "recall": 0.017
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1472,
+            "uno_c_tau60": 0.4706,
+            "ibs_1_60": 0.2466,
+            "calibration_mae_30d": 0.2205,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.6637,
+            "stall_flag_rate": 0.0224,
+            "stall_precision": 0.6667,
+            "stall_recall": 0.025,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6036,
+            "stall_brier": 0.3231,
+            "stall_calibration_mae": 0.2664,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.1562,
+                "precision": 0.6217,
+                "recall": 0.1625
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.0958,
+                "precision": 0.6667,
+                "recall": 0.1068
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.0625,
+                "precision": 0.6522,
+                "recall": 0.0682
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.0333,
+                "precision": 0.6122,
+                "recall": 0.0341
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0224,
+                "precision": 0.6667,
+                "recall": 0.025
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0149,
+                "precision": 0.7273,
+                "recall": 0.0182
+              }
+            ],
+            "params": {
+              "a": 1.5655,
+              "b": 1.1219
+            }
+          }
+        },
+        "marginal_km": {
+          "n": 1472,
+          "uno_c_tau60": 0.5671,
+          "ibs_1_60": 0.1857,
+          "calibration_mae_30d": 0.0445,
+          "d_calibration_p": 0.0978,
+          "coverage_80": 0.8077,
+          "stall_flag_rate": 0.0312,
+          "stall_precision": 0.6739,
+          "stall_recall": 0.0352,
+          "stall_base_rate": 0.5978,
+          "stall_ap": 0.6405,
+          "stall_brier": 0.2503,
+          "stall_calibration_mae": 0.0866,
+          "threshold_sweep": [
+            {
+              "threshold": 0.45,
+              "flag_rate": 0.7194,
+              "precision": 0.5892,
+              "recall": 0.7091
+            },
+            {
+              "threshold": 0.5,
+              "flag_rate": 0.5448,
+              "precision": 0.6135,
+              "recall": 0.5591
+            },
+            {
+              "threshold": 0.55,
+              "flag_rate": 0.3499,
+              "precision": 0.6544,
+              "recall": 0.383
+            },
+            {
+              "threshold": 0.6,
+              "flag_rate": 0.1678,
+              "precision": 0.7085,
+              "recall": 0.1989
+            },
+            {
+              "threshold": 0.65,
+              "flag_rate": 0.0312,
+              "precision": 0.6739,
+              "recall": 0.0352
+            },
+            {
+              "threshold": 0.7,
+              "flag_rate": 0.0,
+              "precision": NaN,
+              "recall": 0.0
+            }
+          ],
+          "fit_and_score_seconds": 0.0,
+          "recalibrated": {
+            "n": 1472,
+            "uno_c_tau60": 0.5637,
+            "ibs_1_60": 0.1883,
+            "calibration_mae_30d": 0.0503,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.6923,
+            "stall_flag_rate": 0.0537,
+            "stall_precision": 0.6962,
+            "stall_recall": 0.0625,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6356,
+            "stall_brier": 0.2556,
+            "stall_calibration_mae": 0.0969,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.7561,
+                "precision": 0.5885,
+                "recall": 0.7443
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4395,
+                "precision": 0.6368,
+                "recall": 0.4682
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.4382,
+                "precision": 0.6372,
+                "recall": 0.467
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1678,
+                "precision": 0.7085,
+                "recall": 0.1989
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0537,
+                "precision": 0.6962,
+                "recall": 0.0625
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              }
+            ]
+          },
+          "recalibrated_power": {
+            "n": 1472,
+            "uno_c_tau60": 0.5671,
+            "ibs_1_60": 0.1888,
+            "calibration_mae_30d": 0.0807,
+            "d_calibration_p": 0.0,
+            "coverage_80": 0.7266,
+            "stall_flag_rate": 0.0537,
+            "stall_precision": 0.6962,
+            "stall_recall": 0.0625,
+            "stall_base_rate": 0.5978,
+            "stall_ap": 0.6405,
+            "stall_brier": 0.2632,
+            "stall_calibration_mae": 0.1292,
+            "threshold_sweep": [
+              {
+                "threshold": 0.45,
+                "flag_rate": 0.5598,
+                "precision": 0.6129,
+                "recall": 0.5739
+              },
+              {
+                "threshold": 0.5,
+                "flag_rate": 0.4192,
+                "precision": 0.6418,
+                "recall": 0.45
+              },
+              {
+                "threshold": 0.55,
+                "flag_rate": 0.2683,
+                "precision": 0.681,
+                "recall": 0.3057
+              },
+              {
+                "threshold": 0.6,
+                "flag_rate": 0.1467,
+                "precision": 0.7083,
+                "recall": 0.1739
+              },
+              {
+                "threshold": 0.65,
+                "flag_rate": 0.0537,
+                "precision": 0.6962,
+                "recall": 0.0625
+              },
+              {
+                "threshold": 0.7,
+                "flag_rate": 0.0,
+                "precision": NaN,
+                "recall": 0.0
+              }
+            ],
+            "params": {
+              "a": 1.2767,
+              "b": 1.3055
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    "landmark_cr_gbm",
+    "landmark_pem_gbm",
+    "pem_gbm",
+    "pem_glm",
+    "static_cox",
+    "static_weibull_aft",
+    "static_xgb_aft",
+    "static_rsf_benchmark_only",
+    "marginal_km"
+  ],
+  "horizon_days": 60,
+  "threshold": 0.65,
+  "data_fingerprint": "18f099b072474c5e2ea5c0a94df9a31607296fab32294151f5dfac7c1a9a184a",
+  "config_sha256": "991127f0c179fe588751f7cf2bad80af4eb864213427b96065039c6e9571db45",
+  "code_sha256": "4d5074ae033821cf53c8f17a20b60d8d351cdde863ef9819960ca0c3a132d52d",
+  "summary": {
+    "landmark_cr_gbm": {
+      "uno_c_tau60": 0.6083,
+      "ibs_1_60": 0.1786,
+      "calibration_mae_30d": 0.0396,
+      "coverage_80": 0.7995,
+      "stall_precision": 0.7122,
+      "stall_recall": 0.2853,
+      "stall_ap": 0.6746,
+      "stall_flag_rate": 0.225,
+      "stall_brier": 0.2343,
+      "stall_calibration_mae": 0.0418,
+      "d_calibration_pass_share": 1.0,
+      "recalibrated_calibration_mae_30d": 0.0558,
+      "power_recalibrated_calibration_mae_30d": 0.0591,
+      "power_recalibrated_ibs_1_60": 0.1811,
+      "power_recalibration_wins": 0,
+      "raw_calibration_mae_30d_same_origins": 0.0367,
+      "_origins": [
+        "2025-05-31",
+        "2025-07-31",
+        "2025-09-30",
+        "2025-10-31"
+      ]
+    },
+    "landmark_pem_gbm": {
+      "uno_c_tau60": 0.6085,
+      "ibs_1_60": 0.1802,
+      "calibration_mae_30d": 0.0345,
+      "coverage_80": 0.7984,
+      "stall_precision": 0.7128,
+      "stall_recall": 0.2199,
+      "stall_ap": 0.6512,
+      "stall_flag_rate": 0.1734,
+      "stall_brier": 0.2458,
+      "stall_calibration_mae": 0.0653,
+      "d_calibration_pass_share": 1.0,
+      "recalibrated_calibration_mae_30d": 0.0555,
+      "power_recalibrated_calibration_mae_30d": 0.0531,
+      "power_recalibrated_ibs_1_60": 0.1828,
+      "power_recalibration_wins": 1,
+      "raw_calibration_mae_30d_same_origins": 0.0328,
+      "_origins": [
+        "2025-05-31",
+        "2025-07-31",
+        "2025-09-30",
+        "2025-10-31"
+      ]
+    },
+    "pem_gbm": {
+      "uno_c_tau60": 0.5887,
+      "ibs_1_60": 0.1895,
+      "calibration_mae_30d": 0.0657,
+      "coverage_80": 0.8066,
+      "stall_precision": 0.6451,
+      "stall_recall": 0.3272,
+      "stall_ap": 0.6323,
+      "stall_flag_rate": 0.285,
+      "stall_brier": 0.2489,
+      "stall_calibration_mae": 0.0763,
+      "d_calibration_pass_share": 0.25,
+      "recalibrated_calibration_mae_30d": 0.0828,
+      "power_recalibrated_calibration_mae_30d": 0.0834,
+      "power_recalibrated_ibs_1_60": 0.1895,
+      "power_recalibration_wins": 1,
+      "raw_calibration_mae_30d_same_origins": 0.0662,
+      "_origins": [
+        "2025-05-31",
+        "2025-07-31",
+        "2025-09-30",
+        "2025-10-31"
+      ]
+    },
+    "pem_glm": {
+      "uno_c_tau60": 0.5909,
+      "ibs_1_60": 0.1898,
+      "calibration_mae_30d": 0.0594,
+      "coverage_80": 0.8195,
+      "stall_precision": 0.6601,
+      "stall_recall": 0.3378,
+      "stall_ap": 0.642,
+      "stall_flag_rate": 0.2879,
+      "stall_brier": 0.2446,
+      "stall_calibration_mae": 0.0552,
+      "d_calibration_pass_share": 0.25,
+      "recalibrated_calibration_mae_30d": 0.0839,
+      "power_recalibrated_calibration_mae_30d": 0.0862,
+      "power_recalibrated_ibs_1_60": 0.1894,
+      "power_recalibration_wins": 1,
+      "raw_calibration_mae_30d_same_origins": 0.062,
+      "_origins": [
+        "2025-05-31",
+        "2025-07-31",
+        "2025-09-30",
+        "2025-10-31"
+      ]
+    },
+    "static_cox": {
+      "uno_c_tau60": 0.4884,
+      "ibs_1_60": 0.2311,
+      "calibration_mae_30d": 0.1819,
+      "coverage_80": 0.6887,
+      "stall_precision": 0.5381,
+      "stall_recall": 0.0745,
+      "stall_ap": 0.5488,
+      "stall_flag_rate": 0.078,
+      "stall_brier": 0.3033,
+      "stall_calibration_mae": 0.1962,
+      "d_calibration_pass_share": 0.0,
+      "recalibrated_calibration_mae_30d": 0.1445,
+      "power_recalibrated_calibration_mae_30d": 0.1307,
+      "power_recalibrated_ibs_1_60": 0.2177,
+      "power_recalibration_wins": 3,
+      "raw_calibration_mae_30d_same_origins": 0.1794,
+      "_origins": [
+        "2025-05-31",
+        "2025-07-31",
+        "2025-09-30",
+        "2025-10-31"
+      ]
+    },
+    "static_weibull_aft": {
+      "uno_c_tau60": 0.4855,
+      "ibs_1_60": 0.2328,
+      "calibration_mae_30d": 0.1813,
+      "coverage_80": 0.6911,
+      "stall_precision": 0.5392,
+      "stall_recall": 0.0701,
+      "stall_ap": 0.5465,
+      "stall_flag_rate": 0.0734,
+      "stall_brier": 0.3046,
+      "stall_calibration_mae": 0.1972,
+      "d_calibration_pass_share": 0.0,
+      "recalibrated_calibration_mae_30d": 0.1488,
+      "power_recalibrated_calibration_mae_30d": 0.1315,
+      "power_recalibrated_ibs_1_60": 0.2184,
+      "power_recalibration_wins": 3,
+      "raw_calibration_mae_30d_same_origins": 0.1802,
+      "_origins": [
+        "2025-05-31",
+        "2025-07-31",
+        "2025-09-30",
+        "2025-10-31"
+      ]
+    },
+    "static_xgb_aft": {
+      "uno_c_tau60": 0.4703,
+      "ibs_1_60": 0.2591,
+      "calibration_mae_30d": 0.2233,
+      "coverage_80": 0.741,
+      "stall_precision": 0.5552,
+      "stall_recall": 0.5427,
+      "stall_ap": 0.5732,
+      "stall_flag_rate": 0.5445,
+      "stall_brier": 0.2894,
+      "stall_calibration_mae": 0.1849,
+      "d_calibration_pass_share": 0.5,
+      "recalibrated_calibration_mae_30d": 0.2283,
+      "power_recalibrated_calibration_mae_30d": 0.2254,
+      "power_recalibrated_ibs_1_60": 0.2735,
+      "power_recalibration_wins": 2,
+      "raw_calibration_mae_30d_same_origins": 0.1943,
+      "_origins": [
+        "2025-05-31",
+        "2025-07-31",
+        "2025-09-30",
+        "2025-10-31"
+      ]
+    },
+    "static_rsf_benchmark_only": {
+      "uno_c_tau60": 0.4831,
+      "ibs_1_60": 0.2187,
+      "calibration_mae_30d": 0.1241,
+      "coverage_80": 0.799,
+      "stall_precision": 0.6614,
+      "stall_recall": 0.1571,
+      "stall_ap": 0.5837,
+      "stall_flag_rate": 0.1467,
+      "stall_brier": 0.2611,
+      "stall_calibration_mae": 0.0967,
+      "d_calibration_pass_share": 0.0,
+      "recalibrated_calibration_mae_30d": 0.1938,
+      "power_recalibrated_calibration_mae_30d": 0.19,
+      "power_recalibrated_ibs_1_60": 0.2396,
+      "power_recalibration_wins": 0,
+      "raw_calibration_mae_30d_same_origins": 0.1211,
+      "_origins": [
+        "2025-05-31",
+        "2025-07-31",
+        "2025-09-30",
+        "2025-10-31"
+      ]
+    },
+    "marginal_km": {
+      "uno_c_tau60": 0.5627,
+      "ibs_1_60": 0.1877,
+      "calibration_mae_30d": 0.0399,
+      "coverage_80": 0.8064,
+      "stall_precision": 0.6376,
+      "stall_recall": 0.0386,
+      "stall_ap": 0.5977,
+      "stall_flag_rate": 0.0341,
+      "stall_brier": 0.252,
+      "stall_calibration_mae": 0.0577,
+      "d_calibration_pass_share": 1.0,
+      "recalibrated_calibration_mae_30d": 0.0476,
+      "power_recalibrated_calibration_mae_30d": 0.0686,
+      "power_recalibrated_ibs_1_60": 0.1916,
+      "power_recalibration_wins": 0,
+      "raw_calibration_mae_30d_same_origins": 0.041,
+      "_origins": [
+        "2025-05-31",
+        "2025-07-31",
+        "2025-09-30",
+        "2025-10-31"
+      ]
+    },
+    "_selection": {
+      "rule": "among shippable models with mean IBS within 1% of the best, lowest mean 30-day stall Brier score (wholesale counted as no retail sale); tie -> lower IBS",
+      "candidates_within_ibs_tolerance": [
+        "landmark_cr_gbm",
+        "landmark_pem_gbm"
+      ],
+      "selected": "landmark_cr_gbm",
+      "ibs_ratio_to_km": 0.9515
+    }
+  }
+}

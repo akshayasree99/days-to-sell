@@ -1,5 +1,32 @@
 # Tekion 3WH Retention Engine
 
+> **v2 (production track) lives in `dts/`.** It is a rebuilt Days-to-Sell service:
+> a competing-risk landmark survival GBM (retail sale vs wholesale) with
+> time-varying data, a forward-looking stall rule with a WATCH tier,
+> peer-contrast explanations with a photo audit, and fix tasks gated by a
+> structural what-if, causal evidence and ROI, ranked within each dealer's
+> capacity, with a randomized holdout. It ships as signed bundles, an API
+> (SQLite decision log), a batch job, monitoring and a read-only console.
+>
+> ```bash
+> pip install -r requirements-v2.txt
+> export DTS_BUNDLE_SIGNING_KEY=...   # synthetic demo: dts.serve.bundle.TEST_SIGNING_KEY
+> python -m dts.pipeline all          # simulate → backtest → build/gate/sign/promote → validate-fix → ceiling → stress
+> python -m pytest -q tests/v2
+> streamlit run app_v2/console.py     # after: python -m dts.serve.batch demo --as-of 2026-01-01 --explain
+> ```
+>
+> Start with [docs/v2/ARCHITECTURE.md](docs/v2/ARCHITECTURE.md). The other v2 docs:
+>
+> - [RESULTS](docs/v2/RESULTS.md)
+> - [PRODUCTION_READINESS](docs/v2/PRODUCTION_READINESS.md)
+> - [RUNBOOK](docs/v2/RUNBOOK.md)
+> - [DATA_CONTRACT_V2](docs/v2/DATA_CONTRACT_V2.md)
+> - [RESEARCH_MATRIX](docs/v2/RESEARCH_MATRIX.md)
+> - [SLIDE_CHANGES](docs/v2/SLIDE_CHANGES.md)
+>
+> The v1 prototype below (`src/`) is kept unchanged for comparison.
+
 A synthetic hackathon prototype for used-car inventory: estimate **when** a
 vehicle may stall, explain **which listing factors** distinguish it from
 comparable on-time vehicles, and identify **which non-price fixes** are

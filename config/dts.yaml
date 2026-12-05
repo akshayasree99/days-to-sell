@@ -1,0 +1,134 @@
+# Days-to-Sell v2 configuration.
+#
+# Every business value below is marked with an `assumption` note. These are
+# defaults for a supervised dealer pilot; a dealer group must replace them with
+# its own numbers before acting on the outputs. Bundles freeze a copy of this
+# file at build time, so editing it changes nothing for a promoted bundle.
+
+schema_version: "2"
+
+simulation:
+  seed: 42
+  start_date: "2024-07-01"
+  snapshot_date: "2025-12-31"
+  n_dealers: 40
+  mean_daily_arrivals_per_dealer: 0.75
+  max_days_on_lot: 180
+
+detect:
+  interval_days: 7            # piecewise-exponential interval width
+  max_horizon_days: 182       # survival curves are produced to this age
+  rmst_horizon_days: 120      # expected-days summaries are restricted means to this horizon
+  training_lookback_days: 540
+  backtest_origins: ["2025-05-31", "2025-07-31", "2025-09-30", "2025-10-31"]
+  eval_horizon_days: 60
+  calibration_holdout_days: 60
+  gbm:
+    n_estimators: 600
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 200
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+  # Structural (what-if) model used by Explain and Fix. Monotone constraints encode
+  # which direction each editable listing feature can move the sale hazard, and the
+  # lighter regularization reduces the shrinkage of what-if effects. Chosen on the
+  # seed-42 world against true effects (bias and correlation), confirmed on seed 11
+  # and judged on the untouched seed-2027 world (docs/v2/RESULTS.md).
+  structural_gbm:
+    n_estimators: 1000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 60
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    monotone:
+      photo_count: 1
+      angle_coverage: 1
+      photo_quality_score: 1
+      background_clutter: -1
+      missing_specs_count: -1
+      spec_completeness_pct: 1
+      has_inspection_report: 1
+      price_position: -1
+
+stall:
+  forward_window_days: 30
+  # Flag when P(no retail sale in the next 30 days | on lot today) is at least this.
+  no_sale_probability_threshold:
+    value: 0.65
+    assumption: "Chosen from the backtest threshold sweep for a review queue of ~15-20% of on-lot units (precision ~0.71 vs a 0.55-0.60 base rate). Set after seeing backtest results; re-set from pilot capacity."
+  outlasted_peers_threshold: 0.25   # S(age|x) below this means outlasted ~75% of comparable cars (slide rule; shown as context)
+  default_aged_limit_days:
+    value: 75
+    assumption: "Used when a dealer's wholesale age limit is not supplied."
+
+explain:
+  n_peers: 8
+  peer_lookback_days: 365
+  min_peers: 3
+  groups: [photo, listing, price, market, vehicle]
+
+fix:
+  min_uplift_lcb:
+    value: 0.03
+    assumption: "A fix is queued only if the 90% lower bound of its effect on P(retail sale within 30 days) is at least +3 points."
+  confidence_level: 0.90
+  value_of_sale_within_30d_usd:
+    value: 1500
+    assumption: "Value of moving one retail sale into the next 30 days: ~20 days of holding cost at ~$40/day plus a share of the avoided wholesale loss (~$1,500-2,500 per aged unit). Dealer must supply."
+  holdout_share:
+    value: 0.10
+    assumption: "Share of fix-eligible units held out each weekly cycle to measure real lift."
+  holdout_salt: "dts-holdout-v1"
+  eligible_min_p_no_sale:
+    value: 0.50
+    assumption: "Fix considers cars from the WATCH tier up (P(no retail sale in 30 d) >= 0.50), not only flagged stalls, because every task is ROI- and evidence-gated. Raises the share of stalling cars that get help."
+  placebo_reps: 10
+  max_queue_share_per_dealer:
+    value: 0.20
+    assumption: "At most 20% of a dealer's scored units are put on the task list per cycle, best expected value first (priority_rank); the rest stay MONITOR with reason TASK_QUALIFIES_BEYOND_DEALER_CAPACITY. Set from each dealer's merchandising capacity; null removes the cap."
+  gate_mode: hybrid              # hybrid | causal_lcb (see dts/fix/policy.py and docs/v2/RESULTS.md)
+  price_led_threshold: 0.03      # price_position above +3% with no qualifying non-price fix -> price review
+  outcome_window_days: 30
+  max_trial_week: 10
+  actions:
+    RESHOOT_PHOTOS:
+      cost_usd: {value: 120, assumption: "Photographer time ~1.5h plus re-upload."}
+      description: "Re-shoot to the dealer photo standard: 8 angles, at least 24 photos, quality at standard."
+    COMPLETE_SPECS:
+      cost_usd: {value: 15, assumption: "~15 minutes of BDC/merchandiser time."}
+      description: "Fill every missing specification field."
+    ADD_INSPECTION_REPORT:
+      cost_usd: {value: 150, assumption: "Third-party or in-house multipoint inspection write-up."}
+      description: "Attach a multipoint inspection report to the listing."
+
+quality_gate:
+  min_c_index:
+    value: 0.58
+    assumption: "Uno C (tau=60d) on the latest origin for on-lot units scored from their current age. The true-hazard ceiling with observable listing features is ~0.59 (0.63 with unobservable frailty), so 0.58 plus 'beats KM by 0.02' is demanding. Set after seeing backtest results."
+  max_ibs_ratio_to_km:
+    value: 0.98
+    assumption: "IBS (days 1-60) must be at least 2% better than the age-conditional Kaplan-Meier. Set after seeing backtest results (selected model: ~4% better)."
+  max_calibration_error_30d:
+    value: 0.05
+    assumption: "Decile calibration error of P(retail sale within 30 days), IPCW-weighted."
+  min_interval_coverage:
+    value: 0.72
+    assumption: "Empirical coverage of the nominal 80% residual-days interval."
+  max_effect_placebo_abs:
+    value: 0.03
+    assumption: "Mean absolute placebo effect (treatment permuted within dealer x week, fix.placebo_reps times) must be near zero, and the real effect must exceed every permuted effect."
+  max_stall_calibration_error:
+    value: 0.06
+    assumption: "Decile calibration error of P(no retail sale in 30 days) with wholesale counted as no sale (the decision quantity). Added in v2.1, before the v2.1 backtest was run."
+
+serving:
+  max_batch_rows: 50000
+  score_chunk_rows: 20000
+  drift_psi_alert: 0.25
+  drift_reference_rows: 5000
