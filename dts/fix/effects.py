@@ -9,13 +9,17 @@ post-hoc check found 26-35% of queued fixes gave false comfort.
 v2 estimates the effect of a task directly, with standard tools for
 observational causal inference:
 
-1. **Target-trial emulation** (Hernán & Robins, Am. J. Epidemiol. 2016).
-   Every week ``w`` a car is on the lot is a trial. Eligible: on the lot at
-   the decision day and the task still applicable. Treated: the task was done
-   in the next 7 days. Baseline covariates: the listing state, price
-   position, market and dealer context and the *lead flow observed so far*,
-   which is what drives dealers to act. Outcome: a retail sale in the 30 days
-   after the decision day (wholesale counts as no sale).
+1. **Target-trial emulation** (Hernán & Robins, Am. J. Epidemiol. 2016)
+   with sequential daily trials and treatment fixed at time zero (Hernán et
+   al., J. Clin. Epidemiol. 2016 on immortal time). Every day a car is on the
+   lot is a trial. Eligible: on the lot at the decision day and the task still
+   applicable. Treated: the task was carried out that day. Baseline
+   covariates: the listing state, price position, market and dealer context
+   and the *lead flow observed so far*, which is what drives dealers to act.
+   Outcome: a retail sale in the 30 days after the decision day (wholesale
+   counts as no sale). Untreated person-days are sampled at a known rate and
+   inverse-weighted. (v2.1 used "task within the next 7 days", which carries
+   immortal-time bias once tasks are done after the decision day.)
 2. **Cross-fitted AIPW** (doubly robust; Robins et al. 1994; Chernozhukov et
    al. 2018) with gradient-boosted propensity and outcome models, folds
    grouped by vehicle, propensities trimmed to [0.02, 0.98], standard
@@ -54,8 +58,28 @@ Z90 = 1.2815515655446004
 
 
 def build_trials(tables: dict, ctx: AsOfContext, action: str, *, max_week: int = 10,
-                 window_days: int = 30, lookback_days: int = 540) -> pd.DataFrame:
-    """Sequential weekly trials for one task, using only data before ``ctx.as_of``."""
+                 window_days: int = 30, lookback_days: int = 540, design: str = "daily",
+                 control_sample_rate: float = 0.08, seed: int = 0) -> pd.DataFrame:
+    """Sequential trials for one task, using only data before ``ctx.as_of``.
+
+    ``design="daily"`` (default, v2.2): one trial per car per day on the lot
+    (ages 1 .. 7 x ``max_week``). Treated = the task was carried out *on the
+    decision day*; outcome = retail sale in the next ``window_days``. Treatment
+    is fixed at time zero (grace period 0), so a car that sells before a task
+    would have happened is never moved out of the treated arm: no immortal
+    time. The contrast is "do it today" vs "usual care from today" (which may
+    include doing it later): exactly the queue-now-or-not decision the policy
+    makes. All treated person-days are kept; untreated person-days are sampled
+    with probability ``control_sample_rate`` (deterministic hash) and carry
+    weight 1/rate, so every estimate is for the full population of trials.
+
+    ``design="weekly_window"`` (v2.1, kept for the bias comparison only):
+    weekly trials, treated = task in the next 7 days. When tasks are carried
+    out after the decision day, a car that sells first can only be untreated,
+    which biases the effect upwards (immortal time).
+    """
+    if design not in ("daily", "weekly_window"):
+        raise ValueError(design)
     as_of = ctx.as_of
     events = tables["listing_events"]
     events = events[events["event_date"] < as_of]
@@ -65,19 +89,26 @@ def build_trials(tables: dict, ctx: AsOfContext, action: str, *, max_week: int =
     retail = (exits["event_type"] == "SOLD_RETAIL").to_numpy()
     ev_name = EVENT_OF[action]
     acts = events[events["event_type"] == ev_name][["vehicle_id", "event_date"]]
+    ages = range(1, 7 * max_week + 1) if design == "daily" else [7 * w - 1 for w in range(1, max_week + 1)]
+    act_keys = set(zip(acts["vehicle_id"], acts["event_date"])) if design == "daily" else set()
     frames = []
-    for w in range(1, max_week + 1):
-        b = v["list_date"] + pd.Timedelta(days=7 * w - 1)
+    for a in ages:
+        b = v["list_date"] + pd.Timedelta(days=a)
         alive = ~(pd.Series(exit_date) <= b.to_numpy()).to_numpy()
-        follow = (b + pd.Timedelta(days=window_days)) < as_of
-        m = alive & follow.to_numpy()
+        follow = ((b + pd.Timedelta(days=window_days)) < as_of).to_numpy()
+        m = alive & follow
         if not m.any():
             continue
         f = v[m].copy()
         f["decision_date"] = b[m].to_numpy()
-        f["week"] = w
+        f["week"] = a // 7 + 1
         f["_exit_date"] = exit_date[m]
         f["_retail"] = retail[m]
+        if design == "daily":
+            hit = np.fromiter(((vid, d) in act_keys for vid, d in zip(f["vehicle_id"], f["decision_date"])),
+                              bool, len(f))
+            u = _uniform_hash(f["vehicle_id"], f["decision_date"], seed)
+            f = f[hit | (u < control_sample_rate)]
         frames.append(f)
     if not frames:
         return pd.DataFrame()
@@ -110,16 +141,32 @@ def build_trials(tables: dict, ctx: AsOfContext, action: str, *, max_week: int =
         elig = pd.Series(True, index=t.index)
     t = t[elig.to_numpy()].reset_index(drop=True)
     within = acts.merge(t[["vehicle_id", "decision_date"]], on="vehicle_id")
+    grace = 1 if design == "daily" else 7
     within = within[(within["event_date"] >= within["decision_date"])
-                    & (within["event_date"] < within["decision_date"] + pd.Timedelta(days=7))]
+                    & (within["event_date"] < within["decision_date"] + pd.Timedelta(days=grace))]
     treated = within[["vehicle_id", "decision_date"]].drop_duplicates()
     treated["treated"] = 1
     t = t.merge(treated, on=["vehicle_id", "decision_date"], how="left")
     t["treated"] = t["treated"].fillna(0).astype(int)
+    t["weight"] = np.where(t["treated"] == 1, 1.0, 1.0 / control_sample_rate) if design == "daily" else 1.0
     end = t["decision_date"] + pd.Timedelta(days=window_days)
     ex = pd.to_datetime(t["_exit_date"])
     t["outcome"] = (t["_retail"].astype(bool) & (ex > t["decision_date"]) & (ex <= end)).astype(int)
     return t.drop(columns=["_exit_date", "_retail", "_done"])
+
+
+def trial_kwargs(cfg) -> dict:
+    """Trial-design settings from config (shared by the build and the Fix validation)."""
+    f = cfg.raw["fix"]
+    return {"max_week": int(f["max_trial_week"]), "window_days": int(f["outcome_window_days"]),
+            "design": str(f.get("trial_design", "daily")), "control_sample_rate": float(f.get("control_sample_rate", 0.08))}
+
+
+def _uniform_hash(vehicle_id: pd.Series, day: pd.Series, seed: int) -> np.ndarray:
+    """Deterministic U(0,1) per (vehicle, day): the control sample is reproducible and order-free."""
+    key = vehicle_id.astype(str).to_numpy() + "|" + pd.to_datetime(day).dt.strftime("%Y-%m-%d").to_numpy() + f"|{seed}"
+    h = pd.util.hash_array(key.astype(object), categorize=False)
+    return (h >> np.uint64(11)).astype(np.float64) / float(1 << 53)
 
 
 def _x(df: pd.DataFrame, categories: dict) -> pd.DataFrame:
@@ -143,18 +190,36 @@ def _reg(seed: int):
                              subsample=0.8, subsample_freq=1, random_state=seed, verbose=-1)
 
 
-def _cluster_mean_se(values: np.ndarray, clusters: np.ndarray) -> tuple[float, float]:
+def _w(t: pd.DataFrame) -> np.ndarray:
+    return t["weight"].to_numpy(float) if "weight" in t else np.ones(len(t))
+
+
+def _cluster_mean_se(values: np.ndarray, clusters: np.ndarray, w: np.ndarray | None = None) -> tuple[float, float]:
+    """Weighted mean and its cluster-robust (by vehicle) standard error."""
     n = len(values)
     if n < 2:
         return float("nan"), float("nan")
-    mean = float(values.mean())
-    sums = pd.Series(values - mean).groupby(clusters).sum().to_numpy()
-    return mean, float(np.sqrt((sums ** 2).sum()) / n)
+    w = np.ones(n) if w is None else np.asarray(w, float)
+    mean = float(np.sum(w * values) / w.sum())
+    sums = pd.Series(w * (values - mean)).groupby(clusters).sum().to_numpy()
+    return mean, float(np.sqrt((sums ** 2).sum()) / w.sum())
+
+
+def _wquantile(x: np.ndarray, w: np.ndarray, qs: np.ndarray) -> np.ndarray:
+    o = np.argsort(x, kind="stable")
+    cw = np.cumsum(w[o]) / w.sum()
+    return np.interp(qs, cw, x[o])
 
 
 def aipw_pseudo_outcomes(t: pd.DataFrame, categories: dict, *, folds: int = 5, seed: int = 0,
                          clip: float = 0.02) -> pd.DataFrame:
-    """Cross-fitted propensity, outcome models and AIPW pseudo-outcomes (folds by vehicle)."""
+    """Cross-fitted propensity, outcome models and AIPW pseudo-outcomes (folds by vehicle).
+
+    The propensity model is fitted with the trial weights, so with sampled
+    controls it estimates the *population* probability of treatment. Outcome
+    models are fitted within each arm, where the sampling (which depends only
+    on treatment) does not change the conditional outcome distribution.
+    """
     rng = np.random.default_rng(seed)
     vids = t["vehicle_id"].unique()
     fold_of = pd.Series(rng.integers(0, folds, len(vids)), index=vids)
@@ -162,17 +227,25 @@ def aipw_pseudo_outcomes(t: pd.DataFrame, categories: dict, *, folds: int = 5, s
     x = _x(t, categories)
     a = t["treated"].to_numpy()
     y = t["outcome"].to_numpy(float)
+    wt = _w(t)
     e, mu1, mu0 = np.empty(len(t)), np.empty(len(t)), np.empty(len(t))
     for k in range(folds):
         tr, te = fold != k, fold == k
-        e[te] = _clf(seed).fit(x[tr], a[tr]).predict_proba(x[te])[:, 1]
+        e[te] = _clf(seed).fit(x[tr], a[tr], sample_weight=wt[tr]).predict_proba(x[te])[:, 1]
         m1 = tr & (a == 1)
         m0 = tr & (a == 0)
         mu1[te] = _clf(seed).fit(x[m1], y[m1]).predict_proba(x[te])[:, 1]
         mu0[te] = _clf(seed).fit(x[m0], y[m0]).predict_proba(x[te])[:, 1]
-    out = pd.DataFrame({"fold": fold, "e": e, "mu1": mu1, "mu0": mu0})
-    out["overlap"] = (e >= clip) & (e <= 1 - clip)
-    ec = np.clip(e, clip, 1 - clip)
+    out = pd.DataFrame({"fold": fold, "e": e, "mu1": mu1, "mu0": mu0, "weight": wt})
+    # Overlap is judged on the sample scale (all treated kept, controls at rate q): with
+    # daily trials the population chance of a task on a given day is small by design, so a
+    # population-scale cut-off of 0.02 would discard most legitimate trials. q = 1 -> usual rule.
+    q = 1.0 / float(wt[a == 0].max()) if (a == 0).any() else 1.0
+    e_s = e / (e + (1 - e) * q)
+    out["overlap"] = (e_s >= clip) & (e_s <= 1 - clip)
+    lo = clip * q / (1 - clip + clip * q)             # population propensity at e_s = clip
+    hi = (1 - clip) * q / (clip + (1 - clip) * q)
+    ec = np.clip(e, lo, hi)
     out["gamma"] = mu1 - mu0 + a * (y - mu1) / ec - (1 - a) * (y - mu0) / (1 - ec)
     return out
 
@@ -210,27 +283,30 @@ def fit_effect_model(t: pd.DataFrame, categories: dict, action: str, *, seed: in
     keep = po["overlap"].to_numpy()
     tk, pk = t[keep].reset_index(drop=True), po[keep].reset_index(drop=True)
     gamma, clusters = pk["gamma"].to_numpy(), tk["vehicle_id"].to_numpy()
+    wk = pk["weight"].to_numpy(float)
     x = _x(tk, categories)
     tau_oof = np.empty(len(tk))
     for k in range(folds):
         tr, te = pk["fold"].to_numpy() != k, pk["fold"].to_numpy() == k
-        tau_oof[te] = _reg(seed).fit(x[tr], gamma[tr]).predict(x[te])
-    ate, ate_se = _cluster_mean_se(gamma, clusters)
-    q = np.quantile(tau_oof, np.linspace(0, 1, groups + 1)[1:-1])
+        tau_oof[te] = _reg(seed).fit(x[tr], gamma[tr], sample_weight=wk[tr]).predict(x[te])
+    ate, ate_se = _cluster_mean_se(gamma, clusters, wk)
+    q = _wquantile(tau_oof, wk, np.linspace(0, 1, groups + 1)[1:-1])
     gidx = np.searchsorted(q, tau_oof, side="right")
     gates = []
     for g in range(groups):
         m = gidx == g
-        mean, se = _cluster_mean_se(gamma[m], clusters[m])
-        gates.append({"group": g + 1, "n": int(m.sum()), "mean_predicted": round(float(tau_oof[m].mean()), 4),
+        mean, se = _cluster_mean_se(gamma[m], clusters[m], wk[m])
+        gates.append({"group": g + 1, "n": int(m.sum()),
+                      "mean_predicted": round(float(np.average(tau_oof[m], weights=wk[m])), 4),
                       "effect": round(mean, 4), "se": round(se, 4), "lcb": round(mean - Z90 * se, 4)})
     # Best linear predictor: gamma ~ b1 + b2 (tau - mean tau); b2 > 0 means heterogeneity is real.
-    d = tau_oof - tau_oof.mean()
+    d = tau_oof - np.average(tau_oof, weights=wk)
     X = np.column_stack([np.ones_like(d), d])
-    beta = np.linalg.lstsq(X, gamma, rcond=None)[0]
+    sw = np.sqrt(wk)
+    beta = np.linalg.lstsq(X * sw[:, None], gamma * sw, rcond=None)[0]
     resid = gamma - X @ beta
-    bread = np.linalg.inv(X.T @ X)
-    meat = sum(np.outer(s, s) for s in pd.DataFrame(X * resid[:, None]).groupby(clusters).sum().to_numpy())
+    bread = np.linalg.inv(X.T @ (X * wk[:, None]))
+    meat = sum(np.outer(s, s) for s in pd.DataFrame(X * (wk * resid)[:, None]).groupby(clusters).sum().to_numpy())
     cov = bread @ meat @ bread
     blp = {"b1_ate": round(float(beta[0]), 4), "b2_heterogeneity": round(float(beta[1]), 4),
            "b2_se": round(float(np.sqrt(cov[1, 1])), 4),
@@ -242,12 +318,13 @@ def fit_effect_model(t: pd.DataFrame, categories: dict, action: str, *, seed: in
         tp = t.copy()
         tp["treated"] = tp.groupby(["dealer_id", "week"])["treated"].transform(lambda s: rng.permutation(s.to_numpy()))
         pp = aipw_pseudo_outcomes(tp, categories, folds=folds, seed=seed + 10 + r)
-        plac.append(float(pp.loc[pp["overlap"], "gamma"].mean()))
-    p1 = float(np.clip((pk["mu1"]).mean(), 1e-6, 1))
-    p0 = float(np.clip((pk["mu0"]).mean(), 1e-6, 1))
+        ok = pp["overlap"].to_numpy()
+        plac.append(float(np.average(pp.loc[ok, "gamma"], weights=pp.loc[ok, "weight"])))
+    p1 = float(np.clip(np.average(pk["mu1"], weights=wk), 1e-6, 1))
+    p0 = float(np.clip(np.average(pk["mu0"], weights=wk), 1e-6, 1))
     rr = max(p1 / p0, p0 / p1)
     model = ActionEffectModel(action=action, categories=categories)
-    model.cate_model = _reg(seed).fit(x, gamma)
+    model.cate_model = _reg(seed).fit(x, gamma, sample_weight=wk)
     model.cutpoints = [float(v) for v in q]
     model.gates = gates
     model.ate = {"effect": round(ate, 4), "se": round(ate_se, 4), "lcb90": round(ate - Z90 * ate_se, 4),
@@ -257,10 +334,14 @@ def fit_effect_model(t: pd.DataFrame, categories: dict, action: str, *, seed: in
                      "permutation_effect_sd": round(float(np.std(plac)), 4) if plac else float("nan"),
                      "permutation_effect_max_abs": round(float(np.max(np.abs(plac))), 4) if plac else float("nan"),
                      "reps": placebo_reps}
-    model.diagnostics = {"n_trials": int(len(t)), "n_treated": int(t["treated"].sum()),
-                         "overlap_share": round(float(keep.mean()), 4),
-                         "naive_difference": round(float(t.loc[t.treated == 1, "outcome"].mean()
-                                                         - t.loc[t.treated == 0, "outcome"].mean()), 4),
+    wt = _w(t)
+    tr1 = t["treated"].to_numpy() == 1
+    y = t["outcome"].to_numpy(float)
+    model.diagnostics = {"n_trials": int(len(t)), "n_trials_population": int(round(wt.sum())),
+                         "n_treated": int(tr1.sum()),
+                         "overlap_share": round(float(np.average(keep, weights=wt)), 4),
+                         "naive_difference": round(float(np.average(y[tr1], weights=wt[tr1])
+                                                         - np.average(y[~tr1], weights=wt[~tr1])), 4),
                          "propensity_auc": round(_auc(t["treated"].to_numpy(), po["e"].to_numpy()), 4)}
     return model
 

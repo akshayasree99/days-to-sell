@@ -8,7 +8,9 @@ Peers (``select_peers``)
     vehicle facts only: make, model, trim, segment, region, age, mileage.
     Listing and price fields are never used for matching, because they are
     what the explanation must compare. Tiers widen the search only when a tier
-    has too few peers: T1 same model and trim, T2 same model, T3 same segment.
+    has too few peers, and always keep the make before dropping it: T1 same
+    make, model and trim; T2 same make and model; T3 same make and segment;
+    T4 same segment (any make, flagged; never HIGH reliability).
 
 Attribution (``explain_units``)
     Value function: the structural model's expected days to sell from listing
@@ -64,27 +66,38 @@ def gower(a: pd.DataFrame, b: pd.DataFrame, ranges: dict[str, float]) -> np.ndar
     return d / (len(MATCH_CATEGORICAL) + len(MATCH_NUMERIC))
 
 
+PEER_TIERS = ("T1_make_model_trim", "T2_make_model", "T3_make_segment", "T4_segment")
+NARROW_TIERS = PEER_TIERS[:2]
+
+
 def select_peers(units: pd.DataFrame, pool: pd.DataFrame, n_peers: int = 8, min_peers: int = 3) -> list[dict]:
+    """Nearest quick sellers (Gower), searching the narrowest tier with at least ``min_peers``.
+
+    Tiers always hold the make fixed before widening: same make + model + trim,
+    then same make + model, then same make + segment; only then the segment
+    across makes (T4, flagged in the output and never labelled HIGH reliability).
+    """
     ranges = {c: float(pool[c].max() - pool[c].min()) for c in MATCH_NUMERIC}
+    key = lambda df, cols: df[list(cols)].astype(str).agg("|".join, axis=1)  # noqa: E731
+    index = {}
+    for name, cols in (("T1_make_model_trim", ("make", "model", "trim")), ("T2_make_model", ("make", "model")),
+                       ("T3_make_segment", ("make", "segment")), ("T4_segment", ("segment",))):
+        k = key(pool, cols)
+        index[name] = (cols, {g: idx.to_numpy() for g, idx in pool.groupby(k).groups.items()})
+    empty = np.array([], int)
     out = []
-    by_model = {k: g.index.to_numpy() for k, g in pool.groupby("model")}
-    by_segment = {k: g.index.to_numpy() for k, g in pool.groupby("segment")}
     for i in range(len(units)):
         u = units.iloc[[i]]
-        tiers = []
-        cand_model = by_model.get(str(u["model"].iloc[0]), np.array([], int))
-        same_trim = cand_model[(pool.loc[cand_model, "trim"].astype(str) == str(u["trim"].iloc[0])).to_numpy()] \
-            if len(cand_model) else cand_model
-        tiers = [("T1_model_trim", same_trim), ("T2_model", cand_model),
-                 ("T3_segment", by_segment.get(str(u["segment"].iloc[0]), np.array([], int)))]
         chosen = None
-        for name, cand in tiers:
+        for name in PEER_TIERS:
+            cols, groups = index[name]
+            cand = groups.get("|".join(str(u[c].iloc[0]) for c in cols), empty)
             if len(cand) >= min_peers:
                 dist = gower(u, pool.loc[cand], ranges)[0]
                 order = np.argsort(dist, kind="stable")[:n_peers]
                 chosen = {"tier": name, "peer_rows": cand[order], "distance": dist[order]}
                 break
-        out.append(chosen or {"tier": "NONE", "peer_rows": np.array([], int), "distance": np.array([])})
+        out.append(chosen or {"tier": "NONE", "peer_rows": empty, "distance": np.array([])})
     return out
 
 
@@ -141,7 +154,7 @@ def explain_units(units: pd.DataFrame, pool: pd.DataFrame, peers: list[dict], mo
         top = int(np.argmax(mean))
         agree = float((ph.argmax(1) == top).mean())
         second = float(np.sort(mean)[-2])
-        reliability = ("HIGH" if agree >= 0.7 and mean[top] - second >= 2 and m.sum() >= 5 and p["tier"] != "T3_segment"
+        reliability = ("HIGH" if agree >= 0.7 and mean[top] - second >= 2 and m.sum() >= 5 and p["tier"] in NARROW_TIERS
                        else "MEDIUM" if agree >= 0.5 else "LOW")
         results.append({
             "tier": p["tier"], "n_peers": int(m.sum()), "mean_gower": round(float(p["distance"].mean()), 4),

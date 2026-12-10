@@ -28,7 +28,8 @@ from dts.detect.stall import risk_signals
 from dts.explain.contrast import peer_pool
 from dts.features import build_training, inventory_state
 from dts.fix.actions import INFO_ONLY, TASKS
-from dts.fix.effects import build_trials, fit_effect_model
+from dts.explain.photos import HeuristicQualityScorer
+from dts.fix.effects import build_trials, fit_effect_model, trial_kwargs
 from dts.serve import bundle as B
 
 RANGE_FEATURES = ("age_months", "mileage", "price_position", "photo_count", "market_days_supply", "leads_last_week",
@@ -107,8 +108,7 @@ def build(cfg=None, tables=None, *, promote_bundle: bool = True, placebo_reps: i
     placebo_reps = int(cfg.get("fix", "placebo_reps")) if placebo_reps is None else placebo_reps
     effects, effect_card = {}, {}
     for task in (*TASKS, *INFO_ONLY):
-        trials = build_trials(tables, ctx, task, max_week=int(cfg.get("fix", "max_trial_week")),
-                              window_days=int(cfg.get("fix", "outcome_window_days")))
+        trials = build_trials(tables, ctx, task, **trial_kwargs(cfg))
         m = fit_effect_model(trials, ctx.categories, task, placebo_reps=placebo_reps)
         effects[task] = m
         effect_card[task] = {"ate": m.ate, "gates": m.gates, "blp": m.blp, "placebo": m.placebo, "diagnostics": m.diagnostics}
@@ -133,7 +133,10 @@ def build(cfg=None, tables=None, *, promote_bundle: bool = True, placebo_reps: i
                                             "market_days_supply", "leads_last_week", "age_days", "mileage",
                                             "p_no_sale_30d")]].reset_index(drop=True),
         "training_ranges": ranges,
+        # Serving audits raw photos with this exact scorer; history must be backfilled with it too.
+        "photo_scorer": HeuristicQualityScorer(),
     }
+    card["photo_scorer"] = "heuristic:" + HeuristicQualityScorer().version
     card["build_seconds"] = round(time.time() - t0, 1)
     version = B.save_bundle(payload, card, root=root)
     print(f"bundle {version}: Detect gates passed={card['gates']['passed']}; "

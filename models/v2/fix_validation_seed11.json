@@ -1,44 +1,44 @@
 {
   "as_of": "2025-10-31",
   "risk_model": "landmark_cr_gbm",
-  "eligible_units": 860,
-  "flagged_stall_units": 315,
-  "unit_task_pairs": 1761,
+  "eligible_units": 906,
+  "flagged_stall_units": 359,
+  "unit_task_pairs": 1886,
   "min_uplift": 0.03,
   "value_per_sale_usd": 1500.0,
   "policies": {
     "v2_hybrid": {
-      "queued_tasks": 835,
-      "units_with_a_task": 617,
-      "false_comfort_rate": 0.0204,
-      "money_losing_rate": 0.0802,
-      "mean_true_effect_of_queued": 0.1198,
-      "expected_extra_sales_in_30d": 100.06,
-      "task_cost_usd": 67455.0,
-      "net_value_usd": 82633.0,
-      "recall_of_worthwhile_tasks": 0.7478
+      "queued_tasks": 968,
+      "units_with_a_task": 669,
+      "false_comfort_rate": 0.0351,
+      "money_losing_rate": 0.0795,
+      "mean_true_effect_of_queued": 0.1171,
+      "expected_extra_sales_in_30d": 113.38,
+      "task_cost_usd": 76650.0,
+      "net_value_usd": 93427.0,
+      "recall_of_worthwhile_tasks": 0.7906
     },
     "v2_causal": {
-      "queued_tasks": 746,
-      "units_with_a_task": 576,
-      "false_comfort_rate": 0.0831,
-      "money_losing_rate": 0.13,
-      "mean_true_effect_of_queued": 0.1149,
-      "expected_extra_sales_in_30d": 85.75,
-      "task_cost_usd": 64950.0,
-      "net_value_usd": 63675.0,
-      "recall_of_worthwhile_tasks": 0.5909
+      "queued_tasks": 766,
+      "units_with_a_task": 594,
+      "false_comfort_rate": 0.0822,
+      "money_losing_rate": 0.1057,
+      "mean_true_effect_of_queued": 0.1163,
+      "expected_extra_sales_in_30d": 89.05,
+      "task_cost_usd": 62835.0,
+      "net_value_usd": 70747.0,
+      "recall_of_worthwhile_tasks": 0.5776
     },
     "predictive_whatif": {
-      "queued_tasks": 841,
-      "units_with_a_task": 619,
-      "false_comfort_rate": 0.0202,
-      "money_losing_rate": 0.082,
-      "mean_true_effect_of_queued": 0.1197,
-      "expected_extra_sales_in_30d": 100.67,
-      "task_cost_usd": 68355.0,
-      "net_value_usd": 82643.0,
-      "recall_of_worthwhile_tasks": 0.7517
+      "queued_tasks": 969,
+      "units_with_a_task": 669,
+      "false_comfort_rate": 0.0351,
+      "money_losing_rate": 0.0805,
+      "mean_true_effect_of_queued": 0.1171,
+      "expected_extra_sales_in_30d": 113.47,
+      "task_cost_usd": 76800.0,
+      "net_value_usd": 93406.0,
+      "recall_of_worthwhile_tasks": 0.7906
     },
     "v1_replica": {
       "queued_tasks": 0,
@@ -52,60 +52,60 @@
       "recall_of_worthwhile_tasks": 0.0
     },
     "oracle": {
-      "queued_tasks": 1007,
-      "units_with_a_task": 697,
+      "queued_tasks": 1089,
+      "units_with_a_task": 743,
       "false_comfort_rate": 0.0,
       "money_losing_rate": 0.0,
-      "mean_true_effect_of_queued": 0.1143,
-      "expected_extra_sales_in_30d": 115.09,
-      "task_cost_usd": 78480.0,
-      "net_value_usd": 94162.0,
+      "mean_true_effect_of_queued": 0.1154,
+      "expected_extra_sales_in_30d": 125.66,
+      "task_cost_usd": 84750.0,
+      "net_value_usd": 103739.0,
       "recall_of_worthwhile_tasks": 1.0
     }
   },
   "v1_mean_predicted_days_saved": {
-    "v1_days_static_cox": -9.47,
-    "v1_days_static_rsf": -3.95
+    "v1_days_static_cox": -9.98,
+    "v1_days_static_rsf": -5.05
   },
   "true_mean_effect_by_task": {
-    "RESHOOT_PHOTOS": 0.1311,
-    "COMPLETE_SPECS": 0.0568,
-    "ADD_INSPECTION_REPORT": 0.0488
+    "RESHOOT_PHOTOS": 0.1336,
+    "COMPLETE_SPECS": 0.0569,
+    "ADD_INSPECTION_REPORT": 0.0491
   },
   "by_task": {
     "RESHOOT_PHOTOS": {
       "v2_hybrid": {
-        "queued_tasks": 509,
-        "units_with_a_task": 509,
-        "false_comfort_rate": 0.0039,
-        "money_losing_rate": 0.1159,
-        "mean_true_effect_of_queued": 0.1494,
-        "expected_extra_sales_in_30d": 76.06,
-        "task_cost_usd": 61080.0,
-        "net_value_usd": 53016.0,
-        "recall_of_worthwhile_tasks": 0.9128
+        "queued_tasks": 566,
+        "units_with_a_task": 566,
+        "false_comfort_rate": 0.0053,
+        "money_losing_rate": 0.1219,
+        "mean_true_effect_of_queued": 0.1499,
+        "expected_extra_sales_in_30d": 84.86,
+        "task_cost_usd": 67920.0,
+        "net_value_usd": 59369.0,
+        "recall_of_worthwhile_tasks": 0.9342
       },
       "v2_causal": {
-        "queued_tasks": 512,
-        "units_with_a_task": 512,
-        "false_comfort_rate": 0.0098,
-        "money_losing_rate": 0.1836,
-        "mean_true_effect_of_queued": 0.1424,
-        "expected_extra_sales_in_30d": 72.89,
-        "task_cost_usd": 61440.0,
-        "net_value_usd": 47891.0,
-        "recall_of_worthwhile_tasks": 0.8479
+        "queued_tasks": 489,
+        "units_with_a_task": 489,
+        "false_comfort_rate": 0.0102,
+        "money_losing_rate": 0.1616,
+        "mean_true_effect_of_queued": 0.1481,
+        "expected_extra_sales_in_30d": 72.41,
+        "task_cost_usd": 58680.0,
+        "net_value_usd": 49933.0,
+        "recall_of_worthwhile_tasks": 0.7707
       },
       "predictive_whatif": {
-        "queued_tasks": 509,
-        "units_with_a_task": 509,
-        "false_comfort_rate": 0.0039,
-        "money_losing_rate": 0.1159,
-        "mean_true_effect_of_queued": 0.1494,
-        "expected_extra_sales_in_30d": 76.06,
-        "task_cost_usd": 61080.0,
-        "net_value_usd": 53016.0,
-        "recall_of_worthwhile_tasks": 0.9128
+        "queued_tasks": 566,
+        "units_with_a_task": 566,
+        "false_comfort_rate": 0.0053,
+        "money_losing_rate": 0.1219,
+        "mean_true_effect_of_queued": 0.1499,
+        "expected_extra_sales_in_30d": 84.86,
+        "task_cost_usd": 67920.0,
+        "net_value_usd": 59369.0,
+        "recall_of_worthwhile_tasks": 0.9342
       },
       "v1_replica": {
         "queued_tasks": 0,
@@ -119,50 +119,50 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "oracle": {
-        "queued_tasks": 493,
-        "units_with_a_task": 493,
+        "queued_tasks": 532,
+        "units_with_a_task": 532,
         "false_comfort_rate": 0.0,
         "money_losing_rate": 0.0,
-        "mean_true_effect_of_queued": 0.1553,
-        "expected_extra_sales_in_30d": 76.55,
-        "task_cost_usd": 59160.0,
-        "net_value_usd": 55662.0,
+        "mean_true_effect_of_queued": 0.1577,
+        "expected_extra_sales_in_30d": 83.9,
+        "task_cost_usd": 63840.0,
+        "net_value_usd": 62011.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     },
     "COMPLETE_SPECS": {
       "v2_hybrid": {
-        "queued_tasks": 315,
-        "units_with_a_task": 315,
-        "false_comfort_rate": 0.0476,
-        "money_losing_rate": 0.0,
-        "mean_true_effect_of_queued": 0.0734,
-        "expected_extra_sales_in_30d": 23.13,
-        "task_cost_usd": 4725.0,
-        "net_value_usd": 29968.0,
-        "recall_of_worthwhile_tasks": 0.7009
+        "queued_tasks": 382,
+        "units_with_a_task": 382,
+        "false_comfort_rate": 0.0812,
+        "money_losing_rate": 0.0026,
+        "mean_true_effect_of_queued": 0.0694,
+        "expected_extra_sales_in_30d": 26.51,
+        "task_cost_usd": 5730.0,
+        "net_value_usd": 34030.0,
+        "recall_of_worthwhile_tasks": 0.7565
       },
       "v2_causal": {
-        "queued_tasks": 234,
-        "units_with_a_task": 234,
-        "false_comfort_rate": 0.2436,
-        "money_losing_rate": 0.0128,
-        "mean_true_effect_of_queued": 0.055,
-        "expected_extra_sales_in_30d": 12.86,
-        "task_cost_usd": 3510.0,
-        "net_value_usd": 15784.0,
-        "recall_of_worthwhile_tasks": 0.4136
+        "queued_tasks": 277,
+        "units_with_a_task": 277,
+        "false_comfort_rate": 0.2094,
+        "money_losing_rate": 0.0072,
+        "mean_true_effect_of_queued": 0.0601,
+        "expected_extra_sales_in_30d": 16.65,
+        "task_cost_usd": 4155.0,
+        "net_value_usd": 20814.0,
+        "recall_of_worthwhile_tasks": 0.472
       },
       "predictive_whatif": {
-        "queued_tasks": 315,
-        "units_with_a_task": 315,
-        "false_comfort_rate": 0.0476,
-        "money_losing_rate": 0.0,
-        "mean_true_effect_of_queued": 0.0734,
-        "expected_extra_sales_in_30d": 23.13,
-        "task_cost_usd": 4725.0,
-        "net_value_usd": 29968.0,
-        "recall_of_worthwhile_tasks": 0.7009
+        "queued_tasks": 382,
+        "units_with_a_task": 382,
+        "false_comfort_rate": 0.0812,
+        "money_losing_rate": 0.0026,
+        "mean_true_effect_of_queued": 0.0694,
+        "expected_extra_sales_in_30d": 26.51,
+        "task_cost_usd": 5730.0,
+        "net_value_usd": 34030.0,
+        "recall_of_worthwhile_tasks": 0.7565
       },
       "v1_replica": {
         "queued_tasks": 0,
@@ -176,28 +176,28 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "oracle": {
-        "queued_tasks": 428,
-        "units_with_a_task": 428,
+        "queued_tasks": 464,
+        "units_with_a_task": 464,
         "false_comfort_rate": 0.0,
         "money_losing_rate": 0.0,
-        "mean_true_effect_of_queued": 0.0679,
-        "expected_extra_sales_in_30d": 29.05,
-        "task_cost_usd": 6420.0,
-        "net_value_usd": 37152.0,
+        "mean_true_effect_of_queued": 0.0678,
+        "expected_extra_sales_in_30d": 31.48,
+        "task_cost_usd": 6960.0,
+        "net_value_usd": 40253.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     },
     "ADD_INSPECTION_REPORT": {
       "v2_hybrid": {
-        "queued_tasks": 11,
-        "units_with_a_task": 11,
+        "queued_tasks": 20,
+        "units_with_a_task": 20,
         "false_comfort_rate": 0.0,
-        "money_losing_rate": 0.7273,
-        "mean_true_effect_of_queued": 0.0787,
-        "expected_extra_sales_in_30d": 0.87,
-        "task_cost_usd": 1650.0,
-        "net_value_usd": -351.0,
-        "recall_of_worthwhile_tasks": 0.0349
+        "money_losing_rate": 0.35,
+        "mean_true_effect_of_queued": 0.101,
+        "expected_extra_sales_in_30d": 2.02,
+        "task_cost_usd": 3000.0,
+        "net_value_usd": 29.0,
+        "recall_of_worthwhile_tasks": 0.1398
       },
       "v2_causal": {
         "queued_tasks": 0,
@@ -211,15 +211,15 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "predictive_whatif": {
-        "queued_tasks": 17,
-        "units_with_a_task": 17,
+        "queued_tasks": 21,
+        "units_with_a_task": 21,
         "false_comfort_rate": 0.0,
-        "money_losing_rate": 0.5882,
-        "mean_true_effect_of_queued": 0.0866,
-        "expected_extra_sales_in_30d": 1.47,
-        "task_cost_usd": 2550.0,
-        "net_value_usd": -341.0,
-        "recall_of_worthwhile_tasks": 0.0814
+        "money_losing_rate": 0.381,
+        "mean_true_effect_of_queued": 0.1002,
+        "expected_extra_sales_in_30d": 2.1,
+        "task_cost_usd": 3150.0,
+        "net_value_usd": 7.0,
+        "recall_of_worthwhile_tasks": 0.1398
       },
       "v1_replica": {
         "queued_tasks": 0,
@@ -233,14 +233,14 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "oracle": {
-        "queued_tasks": 86,
-        "units_with_a_task": 86,
+        "queued_tasks": 93,
+        "units_with_a_task": 93,
         "false_comfort_rate": 0.0,
         "money_losing_rate": 0.0,
-        "mean_true_effect_of_queued": 0.1104,
-        "expected_extra_sales_in_30d": 9.5,
-        "task_cost_usd": 12900.0,
-        "net_value_usd": 1347.0,
+        "mean_true_effect_of_queued": 0.1106,
+        "expected_extra_sales_in_30d": 10.28,
+        "task_cost_usd": 13950.0,
+        "net_value_usd": 1476.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     }
@@ -248,81 +248,155 @@
   "by_tier": {
     "ELEVATED": {
       "v2_hybrid": {
-        "queued_tasks": 263,
-        "units_with_a_task": 197,
-        "false_comfort_rate": 0.0266,
-        "money_losing_rate": 0.0989,
-        "mean_true_effect_of_queued": 0.1197,
-        "expected_extra_sales_in_30d": 31.49,
-        "task_cost_usd": 22485.0,
-        "net_value_usd": 24756.0,
-        "recall_of_worthwhile_tasks": 0.7404
+        "queued_tasks": 337,
+        "units_with_a_task": 225,
+        "false_comfort_rate": 0.0475,
+        "money_losing_rate": 0.0831,
+        "mean_true_effect_of_queued": 0.114,
+        "expected_extra_sales_in_30d": 38.43,
+        "task_cost_usd": 26790.0,
+        "net_value_usd": 30856.0,
+        "recall_of_worthwhile_tasks": 0.8104
       },
       "oracle": {
-        "queued_tasks": 312,
-        "units_with_a_task": 215,
+        "queued_tasks": 364,
+        "units_with_a_task": 248,
         "false_comfort_rate": 0.0,
         "money_losing_rate": 0.0,
-        "mean_true_effect_of_queued": 0.1137,
-        "expected_extra_sales_in_30d": 35.46,
-        "task_cost_usd": 24120.0,
-        "net_value_usd": 29075.0,
+        "mean_true_effect_of_queued": 0.1135,
+        "expected_extra_sales_in_30d": 41.3,
+        "task_cost_usd": 27720.0,
+        "net_value_usd": 34235.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     },
     "HIGH": {
       "v2_hybrid": {
-        "queued_tasks": 35,
-        "units_with_a_task": 28,
-        "false_comfort_rate": 0.0286,
-        "money_losing_rate": 0.1143,
-        "mean_true_effect_of_queued": 0.1025,
-        "expected_extra_sales_in_30d": 3.59,
-        "task_cost_usd": 3180.0,
-        "net_value_usd": 2199.0,
-        "recall_of_worthwhile_tasks": 0.6522
+        "queued_tasks": 51,
+        "units_with_a_task": 36,
+        "false_comfort_rate": 0.0784,
+        "money_losing_rate": 0.1373,
+        "mean_true_effect_of_queued": 0.0948,
+        "expected_extra_sales_in_30d": 4.83,
+        "task_cost_usd": 4125.0,
+        "net_value_usd": 3126.0,
+        "recall_of_worthwhile_tasks": 0.7193
       },
       "oracle": {
-        "queued_tasks": 46,
-        "units_with_a_task": 35,
+        "queued_tasks": 57,
+        "units_with_a_task": 41,
         "false_comfort_rate": 0.0,
         "money_losing_rate": 0.0,
-        "mean_true_effect_of_queued": 0.1036,
-        "expected_extra_sales_in_30d": 4.77,
-        "task_cost_usd": 4050.0,
-        "net_value_usd": 3098.0,
+        "mean_true_effect_of_queued": 0.1001,
+        "expected_extra_sales_in_30d": 5.7,
+        "task_cost_usd": 4470.0,
+        "net_value_usd": 4086.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     },
     "WATCH": {
       "v2_hybrid": {
-        "queued_tasks": 537,
-        "units_with_a_task": 392,
-        "false_comfort_rate": 0.0168,
-        "money_losing_rate": 0.0689,
-        "mean_true_effect_of_queued": 0.121,
-        "expected_extra_sales_in_30d": 64.98,
-        "task_cost_usd": 41790.0,
-        "net_value_usd": 55678.0,
-        "recall_of_worthwhile_tasks": 0.7581
+        "queued_tasks": 580,
+        "units_with_a_task": 408,
+        "false_comfort_rate": 0.0241,
+        "money_losing_rate": 0.0724,
+        "mean_true_effect_of_queued": 0.1209,
+        "expected_extra_sales_in_30d": 70.12,
+        "task_cost_usd": 45735.0,
+        "net_value_usd": 59446.0,
+        "recall_of_worthwhile_tasks": 0.7859
       },
       "oracle": {
-        "queued_tasks": 649,
-        "units_with_a_task": 447,
+        "queued_tasks": 668,
+        "units_with_a_task": 454,
         "false_comfort_rate": 0.0,
         "money_losing_rate": 0.0,
-        "mean_true_effect_of_queued": 0.1154,
-        "expected_extra_sales_in_30d": 74.87,
-        "task_cost_usd": 50310.0,
-        "net_value_usd": 61988.0,
+        "mean_true_effect_of_queued": 0.1177,
+        "expected_extra_sales_in_30d": 78.65,
+        "task_cost_usd": 52560.0,
+        "net_value_usd": 65418.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     }
   },
   "hybrid_misses_blocked_by": {
-    "n": 254,
-    "whatif_below_bar": 134,
-    "roi_on_whatif": 116,
-    "causal_lcb_not_positive": 24
+    "n": 228,
+    "whatif_below_bar": 120,
+    "roi_on_whatif": 108,
+    "causal_lcb_not_positive": 9
+  },
+  "effect_estimates": {
+    "RESHOOT_PHOTOS": {
+      "ate": {
+        "effect": 0.1043,
+        "se": 0.0098,
+        "lcb90": 0.0917,
+        "e_value": 1.72
+      },
+      "naive_difference": 0.1095,
+      "n_treated": 5481
+    },
+    "COMPLETE_SPECS": {
+      "ate": {
+        "effect": 0.0495,
+        "se": 0.0083,
+        "lcb90": 0.0388,
+        "e_value": 1.378
+      },
+      "naive_difference": 0.0346,
+      "n_treated": 5495
+    },
+    "ADD_INSPECTION_REPORT": {
+      "ate": {
+        "effect": 0.0399,
+        "se": 0.0127,
+        "lcb90": 0.0236,
+        "e_value": 1.343
+      },
+      "naive_difference": 0.0468,
+      "n_treated": 2630
+    }
+  },
+  "trial_design": {
+    "max_week": 10,
+    "window_days": 30,
+    "design": "daily",
+    "control_sample_rate": 0.08
+  },
+  "explanation_accuracy": {
+    "n": 400,
+    "top1_agreement": 0.705,
+    "mean_spearman": 0.792,
+    "sign_agreement": 0.918,
+    "baseline_most_common_driver": 0.39,
+    "uniform_chance": 0.2,
+    "by_reliability": {
+      "HIGH": {
+        "n": 110,
+        "top1_agreement": 0.918,
+        "mean_spearman": 0.818,
+        "sign_agreement": 0.884
+      },
+      "LOW": {
+        "n": 93,
+        "top1_agreement": 0.484,
+        "mean_spearman": 0.728,
+        "sign_agreement": 0.91
+      },
+      "MEDIUM": {
+        "n": 197,
+        "top1_agreement": 0.69,
+        "mean_spearman": 0.808,
+        "sign_agreement": 0.941
+      }
+    },
+    "by_tier": {
+      "T1_make_model_trim": {
+        "n": 400,
+        "top1_agreement": 0.705,
+        "mean_spearman": 0.792,
+        "sign_agreement": 0.918
+      }
+    }
   }
 }

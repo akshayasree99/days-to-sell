@@ -16,6 +16,13 @@ configuration and gates *frozen* (nothing is re-tuned per scenario):
                              different time-on-lot shape from the one tuned on)
 * ``weak_lead_signal``       leads barely track demand (removes the strongest
                              risk feature's information)
+* ``null_effects``           tasks do nothing at all: the effect gates must
+                             switch every task off, and nothing may be queued
+* ``no_market_feed``         no external market-supply feed: the fallback from
+                             the group's own stock (``dts.adapters``) replaces it
+* ``weekly_snapshots``       the source system keeps only weekly listing
+                             snapshots: events are rebuilt by ``dts.adapters``
+                             with dates rounded to the next snapshot
 
 Synthetic only; nothing here is imported by the service.
 """
@@ -41,7 +48,37 @@ SCENARIOS: dict[str, dict] = {
                                            "INSPECTION_EFFECT_OLD": 0.16, "INSPECTION_EFFECT_NEW": 0.025}},
     "exponential_baseline": {"seed": 42, "world": {"WEIBULL_SHAPE": 1.0, "WEIBULL_SCALE_DAYS": 70.0}},
     "weak_lead_signal": {"seed": 42, "world": {"LEADS_SENSITIVITY": 0.3}},
+    "null_effects": {"seed": 42, "world": {"QUALITY_STRENGTH": 0.0, "ANGLE_EFFECT": 0.0, "PHOTO_COUNT_EFFECT": 0.0,
+                                           "CLUTTER_EFFECT": 0.0, "MISSING_SPEC_EFFECT": 0.0,
+                                           "INSPECTION_EFFECT_OLD": 0.0, "INSPECTION_EFFECT_NEW": 0.0}},
+    "no_market_feed": {"seed": 42, "world": {}, "transform": "own_inventory_supply"},
+    "weekly_snapshots": {"seed": 42, "world": {}, "transform": "weekly_snapshots"},
 }
+
+
+def transform_tables(tables: dict, kind: str | None) -> dict:
+    """Degrade the observed tables the way a real source system might (integration stress)."""
+    from dts.adapters import events_from_snapshots, market_supply_from_inventory, snapshots_from_events
+
+    if kind is None:
+        return tables
+    t = dict(tables)
+    if kind == "own_inventory_supply":
+        dates = pd.date_range(t["market_supply"]["date"].min(), t["market_supply"]["date"].max())
+        t["market_supply"] = market_supply_from_inventory(t["vehicles"], t["listing_events"], dates)
+    elif kind == "weekly_snapshots":
+        ev = t["listing_events"]
+        weekly = pd.date_range(ev["event_date"].min(), ev["event_date"].max() + pd.Timedelta(days=7), freq="7D")
+        snap = snapshots_from_events(t["vehicles"], ev, weekly)
+        # A unit listed between snapshots first appears at the next one; its list date is still known.
+        ex = ev[ev["event_type"].isin(("SOLD_RETAIL", "WHOLESALED"))][["vehicle_id", "event_date", "event_type"]]
+        ex = ex.rename(columns={"event_date": "exit_date", "event_type": "exit_type"})
+        listed = ev[ev["event_type"] == "LISTED"].merge(t["vehicles"][["vehicle_id", "list_date"]], on="vehicle_id")
+        new = events_from_snapshots(snap, ex, listed)
+        t["listing_events"] = new[new["event_date"] <= ev["event_date"].max()].reset_index(drop=True)
+    else:
+        raise ValueError(kind)
+    return t
 OUT = PROJECT_ROOT / "models" / "v2" / "stress.json"
 
 
@@ -71,14 +108,14 @@ def run_scenario(name: str, cfg=None) -> dict:
     t0 = time.time()
     with patched_world(spec["world"]):
         sim = simulate(cfg, seed=spec["seed"], raw_dir=base / "raw", truth_dir=base / "truth")
-        tables = load_tables(base / "raw")
+        tables = transform_tables(load_tables(base / "raw"), spec.get("transform"))
         origins = cfg.get("detect", "backtest_origins")[-2:]
         bt = BT.run(cfg, tables, models=(FV.risk_model_name(), "marginal_km"), origins=origins,
                     out_path=base / "backtest.json")
         fix = FV.run(cfg, tables, oracle=Oracle(cfg, truth_dir=base / "truth"), out_path=base / "fix_validation.json")
     sel = FV.risk_model_name()
     s = bt["summary"]
-    return {"scenario": name, "seed": spec["seed"], "world_overrides": spec["world"],
+    return {"scenario": name, "seed": spec["seed"], "world_overrides": spec["world"], "transform": spec.get("transform"),
             "data": summarize(sim),
             "detect": {k: s[sel][k] for k in ("uno_c_tau60", "ibs_1_60", "calibration_mae_30d", "stall_brier",
                                               "stall_calibration_mae", "stall_precision", "stall_recall",
@@ -91,7 +128,26 @@ def run_scenario(name: str, cfg=None) -> dict:
                                               if fix["policies"]["oracle"]["net_value_usd"] else None)
                                           for p, r in fix["policies"].items()},
             "true_ate": fix.get("true_mean_effect_by_task"),
+            "effect_estimates": {t: e["ate"] for t, e in fix.get("effect_estimates", {}).items()},
+            "effect_gate_enabled": _effect_gates(cfg, tables),
+            "explanation_accuracy": {k: v for k, v in fix.get("explanation_accuracy", {}).items() if not isinstance(v, dict)},
             "seconds": round(time.time() - t0, 1)}
+
+
+def _effect_gates(cfg, tables) -> dict:
+    """Would the build enable each task in this world? (same effect gate as ``dts.pipeline.build``, 2 placebo reps)."""
+    from dts.features import build_training
+    from dts.fix.actions import TASKS
+    from dts.fix.effects import build_trials, fit_effect_model, trial_kwargs
+    from dts.serve.bundle import effect_gates
+
+    as_of = pd.Timestamp(cfg.get("simulation", "snapshot_date")) + pd.Timedelta(days=1)
+    _, ctx, _ = build_training(tables, as_of)
+    card = {}
+    for task in TASKS:
+        m = fit_effect_model(build_trials(tables, ctx, task, **trial_kwargs(cfg)), ctx.categories, task, placebo_reps=2)
+        card[task] = {"ate": m.ate, "placebo": m.placebo, "diagnostics": m.diagnostics}
+    return {t: g["enabled"] for t, g in effect_gates(card, cfg).items()}
 
 
 def main() -> None:

@@ -40,6 +40,8 @@ from dts.sim import world as W
 RAW_DIR = PROJECT_ROOT / "data" / "v2" / "raw"
 TRUTH_DIR = PROJECT_ROOT / "data" / "v2" / "truth"
 ACTION_KEYS = ("RESHOOT_PHOTOS", "COMPLETE_SPECS", "ADD_INSPECTION_REPORT", "PRICE_DROP")
+DELAYED_ACTIONS = {"RESHOOT_PHOTOS": "PHOTOS_UPDATED", "COMPLETE_SPECS": "SPECS_UPDATED",
+                   "ADD_INSPECTION_REPORT": "INSPECTION_ADDED"}
 EVENT_TYPES = ("LISTED", "PRICE_CHANGE", "PHOTOS_UPDATED", "SPECS_UPDATED", "INSPECTION_ADDED",
                "SOLD_RETAIL", "WHOLESALED")
 STATE_COLUMNS = ("price_ask", "photo_count", "angle_coverage", "photo_quality_score",
@@ -163,6 +165,8 @@ def build_world(cfg=None, *, seed: int | None = None, arrivals_scale: float = 1.
         "reshoot_quality_noise": rng.normal(0, 0.05, n),
         "wholesale_u": rng.random(n),
     }
+    # Separate stream so adding it leaves every other draw (and so earlier worlds) unchanged.
+    draws["action_delay_u"] = np.random.default_rng([seed, 7]).random((n, weeks, 3))
     for key, arr in draws.items():
         draws[key] = arr[order]
     return World(start, snapshot, dealers, vehicles, supply, draws, max_days)
@@ -191,6 +195,7 @@ def simulate(world: World, *, record: bool = True, start_state: dict | None = No
     s["has_inspection_report"] = s["has_inspection_report"].astype(bool)
     reshot = np.zeros(n, bool)
     cumhaz = np.zeros(n)
+    pending = {a: np.full(n, -1) for a in DELAYED_ACTIONS}     # lot day on which a decided task is carried out
     if start_state is not None:
         for c, val in start_state.items():
             if c in s:
@@ -251,6 +256,18 @@ def simulate(world: World, *, record: bool = True, start_state: dict | None = No
                 if cal[i] <= obs_end:
                     events.append((v.at[i, "vehicle_id"], int(cal[i]), k, exit_type[i],
                                    *[s[c][i] for c in STATE_COLUMNS]))
+        for a, ev in DELAYED_ACTIONS.items():                      # tasks decided earlier, done today
+            due = active & (pending[a] == k)
+            if due.any():
+                if a == "RESHOOT_PHOTOS":
+                    apply_action(s, a, due, skill=dl["merch_skill"].to_numpy(),
+                                 noise=world.draws["reshoot_quality_noise"][idx])
+                else:
+                    apply_action(s, a, due)
+                if record:
+                    for i in np.flatnonzero(due & (cal <= obs_end)):
+                        events.append((v.at[i, "vehicle_id"], int(cal[i]), k, ev, *[s[c][i] for c in STATE_COLUMNS]))
+            pending[a][pending[a] <= k] = -1
         if k % 7:
             continue
         week = k // 7
@@ -270,20 +287,29 @@ def simulate(world: World, *, record: bool = True, start_state: dict | None = No
         p = W.POLICY
         logit_r = dl["reshoot_intercept"].to_numpy() + p["RESHOOT_PHOTOS"]["poor_quality"] * (s["photo_quality_score"] < 0.55) \
             + p["RESHOOT_PHOTOS"]["age_week"] * week + p["RESHOOT_PHOTOS"]["leads_z"] * z
-        do_r = active & ~reshot & (u[:, 0] < _sigmoid(logit_r))
+        free = {a: pending[a] < 0 for a in DELAYED_ACTIONS}
+        do_r = active & ~reshot & free["RESHOOT_PHOTOS"] & (u[:, 0] < _sigmoid(logit_r))
         logit_s = dl["specs_intercept"].to_numpy() + p["COMPLETE_SPECS"]["missing"] * s["missing_specs_count"] \
             + p["COMPLETE_SPECS"]["age_week"] * week + p["COMPLETE_SPECS"]["leads_z"] * z
-        do_s = active & (s["missing_specs_count"] > 0) & (u[:, 1] < _sigmoid(logit_s))
+        do_s = active & free["COMPLETE_SPECS"] & (s["missing_specs_count"] > 0) & (u[:, 1] < _sigmoid(logit_s))
         logit_i = dl["inspection_intercept"].to_numpy() + p["ADD_INSPECTION_REPORT"]["older"] * older \
             + p["ADD_INSPECTION_REPORT"]["age_week"] * week + p["ADD_INSPECTION_REPORT"]["leads_z"] * z
-        do_i = active & ~s["has_inspection_report"] & (u[:, 2] < _sigmoid(logit_i))
+        do_i = active & free["ADD_INSPECTION_REPORT"] & ~s["has_inspection_report"] & (u[:, 2] < _sigmoid(logit_i))
         sched = np.isin(week, W.SCHEDULED_DROP_WEEKS) & (u[:, 3] < dl["scheduled_drop_prob"].to_numpy())
         react = u[:, 3] > 1 - _sigmoid(p["PRICE_DROP_REACTIVE"]["intercept"] + p["PRICE_DROP_REACTIVE"]["age_week"] * week
                                        + p["PRICE_DROP_REACTIVE"]["leads_z"] * z)
         do_p = active & (sched | react)
+        # Decided today; carried out today (delay 0) or on a later day (pending).
+        delay = np.floor(world.draws["action_delay_u"][idx, week - 1] * (W.ACTION_DELAY_MAX_DAYS + 1)).astype(int)
+        now = {}
+        for j, (a, m) in enumerate((("RESHOOT_PHOTOS", do_r), ("COMPLETE_SPECS", do_s), ("ADD_INSPECTION_REPORT", do_i))):
+            later = m & (delay[:, j] > 0)
+            pending[a][later] = k + delay[later, j]
+            now[a] = m & ~later
+        reshot |= do_r                                            # decided: never re-decided
+        do_r, do_s, do_i = now["RESHOOT_PHOTOS"], now["COMPLETE_SPECS"], now["ADD_INSPECTION_REPORT"]
         apply_action(s, "RESHOOT_PHOTOS", do_r, skill=dl["merch_skill"].to_numpy(),
                      noise=world.draws["reshoot_quality_noise"][idx])
-        reshot |= do_r
         apply_action(s, "COMPLETE_SPECS", do_s)
         apply_action(s, "ADD_INSPECTION_REPORT", do_i)
         size = dl["drop_size_mean"].to_numpy() * (0.6 + 0.8 * world.draws["drop_size_u"][idx, week - 1])

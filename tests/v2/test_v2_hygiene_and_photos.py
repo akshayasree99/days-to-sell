@@ -125,7 +125,7 @@ def test_v2_console_runs_without_exceptions(tmp_path, monkeypatch):
                       "RESHOOT_PHOTOS_whatif_uplift": [0.12, None], "RESHOOT_PHOTOS_effect_point": [0.10, None],
                       "RESHOOT_PHOTOS_effect_lcb": [0.06, None], "RESHOOT_PHOTOS_qualifies": [True, False],
                       "input_review_flags": ["", ""],
-                      "explanation": [json.dumps({"n_peers": 5, "tier": "T1_model_trim", "reliability": "HIGH",
+                      "explanation": [json.dumps({"n_peers": 5, "tier": "T1_make_model_trim", "reliability": "HIGH",
                                                   "narrative": "text", "group_days": {"photo": 6.0, "price": 1.0}}), None]})
     path = tmp_path / "decisions.parquet"
     d.to_parquet(path)

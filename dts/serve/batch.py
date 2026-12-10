@@ -9,6 +9,13 @@
     # throughput benchmark (writes models/v2/serving_benchmark.json)
     python -m dts.serve.batch benchmark --units 100000
 
+    # dealer task-queue export (one task per queued fix / manager review; idempotent ids)
+    python -m dts.serve.batch tasks --input decisions.parquet --output tasks.jsonl
+
+    # photo fields for historical listings, with the same scorer serving uses
+    # (manifest columns: vehicle_id, dealer_id, state_date, photo_path)
+    python -m dts.serve.batch photo-backfill --input photo_manifest.csv --output photo_fields.parquet
+
 Decisions written by the batch job are *proposals*: ``action_allowed`` is
 False on every row until a dealer workflow (Tekion task queue) records an
 assignee, mirroring F1's rule that an offline file is never an execution list.
@@ -113,9 +120,86 @@ def benchmark(units: int, as_of: str, explain_units: int = 2000) -> dict:
     return out
 
 
+TASK_ROLE = {"RESHOOT_PHOTOS": "merchandiser", "COMPLETE_SPECS": "merchandiser",
+             "ADD_INSPECTION_REPORT": "service_advisor"}
+REVIEW_ROLE = {"REVIEW_PRICE": "used_car_manager", "REVIEW_OTHER": "used_car_manager", "REVIEW_INPUT": "data_owner"}
+TASK_SCHEMA_VERSION = "dts-task-1"
+
+
+def export_tasks(decisions: pd.DataFrame, due_days: int = 7) -> list[dict]:
+    """Decisions -> task objects for the dealer task queue.
+
+    One task per queued fix (``QUEUE_FIX``) and one manager/data review per
+    ``REVIEW_*`` decision. ``task_id`` is a hash of the decision id and the task,
+    so re-sending the same nightly file never creates duplicates. HOLDOUT and
+    MONITOR rows produce no task (the holdout must stay untouched).
+    """
+    import hashlib
+
+    out = []
+    for r in decisions.to_dict("records"):
+        dec = r["decision"]
+        as_of = pd.Timestamp(r.get("as_of") or r.get("_as_of"))
+        due = str((as_of + pd.Timedelta(days=due_days)).date())
+        base = {"schema": TASK_SCHEMA_VERSION, "decision_id": r["decision_id"], "vehicle_id": r["vehicle_id"],
+                "dealer_id": r["dealer_id"], "created_for": str(as_of.date()), "due_date": due,
+                "risk_tier": r.get("risk_tier"), "p_no_sale_30d": r.get("p_no_sale_30d"),
+                "why": (json.loads(r["explanation"]).get("narrative") if isinstance(r.get("explanation"), str)
+                        else (r.get("explanation") or {}).get("narrative") if isinstance(r.get("explanation"), dict) else None),
+                "action_allowed_after_assignment": True}
+        if dec == "QUEUE_FIX":
+            for rank, t in enumerate([x for x in str(r.get("tasks") or "").split(";") if x], start=1):
+                out.append({**base, "task_id": hashlib.sha256(f"{r['decision_id']}|{t}".encode()).hexdigest()[:20],
+                            "type": t, "role": TASK_ROLE.get(t, "merchandiser"),
+                            "priority_rank": r.get("priority_rank"), "order_within_unit": rank,
+                            "expected_uplift_p_sale_30d": r.get(f"{t}_whatif_uplift"),
+                            "causal_lower_bound": r.get(f"{t}_effect_lcb")})
+        elif dec in REVIEW_ROLE:
+            out.append({**base, "task_id": hashlib.sha256(f"{r['decision_id']}|{dec}".encode()).hexdigest()[:20],
+                        "type": dec, "role": REVIEW_ROLE[dec], "reason": r.get("reason") or r.get("input_review_flags")})
+    return out
+
+
+def photo_backfill(manifest: pd.DataFrame, scorer=None) -> pd.DataFrame:
+    """Photo fields per (vehicle_id, state_date) from a manifest of photo files.
+
+    Uses the same audit as serving (``dts.serve.photo_intake.audit_photos``), so
+    the training history and live scoring measure photos identically. Also
+    flags photos reused across a dealer's *other* listings (stock photos).
+    """
+    from dts.explain.photos import dhash, hamming
+    from dts.serve.photo_intake import MAX_PHOTO_BYTES, audit_photos
+
+    need = {"vehicle_id", "dealer_id", "state_date", "photo_path"}
+    if not need <= set(manifest.columns):
+        raise SystemExit(f"manifest needs columns {sorted(need)}")
+    rows, hashes = [], {}
+    for (vid, dealer, day), g in manifest.groupby(["vehicle_id", "dealer_id", "state_date"], sort=True):
+        photos = []
+        for path in g["photo_path"]:
+            data = Path(path).read_bytes()
+            if len(data) <= MAX_PHOTO_BYTES:
+                photos.append(data)
+        a = audit_photos(photos, scorer)
+        hs = [dhash(p) for p in photos]
+        hashes.setdefault(dealer, []).append((vid, hs))
+        rows.append({"vehicle_id": vid, "dealer_id": dealer, "state_date": str(pd.Timestamp(day).date()),
+                     **{k: a[k] for k in ("photo_count", "photo_quality_score", "brightness", "photo_duplicate_share",
+                                          "photo_scorer")}})
+    out = pd.DataFrame(rows)
+    shared = {}
+    for dealer, items in hashes.items():
+        for vid, hs in items:
+            others = [h for v2, hs2 in items if v2 != vid for h in hs2]
+            n = sum(any(hamming(h, o) <= 6 for o in others) for h in hs)
+            shared[(dealer, vid)] = n / len(hs) if hs else 0.0
+    out["cross_listing_duplicate_share"] = [round(shared.get((d, v), 0.0), 4) for d, v in zip(out["dealer_id"], out["vehicle_id"])]
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Days-to-Sell batch scoring")
-    ap.add_argument("mode", choices=["score", "demo", "benchmark"])
+    ap.add_argument("mode", choices=["score", "demo", "benchmark", "tasks", "photo-backfill"])
     ap.add_argument("--input", type=Path)
     ap.add_argument("--output", type=Path, default=PROJECT_ROOT / "data" / "v2" / "demo_decisions.parquet")
     ap.add_argument("--as-of", default="2026-01-01")
@@ -125,6 +209,22 @@ def main() -> None:
     a = ap.parse_args()
     if a.mode == "benchmark":
         print(json.dumps(benchmark(a.units, a.as_of), indent=2))
+        return
+    if a.mode == "tasks":
+        d = pd.read_parquet(a.input) if a.input.suffix == ".parquet" else pd.read_csv(a.input)
+        if "as_of" not in d:
+            meta = json.loads(a.input.with_suffix(".meta.json").read_text())
+            d["as_of"] = meta["as_of"]
+        tasks = export_tasks(d)
+        a.output.parent.mkdir(parents=True, exist_ok=True)
+        a.output.write_text("".join(json.dumps(t, default=float) + "\n" for t in tasks))
+        print(f"wrote {len(tasks)} tasks -> {a.output}")
+        return
+    if a.mode == "photo-backfill":
+        m = pd.read_parquet(a.input) if a.input.suffix == ".parquet" else pd.read_csv(a.input)
+        out = photo_backfill(m)
+        out.to_parquet(a.output, index=False)
+        print(f"wrote photo fields for {len(out)} listing states -> {a.output}")
         return
     recs = _read(a.input) if a.mode == "score" else demo_records(a.as_of)
     _write(_score_chunked(Scorer(load_bundle()), recs, a.as_of, a.cycle_id, a.explain), a.output)

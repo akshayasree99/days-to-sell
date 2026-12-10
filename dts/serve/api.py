@@ -10,6 +10,10 @@ Endpoints
                            "explain"?: bool, "records": [...]}
     POST /v1/outcomes      auth; {"schema_version": "2", "outcomes": [{"decision_id", "vehicle_id",
                            "outcome": "SOLD_RETAIL"|"WHOLESALED", "date": "YYYY-MM-DD"}]}
+    POST /v1/photo-audit   auth; {"schema_version": "2", "listings": [{"vehicle_id", "photos": [base64, ...]}]}
+                           -> photo_count, photo_quality_score, brightness, photo_duplicate_share per listing,
+                           measured with the bundle's pinned scorer. /v1/score records may also carry
+                           "photos" instead of the photo fields.
 
 Start-up fails closed: no API keys, keys shorter than 24 characters, the public
 test signing key (unless ``DTS_ALLOW_TEST_SIGNING_KEY=1``), or a bundle whose
@@ -38,12 +42,14 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from dts.serve import bundle as B
+from dts.serve.photo_intake import PhotoError, audit_listing_b64
 from dts.serve.service import SCHEMA_VERSION, InputError, Scorer
 from dts.serve.store import DecisionStore
 
 LOG = logging.getLogger("dts.api")
 MAX_BODY_BYTES = 64 * 1024 * 1024
 MIN_API_KEY = 24
+MAX_AUDIT_LISTINGS = 50
 OUTCOMES = ("SOLD_RETAIL", "WHOLESALED")
 
 
@@ -171,6 +177,40 @@ async def outcomes(request: Request) -> JSONResponse:
     return JSONResponse({"accepted": len(rows), "rejected_indices": rejected})
 
 
+async def photo_audit(request: Request) -> JSONResponse:
+    if not _authorized(request):
+        return JSONResponse({"error": "unauthorized"}, 401)
+    try:
+        body = await _json(request)
+        if not isinstance(body, dict) or body.get("schema_version") != SCHEMA_VERSION:
+            raise InputError(f"schema_version must be '{SCHEMA_VERSION}'")
+        listings = body.get("listings")
+        if not isinstance(listings, list) or not 0 < len(listings) <= MAX_AUDIT_LISTINGS:
+            raise InputError(f"listings must be a list of 1-{MAX_AUDIT_LISTINGS} items")
+        scorer = request.app.state.scorer.bundle.get("photo_scorer")
+
+        def run() -> tuple[list, list]:
+            results, rejected = [], []
+            for i, item in enumerate(listings):
+                vid = item.get("vehicle_id") if isinstance(item, dict) else None
+                if not isinstance(vid, str) or not 0 < len(vid) <= 64:
+                    rejected.append({"index": i, "error": "vehicle_id required"})
+                    continue
+                try:
+                    results.append({"vehicle_id": vid, **audit_listing_b64(item.get("photos"), scorer)})
+                except PhotoError as exc:
+                    rejected.append({"index": i, "error": str(exc)})
+            return results, rejected
+
+        results, rejected = await run_in_threadpool(run)
+    except InputError as exc:
+        return JSONResponse({"error": str(exc)}, 422)
+    except Exception as exc:  # noqa: BLE001
+        LOG.error("photo_audit_failed type=%s", type(exc).__name__)
+        return JSONResponse({"error": "internal error"}, 500)
+    return JSONResponse({"bundle_version": request.app.state.scorer.version, "listings": results, "rejected": rejected})
+
+
 def create_app(version: str | None = None, data_dir: Path | None = None) -> Starlette:
     keys = _keys()
     if os.environ.get(B.SIGNING_KEY_ENV) == B.TEST_SIGNING_KEY and os.environ.get("DTS_ALLOW_TEST_SIGNING_KEY") != "1":
@@ -181,6 +221,7 @@ def create_app(version: str | None = None, data_dir: Path | None = None) -> Star
         Route("/v1/model-card", model_card, methods=["GET"]),
         Route("/v1/score", score, methods=["POST"]),
         Route("/v1/outcomes", outcomes, methods=["POST"]),
+        Route("/v1/photo-audit", photo_audit, methods=["POST"]),
     ])
     app.state.keys = keys
     app.state.scorer = scorer

@@ -83,10 +83,12 @@ legal advice.
 
 | Repo / method | Licence | Decision | Why |
 |---|---|---|---|
-| **Target-trial emulation** (Hernán & Robins 2016) | paper | **Implemented** (`dts/fix/effects.py`) | Weekly sequential trials from the dealer's own action log. |
+| **Target-trial emulation** (Hernán & Robins 2016) with **treatment fixed at time zero** (Hernán, Sauer, Hernández-Díaz, Platt & Shrier, *J. Clin. Epidemiol.* 2016, on immortal time) | paper | **Implemented, v2.2** (`dts/fix/effects.py`, `design="daily"`) | Daily sequential trials; treated = the task was done that day. The v2.1 design ("task within 7 days") let cars that sold before their delayed task count as untreated. In a simulated world where tasks do nothing, it reported −0.03 to −0.04; the daily design reports ≈ 0. Untreated person-days are sampled at a known rate and inverse-weighted (propensity fitted with the weights; overlap judged on the sample scale). |
+| Clone–censor–weighting (Maringe et al., *Int. J. Epidemiol.* 2020) | paper | Considered | Also removes immortal time and keeps a 7-day grace period. It needs a time-varying censoring model and does not give the doubly robust per-group (GATES) bounds the gate relies on, so the daily design was preferred. |
 | **Cross-fitted AIPW / DML** (Robins et al. 1994; Chernozhukov et al. 2018) | papers | **Implemented** | Doubly robust; recovered true effects (or erred on the safe side) on synthetic truth. |
 | **DR-learner CATE** (Kennedy 2023) + **GATES/BLP** (Chernozhukov, Demirer, Duflo & Fernández-Val, *Econometrica* 2025) | papers | **Implemented** | Honest per-quartile effects with confidence bounds, and a heterogeneity test. |
 | E-value (VanderWeele & Ding 2017); permutation placebo | papers | **Implemented** | Refutation; the placebo is a promotion gate per task. |
+| **Truth-checked explanations** (exact group Shapley on the simulator's true hazard, `dts/sim/explain_truth.py`) | in-house | **Implemented, v2.2** | Measures whether the model's "why" matches the real cause: top-driver agreement and rank correlation, by reliability label. |
 | EconML (`CausalForestDML`, `DRLearner`) | MIT | Reference (same estimators) | Not adopted, to keep the serving image small and auditable. A drop-in path if Tekion prefers a maintained library. |
 | DoWhy | MIT | Reference | The refutation ideas (placebo, sensitivity) were adopted. |
 | DiCE | MIT | Rejected | It searches feature edits on a *predictive* model, which is the v1 failure mode (the v1 replica queued nothing on realistic data). v2 recommends tasks. |

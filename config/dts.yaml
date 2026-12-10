@@ -96,6 +96,11 @@ fix:
   price_led_threshold: 0.03      # price_position above +3% with no qualifying non-price fix -> price review
   outcome_window_days: 30
   max_trial_week: 10
+  # Target trials: one per car per day, treatment = task carried out that day (no immortal
+  # time); untreated person-days sampled at this rate and inverse-weighted. "weekly_window"
+  # is the v2.1 design, kept only to measure its bias.
+  trial_design: daily
+  control_sample_rate: 0.08
   actions:
     RESHOOT_PHOTOS:
       cost_usd: {value: 120, assumption: "Photographer time ~1.5h plus re-upload."}

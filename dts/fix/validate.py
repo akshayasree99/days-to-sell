@@ -33,7 +33,7 @@ from dts.detect.models import ALL_MODELS, snapshot_rows
 from dts.detect.stall import risk_signals
 from dts.features import build_training, inventory_state
 from dts.fix.actions import TASKS, applicable, overrides
-from dts.fix.effects import build_trials, fit_effect_model
+from dts.fix.effects import build_trials, fit_effect_model, trial_kwargs
 from dts.fix.policy import structural_what_if, task_qualifies
 from dts.sim.oracle import Oracle
 
@@ -96,15 +96,16 @@ def run(cfg=None, tables=None, as_of: str = "2025-10-31", oracle: Oracle | None 
     ev = tables["listing_events"]
     reshot = set(ev[(ev["event_type"] == "PHOTOS_UPDATED") & (ev["event_date"] < c)]["vehicle_id"])
     oracle = oracle or Oracle(cfg)
-    frames = []
+    frames, estimates = [], {}
     for task in TASKS:
         app = applicable(units, task, units["vehicle_id"].isin(reshot).to_numpy())
         u = units[app].reset_index(drop=True)
         if u.empty:
             continue
-        model = fit_effect_model(build_trials(tables, ctx, task, max_week=int(cfg.get("fix", "max_trial_week")),
-                                              window_days=int(cfg.get("fix", "outcome_window_days"))),
+        model = fit_effect_model(build_trials(tables, ctx, task, **trial_kwargs(cfg)),
                                  ctx.categories, task, placebo_reps=0)
+        estimates[task] = {"ate": model.ate, "naive_difference": model.diagnostics["naive_difference"],
+                           "n_treated": model.diagnostics["n_treated"]}
         sc = model.score(u)
         cost = cfg.action_cost(task)
         true = oracle.effect(u, c, task)
@@ -144,10 +145,26 @@ def run(cfg=None, tables=None, as_of: str = "2025-10-31", oracle: Oracle | None 
         "roi_on_whatif": int(((miss["whatif_effect"] >= min_lcb) & (value * miss["whatif_effect"] < miss["cost"])).sum()),
         "causal_lcb_not_positive": int((miss["v2_effect_lcb"] <= 0).sum()),
     }
+    report["effect_estimates"] = estimates
+    report["trial_design"] = trial_kwargs(cfg)
+    report["explanation_accuracy"] = explanation_accuracy(cfg, tables, pp, structural, units, c, oracle.world)
+    print("explanation_accuracy", {k: v for k, v in report["explanation_accuracy"].items() if not isinstance(v, dict)})
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2, default=float) + "\n")
     df.to_parquet(out_path.with_suffix(".pairs.parquet"), index=False)
     return report
+
+
+def explanation_accuracy(cfg, tables, pp, structural, units, as_of, world, max_units: int = 400) -> dict:
+    """Per-car explanations vs the simulator's true group attribution (``dts.sim.explain_truth``)."""
+    from dts.explain.contrast import explain_units, peer_pool, select_peers
+    from dts.sim.explain_truth import compare
+
+    pool = peer_pool(tables, pp, as_of, int(cfg.get("explain", "peer_lookback_days")))
+    u = units.sample(min(len(units), max_units), random_state=0).reset_index(drop=True)
+    peers = select_peers(u, pool, int(cfg.get("explain", "n_peers")), int(cfg.get("explain", "min_peers")))
+    exp = explain_units(u, pool, peers, structural, horizon=int(cfg.get("detect", "rmst_horizon_days")))
+    return compare(u, pool, peers, exp, world)
 
 
 def run_second_world(seed: int = 11) -> dict:

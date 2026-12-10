@@ -1,22 +1,22 @@
 {
   "units": 100000,
-  "score_seconds": 88.6,
-  "units_per_second": 1128.0,
+  "score_seconds": 102.4,
+  "units_per_second": 977.0,
   "explain_batch_units": 2000,
-  "explain_batch_flagged": 626,
-  "explain_batch_seconds": 27.3,
-  "peak_rss_gb": 1.58,
+  "explain_batch_flagged": 672,
+  "explain_batch_seconds": 96.5,
+  "peak_rss_gb": 2.22,
   "host": {
     "machine": "arm64",
     "system": "Darwin",
     "python": "3.11.18"
   },
   "decision_mix": {
-    "MONITOR": 68029,
-    "QUEUE_FIX": 17605,
-    "REVIEW_OTHER": 5733,
-    "REVIEW_PRICE": 3481,
-    "REVIEW_INPUT": 3159,
-    "HOLDOUT_NO_ACTION": 1993
+    "MONITOR": 67744,
+    "QUEUE_FIX": 17633,
+    "REVIEW_OTHER": 5989,
+    "REVIEW_PRICE": 3641,
+    "REVIEW_INPUT": 2992,
+    "HOLDOUT_NO_ACTION": 2001
   }
 }

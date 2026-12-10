@@ -1,4 +1,4 @@
-# Tekion 3WH Retention Engine
+# Days-to-Sell Anomaly Explainer (F3)
 
 > **v2 (production track) lives in `dts/`.** It is a rebuilt Days-to-Sell service:
 > a competing-risk landmark survival GBM (retail sale vs wholesale) with

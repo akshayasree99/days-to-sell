@@ -2,29 +2,29 @@
   "origins": [
     {
       "origin": "2025-05-31",
-      "n": 1433,
-      "with_hidden_demand": 0.6249,
-      "observable_only": 0.5963
+      "n": 1452,
+      "with_hidden_demand": 0.6303,
+      "observable_only": 0.6013
     },
     {
       "origin": "2025-07-31",
-      "n": 1336,
-      "with_hidden_demand": 0.6356,
-      "observable_only": 0.6038
+      "n": 1357,
+      "with_hidden_demand": 0.6384,
+      "observable_only": 0.6084
     },
     {
       "origin": "2025-09-30",
-      "n": 1444,
-      "with_hidden_demand": 0.6305,
-      "observable_only": 0.5928
+      "n": 1460,
+      "with_hidden_demand": 0.6281,
+      "observable_only": 0.5911
     },
     {
       "origin": "2025-10-31",
-      "n": 1472,
-      "with_hidden_demand": 0.6463,
-      "observable_only": 0.6066
+      "n": 1486,
+      "with_hidden_demand": 0.645,
+      "observable_only": 0.6037
     }
   ],
-  "mean_with_hidden_demand": 0.6343,
-  "mean_observable_only": 0.5999
+  "mean_with_hidden_demand": 0.6354,
+  "mean_observable_only": 0.6011
 }

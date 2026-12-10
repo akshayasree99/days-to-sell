@@ -63,7 +63,22 @@ python -m dts.serve.batch score --input inventory_YYYYMMDD.parquet --as-of YYYY-
 ```
 
 Every batch row has `action_allowed = False`. The file is a proposal list.
-Tasks are assigned through the dealer task queue, which records the assignee.
+Tasks are assigned through the dealer task queue, which records the assignee:
+
+```bash
+python -m dts.serve.batch tasks --input decisions.parquet --output tasks.jsonl   # dts-task-1, idempotent task_id
+```
+
+### Photos
+
+```bash
+# live: POST /v1/photo-audit, or put "photos": [base64, ...] in a /v1/score record
+# history (same scorer as serving; manifest: vehicle_id, dealer_id, state_date, photo_path)
+python -m dts.serve.batch photo-backfill --input photo_manifest.csv --output photo_fields.parquet
+```
+
+Limits: 60 photos per listing, 8 MB and 40 megapixels per photo, 50 listings
+per audit call. Rejected photos reject only their own record.
 
 ## 3. Decisions and what people do with them
 
@@ -107,7 +122,14 @@ python -m dts.serve.batch demo --as-of 2026-01-01 --explain     # or point DTS_C
 streamlit run app_v2/console.py
 ```
 
-The console is read-only and shows the action queue, unit detail (signals, task evidence, explanation) and model health (gates, backtest, Fix validation, stress worlds). It never loads a bundle.
+The console shows:
+
+- the action queue;
+- unit detail: signals, task evidence and explanation;
+- model health: gates, backtest, Fix validation, explanation accuracy and stress worlds;
+- **Live scoring:** upload inventory and score it through the API. Set `DTS_CONSOLE_API_URL` and `DTS_CONSOLE_API_KEY` to enable it.
+
+The console never loads a bundle.
 
 ## 6. Retrain and roll back
 
@@ -117,6 +139,9 @@ The console is read-only and shows the action queue, unit detail (signals, task 
 ## 7. Onboarding a real dealer group (first time)
 
 1. Map the DMS/CRM extract to the five tables. Merge relistings within 7 days.
+   - If the source keeps only current listing state, archive a daily end-of-day snapshot and rebuild events with `dts.adapters.events_from_snapshots`. Daily snapshots reproduce events exactly. Weekly snapshots cost accuracy: see the `weekly_snapshots` stress world.
+   - If there is no market feed, use `dts.adapters.market_supply_from_inventory` and check what it costs in the `no_market_feed` stress world before relying on it.
+   - Backfill photo fields for history with `photo-backfill`, so training and serving use the same scorer.
 2. Run `python -m dts.pipeline backtest` and read `models/v2/backtest.json`. The gates in `config/dts.yaml` were set on synthetic data and must be re-set with Tekion risk.
 3. Replace every `assumption` value in `config/dts.yaml` with dealer numbers: task costs, value of a 30-day sale, aged limit, thresholds, and `max_queue_share_per_dealer` from the team's weekly capacity.
 4. Run a 6–8 week **shadow period**: produce decisions, do not act on them, and compare forecasts with outcomes.

@@ -161,6 +161,12 @@ POLICY = {
     "PRICE_DROP_REACTIVE": {"intercept": -3.2, "age_week": 0.18, "leads_z": -0.6},
 }
 SCHEDULED_DROP_WEEKS = (3, 6, 9)
+# Dealers decide on tasks at a weekly review but carry them out 0..N days later
+# (a photographer has to be booked, an inspection scheduled). A car can sell
+# before its task is done. This is what makes immortal-time bias possible in
+# an effect estimator, so the testbed must include it (v2.2). Price changes
+# stay immediate.
+ACTION_DELAY_MAX_DAYS = 6
 # Stress scenario only (0 in the base world): dealers also act on the vehicle's
 # *unobserved* frailty, i.e. on demand signals not in the data (showroom visits,
 # phone calls). This breaks the no-unmeasured-confounding assumption of the

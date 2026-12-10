@@ -3,56 +3,57 @@
     "scenario": "confirmatory_seed2027",
     "seed": 2027,
     "world_overrides": {},
+    "transform": null,
     "data": {
       "vehicles": 17442,
-      "observed_retail_sales": 13405,
-      "observed_wholesale": 2669,
-      "on_lot_at_snapshot": 1368,
+      "observed_retail_sales": 13320,
+      "observed_wholesale": 2740,
+      "on_lot_at_snapshot": 1382,
       "median_days_retail_sold": 35.0,
-      "latent_retail_share": 0.8214654282765738,
+      "latent_retail_share": 0.816878798302947,
       "events_by_type": {
-        "PRICE_CHANGE": 20216,
+        "PRICE_CHANGE": 20455,
         "LISTED": 17442,
-        "SOLD_RETAIL": 13405,
-        "SPECS_UPDATED": 7002,
-        "PHOTOS_UPDATED": 7001,
-        "INSPECTION_ADDED": 3525,
-        "WHOLESALED": 2669
+        "SOLD_RETAIL": 13320,
+        "PHOTOS_UPDATED": 6637,
+        "SPECS_UPDATED": 6617,
+        "INSPECTION_ADDED": 3334,
+        "WHOLESALED": 2740
       }
     },
     "detect": {
-      "uno_c_tau60": 0.6228,
-      "ibs_1_60": 0.1754,
-      "calibration_mae_30d": 0.033,
-      "stall_brier": 0.223,
-      "stall_calibration_mae": 0.0246,
-      "stall_precision": 0.746,
-      "stall_recall": 0.3106,
+      "uno_c_tau60": 0.6264,
+      "ibs_1_60": 0.1748,
+      "calibration_mae_30d": 0.0318,
+      "stall_brier": 0.224,
+      "stall_calibration_mae": 0.028,
+      "stall_precision": 0.7509,
+      "stall_recall": 0.3214,
       "coverage_80": 0.7945
     },
     "detect_km": {
-      "uno_c_tau60": 0.5611,
-      "ibs_1_60": 0.1872,
-      "stall_brier": 0.2561
+      "uno_c_tau60": 0.5658,
+      "ibs_1_60": 0.1867,
+      "stall_brier": 0.2553
     },
     "fix": {
       "v2_hybrid": {
-        "queued_tasks": 858,
-        "false_comfort_rate": 0.0396,
-        "net_value_usd": 95624.0,
-        "recall_of_worthwhile_tasks": 0.7588
+        "queued_tasks": 805,
+        "false_comfort_rate": 0.0236,
+        "net_value_usd": 91766.0,
+        "recall_of_worthwhile_tasks": 0.6876
       },
       "v2_causal": {
-        "queued_tasks": 770,
-        "false_comfort_rate": 0.1325,
-        "net_value_usd": 68576.0,
-        "recall_of_worthwhile_tasks": 0.5825
+        "queued_tasks": 568,
+        "false_comfort_rate": 0.1109,
+        "net_value_usd": 51962.0,
+        "recall_of_worthwhile_tasks": 0.4203
       },
       "predictive_whatif": {
-        "queued_tasks": 860,
-        "false_comfort_rate": 0.0395,
-        "net_value_usd": 95589.0,
-        "recall_of_worthwhile_tasks": 0.7598
+        "queued_tasks": 921,
+        "false_comfort_rate": 0.0337,
+        "net_value_usd": 101545.0,
+        "recall_of_worthwhile_tasks": 0.7834
       },
       "v1_replica": {
         "queued_tasks": 0,
@@ -61,25 +62,58 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "oracle": {
-        "queued_tasks": 1049,
+        "queued_tasks": 1085,
         "false_comfort_rate": 0.0,
-        "net_value_usd": 104567.0,
+        "net_value_usd": 110539.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     },
     "fix_share_of_oracle_value": {
-      "v2_hybrid": 0.914,
-      "v2_causal": 0.656,
-      "predictive_whatif": 0.914,
+      "v2_hybrid": 0.83,
+      "v2_causal": 0.47,
+      "predictive_whatif": 0.919,
       "v1_replica": 0.0,
       "oracle": 1.0
     },
     "true_ate": {
-      "RESHOOT_PHOTOS": 0.1366,
-      "COMPLETE_SPECS": 0.058,
-      "ADD_INSPECTION_REPORT": 0.0513
+      "RESHOOT_PHOTOS": 0.138,
+      "COMPLETE_SPECS": 0.0577,
+      "ADD_INSPECTION_REPORT": 0.0507
     },
-    "seconds": 242.2
+    "effect_estimates": {
+      "RESHOOT_PHOTOS": {
+        "effect": 0.1003,
+        "se": 0.0099,
+        "lcb90": 0.0876,
+        "e_value": 1.693
+      },
+      "COMPLETE_SPECS": {
+        "effect": 0.0491,
+        "se": 0.0079,
+        "lcb90": 0.0389,
+        "e_value": 1.341
+      },
+      "ADD_INSPECTION_REPORT": {
+        "effect": 0.0524,
+        "se": 0.0121,
+        "lcb90": 0.0369,
+        "e_value": 1.361
+      }
+    },
+    "effect_gate_enabled": {
+      "RESHOOT_PHOTOS": true,
+      "COMPLETE_SPECS": true,
+      "ADD_INSPECTION_REPORT": true
+    },
+    "explanation_accuracy": {
+      "n": 400,
+      "top1_agreement": 0.762,
+      "mean_spearman": 0.838,
+      "sign_agreement": 0.929,
+      "baseline_most_common_driver": 0.463,
+      "uniform_chance": 0.2
+    },
+    "seconds": 392.6
   },
   "hidden_confounding": {
     "scenario": "hidden_confounding",
@@ -87,56 +121,57 @@
     "world_overrides": {
       "POLICY_HIDDEN_FRAILTY": 0.8
     },
+    "transform": null,
     "data": {
       "vehicles": 17970,
-      "observed_retail_sales": 13062,
-      "observed_wholesale": 3390,
-      "on_lot_at_snapshot": 1518,
-      "median_days_retail_sold": 34.0,
-      "latent_retail_share": 0.780912632164719,
+      "observed_retail_sales": 12952,
+      "observed_wholesale": 3477,
+      "on_lot_at_snapshot": 1541,
+      "median_days_retail_sold": 35.0,
+      "latent_retail_share": 0.775180856983862,
       "events_by_type": {
-        "PRICE_CHANGE": 20987,
+        "PRICE_CHANGE": 21220,
         "LISTED": 17970,
-        "SOLD_RETAIL": 13062,
-        "PHOTOS_UPDATED": 8046,
-        "SPECS_UPDATED": 6568,
-        "INSPECTION_ADDED": 3713,
-        "WHOLESALED": 3390
+        "SOLD_RETAIL": 12952,
+        "PHOTOS_UPDATED": 7648,
+        "SPECS_UPDATED": 6209,
+        "INSPECTION_ADDED": 3528,
+        "WHOLESALED": 3477
       }
     },
     "detect": {
-      "uno_c_tau60": 0.6096,
-      "ibs_1_60": 0.1795,
-      "calibration_mae_30d": 0.0407,
-      "stall_brier": 0.2261,
-      "stall_calibration_mae": 0.0286,
-      "stall_precision": 0.726,
-      "stall_recall": 0.3729,
-      "coverage_80": 0.8011
+      "uno_c_tau60": 0.6133,
+      "ibs_1_60": 0.1794,
+      "calibration_mae_30d": 0.0337,
+      "stall_brier": 0.2257,
+      "stall_calibration_mae": 0.029,
+      "stall_precision": 0.7393,
+      "stall_recall": 0.3859,
+      "coverage_80": 0.8061
     },
     "detect_km": {
-      "uno_c_tau60": 0.5558,
-      "ibs_1_60": 0.1895,
-      "stall_brier": 0.2524
+      "uno_c_tau60": 0.5575,
+      "ibs_1_60": 0.1887,
+      "stall_brier": 0.2522
     },
     "fix": {
       "v2_hybrid": {
-        "queued_tasks": 1064,
-        "false_comfort_rate": 0.0695,
-        "net_value_usd": 93234.0,
-        "recall_of_worthwhile_tasks": 0.8179
+        "queued_tasks": 1139,
+        "false_comfort_rate": 0.0579,
+        "net_value_usd": 98900.0,
+        "recall_of_worthwhile_tasks": 0.813
       },
       "v2_causal": {
-        "queued_tasks": 662,
-        "false_comfort_rate": 0.1344,
-        "net_value_usd": 58230.0,
-        "recall_of_worthwhile_tasks": 0.4518
+        "queued_tasks": 1003,
+        "false_comfort_rate": 0.0997,
+        "net_value_usd": 68817.0,
+        "recall_of_worthwhile_tasks": 0.5914
       },
       "predictive_whatif": {
-        "queued_tasks": 1064,
-        "false_comfort_rate": 0.0695,
-        "net_value_usd": 93234.0,
-        "recall_of_worthwhile_tasks": 0.8179
+        "queued_tasks": 1139,
+        "false_comfort_rate": 0.0579,
+        "net_value_usd": 98900.0,
+        "recall_of_worthwhile_tasks": 0.813
       },
       "v1_replica": {
         "queued_tasks": 0,
@@ -145,25 +180,58 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "oracle": {
-        "queued_tasks": 1131,
+        "queued_tasks": 1214,
         "false_comfort_rate": 0.0,
-        "net_value_usd": 99222.0,
+        "net_value_usd": 107124.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     },
     "fix_share_of_oracle_value": {
-      "v2_hybrid": 0.94,
-      "v2_causal": 0.587,
-      "predictive_whatif": 0.94,
+      "v2_hybrid": 0.923,
+      "v2_causal": 0.642,
+      "predictive_whatif": 0.923,
       "v1_replica": 0.0,
       "oracle": 1.0
     },
     "true_ate": {
-      "RESHOOT_PHOTOS": 0.1145,
-      "COMPLETE_SPECS": 0.0564,
-      "ADD_INSPECTION_REPORT": 0.0512
+      "RESHOOT_PHOTOS": 0.1162,
+      "COMPLETE_SPECS": 0.0562,
+      "ADD_INSPECTION_REPORT": 0.0509
     },
-    "seconds": 190.0
+    "effect_estimates": {
+      "RESHOOT_PHOTOS": {
+        "effect": 0.1113,
+        "se": 0.0094,
+        "lcb90": 0.0992,
+        "e_value": 1.761
+      },
+      "COMPLETE_SPECS": {
+        "effect": 0.0601,
+        "se": 0.0085,
+        "lcb90": 0.0493,
+        "e_value": 1.491
+      },
+      "ADD_INSPECTION_REPORT": {
+        "effect": 0.0708,
+        "se": 0.0115,
+        "lcb90": 0.0561,
+        "e_value": 1.492
+      }
+    },
+    "effect_gate_enabled": {
+      "RESHOOT_PHOTOS": true,
+      "COMPLETE_SPECS": true,
+      "ADD_INSPECTION_REPORT": true
+    },
+    "explanation_accuracy": {
+      "n": 400,
+      "top1_agreement": 0.715,
+      "mean_spearman": 0.806,
+      "sign_agreement": 0.907,
+      "baseline_most_common_driver": 0.458,
+      "uniform_chance": 0.2
+    },
+    "seconds": 286.1
   },
   "weak_effects": {
     "scenario": "weak_effects",
@@ -176,44 +244,45 @@
       "INSPECTION_EFFECT_OLD": 0.16,
       "INSPECTION_EFFECT_NEW": 0.025
     },
+    "transform": null,
     "data": {
       "vehicles": 17970,
-      "observed_retail_sales": 12810,
-      "observed_wholesale": 3624,
-      "on_lot_at_snapshot": 1536,
+      "observed_retail_sales": 12750,
+      "observed_wholesale": 3678,
+      "on_lot_at_snapshot": 1542,
       "median_days_retail_sold": 34.0,
-      "latent_retail_share": 0.7646633277685031,
+      "latent_retail_share": 0.7612131329994435,
       "events_by_type": {
-        "PRICE_CHANGE": 21869,
+        "PRICE_CHANGE": 21980,
         "LISTED": 17970,
-        "SOLD_RETAIL": 12810,
-        "PHOTOS_UPDATED": 7683,
-        "SPECS_UPDATED": 6375,
-        "WHOLESALED": 3624,
-        "INSPECTION_ADDED": 3614
+        "SOLD_RETAIL": 12750,
+        "PHOTOS_UPDATED": 7241,
+        "SPECS_UPDATED": 5994,
+        "WHOLESALED": 3678,
+        "INSPECTION_ADDED": 3416
       }
     },
     "detect": {
-      "uno_c_tau60": 0.5964,
-      "ibs_1_60": 0.1837,
-      "calibration_mae_30d": 0.0349,
-      "stall_brier": 0.227,
-      "stall_calibration_mae": 0.0254,
-      "stall_precision": 0.74,
-      "stall_recall": 0.3821,
-      "coverage_80": 0.7946
+      "uno_c_tau60": 0.5989,
+      "ibs_1_60": 0.1827,
+      "calibration_mae_30d": 0.0321,
+      "stall_brier": 0.2255,
+      "stall_calibration_mae": 0.0233,
+      "stall_precision": 0.7389,
+      "stall_recall": 0.3989,
+      "coverage_80": 0.7973
     },
     "detect_km": {
-      "uno_c_tau60": 0.5447,
-      "ibs_1_60": 0.1917,
-      "stall_brier": 0.251
+      "uno_c_tau60": 0.5445,
+      "ibs_1_60": 0.1913,
+      "stall_brier": 0.2509
     },
     "fix": {
       "v2_hybrid": {
-        "queued_tasks": 367,
-        "false_comfort_rate": 0.1662,
-        "net_value_usd": 16539.0,
-        "recall_of_worthwhile_tasks": 0.4767
+        "queued_tasks": 372,
+        "false_comfort_rate": 0.1613,
+        "net_value_usd": 19750.0,
+        "recall_of_worthwhile_tasks": 0.5073
       },
       "v2_causal": {
         "queued_tasks": 0,
@@ -222,10 +291,10 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "predictive_whatif": {
-        "queued_tasks": 522,
-        "false_comfort_rate": 0.2011,
-        "net_value_usd": 23760.0,
-        "recall_of_worthwhile_tasks": 0.6841
+        "queued_tasks": 453,
+        "false_comfort_rate": 0.181,
+        "net_value_usd": 23988.0,
+        "recall_of_worthwhile_tasks": 0.615
       },
       "v1_replica": {
         "queued_tasks": 0,
@@ -234,25 +303,58 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "oracle": {
-        "queued_tasks": 516,
+        "queued_tasks": 548,
         "false_comfort_rate": 0.0,
-        "net_value_usd": 30298.0,
+        "net_value_usd": 31942.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     },
     "fix_share_of_oracle_value": {
-      "v2_hybrid": 0.546,
+      "v2_hybrid": 0.618,
       "v2_causal": 0.0,
-      "predictive_whatif": 0.784,
+      "predictive_whatif": 0.751,
       "v1_replica": 0.0,
       "oracle": 1.0
     },
     "true_ate": {
-      "RESHOOT_PHOTOS": 0.0576,
-      "COMPLETE_SPECS": 0.03,
-      "ADD_INSPECTION_REPORT": 0.0267
+      "RESHOOT_PHOTOS": 0.0591,
+      "COMPLETE_SPECS": 0.0299,
+      "ADD_INSPECTION_REPORT": 0.0271
     },
-    "seconds": 265.5
+    "effect_estimates": {
+      "RESHOOT_PHOTOS": {
+        "effect": 0.0582,
+        "se": 0.0098,
+        "lcb90": 0.0457,
+        "e_value": 1.467
+      },
+      "COMPLETE_SPECS": {
+        "effect": 0.0228,
+        "se": 0.0086,
+        "lcb90": 0.0118,
+        "e_value": 1.203
+      },
+      "ADD_INSPECTION_REPORT": {
+        "effect": 0.0159,
+        "se": 0.0125,
+        "lcb90": -0.0001,
+        "e_value": 1.172
+      }
+    },
+    "effect_gate_enabled": {
+      "RESHOOT_PHOTOS": true,
+      "COMPLETE_SPECS": true,
+      "ADD_INSPECTION_REPORT": false
+    },
+    "explanation_accuracy": {
+      "n": 400,
+      "top1_agreement": 0.762,
+      "mean_spearman": 0.773,
+      "sign_agreement": 0.9,
+      "baseline_most_common_driver": 0.54,
+      "uniform_chance": 0.2
+    },
+    "seconds": 1542.1
   },
   "exponential_baseline": {
     "scenario": "exponential_baseline",
@@ -261,56 +363,57 @@
       "WEIBULL_SHAPE": 1.0,
       "WEIBULL_SCALE_DAYS": 70.0
     },
+    "transform": null,
     "data": {
       "vehicles": 17970,
-      "observed_retail_sales": 11824,
-      "observed_wholesale": 4582,
-      "on_lot_at_snapshot": 1564,
-      "median_days_retail_sold": 30.0,
-      "latent_retail_share": 0.7018363939899833,
+      "observed_retail_sales": 11711,
+      "observed_wholesale": 4679,
+      "on_lot_at_snapshot": 1580,
+      "median_days_retail_sold": 31.0,
+      "latent_retail_share": 0.6952698942682248,
       "events_by_type": {
-        "PRICE_CHANGE": 22643,
+        "PRICE_CHANGE": 22899,
         "LISTED": 17970,
-        "SOLD_RETAIL": 11824,
-        "PHOTOS_UPDATED": 8092,
-        "SPECS_UPDATED": 6619,
-        "WHOLESALED": 4582,
-        "INSPECTION_ADDED": 3827
+        "SOLD_RETAIL": 11711,
+        "PHOTOS_UPDATED": 7704,
+        "SPECS_UPDATED": 6286,
+        "WHOLESALED": 4679,
+        "INSPECTION_ADDED": 3656
       }
     },
     "detect": {
-      "uno_c_tau60": 0.5837,
-      "ibs_1_60": 0.1863,
-      "calibration_mae_30d": 0.0384,
-      "stall_brier": 0.213,
-      "stall_calibration_mae": 0.0179,
-      "stall_precision": 0.7472,
-      "stall_recall": 0.6213,
-      "coverage_80": 0.8018
+      "uno_c_tau60": 0.5895,
+      "ibs_1_60": 0.1852,
+      "calibration_mae_30d": 0.037,
+      "stall_brier": 0.2104,
+      "stall_calibration_mae": 0.0232,
+      "stall_precision": 0.742,
+      "stall_recall": 0.6353,
+      "coverage_80": 0.8055
     },
     "detect_km": {
-      "uno_c_tau60": 0.5242,
-      "ibs_1_60": 0.1942,
-      "stall_brier": 0.2307
+      "uno_c_tau60": 0.5291,
+      "ibs_1_60": 0.1932,
+      "stall_brier": 0.2286
     },
     "fix": {
       "v2_hybrid": {
-        "queued_tasks": 849,
-        "false_comfort_rate": 0.0306,
-        "net_value_usd": 82189.0,
-        "recall_of_worthwhile_tasks": 0.6394
+        "queued_tasks": 927,
+        "false_comfort_rate": 0.041,
+        "net_value_usd": 89173.0,
+        "recall_of_worthwhile_tasks": 0.6371
       },
       "v2_causal": {
-        "queued_tasks": 323,
-        "false_comfort_rate": 0.0836,
-        "net_value_usd": 19554.0,
-        "recall_of_worthwhile_tasks": 0.1774
+        "queued_tasks": 1037,
+        "false_comfort_rate": 0.1051,
+        "net_value_usd": 61156.0,
+        "recall_of_worthwhile_tasks": 0.5346
       },
       "predictive_whatif": {
-        "queued_tasks": 899,
-        "false_comfort_rate": 0.0323,
-        "net_value_usd": 86361.0,
-        "recall_of_worthwhile_tasks": 0.6782
+        "queued_tasks": 982,
+        "false_comfort_rate": 0.0458,
+        "net_value_usd": 93257.0,
+        "recall_of_worthwhile_tasks": 0.6744
       },
       "v1_replica": {
         "queued_tasks": 0,
@@ -319,25 +422,58 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "oracle": {
-        "queued_tasks": 1212,
+        "queued_tasks": 1287,
         "false_comfort_rate": 0.0,
-        "net_value_usd": 102333.0,
+        "net_value_usd": 111401.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     },
     "fix_share_of_oracle_value": {
-      "v2_hybrid": 0.803,
-      "v2_causal": 0.191,
-      "predictive_whatif": 0.844,
+      "v2_hybrid": 0.8,
+      "v2_causal": 0.549,
+      "predictive_whatif": 0.837,
       "v1_replica": 0.0,
       "oracle": 1.0
     },
     "true_ate": {
-      "RESHOOT_PHOTOS": 0.1056,
-      "COMPLETE_SPECS": 0.0535,
-      "ADD_INSPECTION_REPORT": 0.0471
+      "RESHOOT_PHOTOS": 0.1083,
+      "COMPLETE_SPECS": 0.053,
+      "ADD_INSPECTION_REPORT": 0.0467
     },
-    "seconds": 340.7
+    "effect_estimates": {
+      "RESHOOT_PHOTOS": {
+        "effect": 0.0975,
+        "se": 0.0096,
+        "lcb90": 0.0852,
+        "e_value": 1.806
+      },
+      "COMPLETE_SPECS": {
+        "effect": 0.0361,
+        "se": 0.0085,
+        "lcb90": 0.0252,
+        "e_value": 1.309
+      },
+      "ADD_INSPECTION_REPORT": {
+        "effect": 0.0426,
+        "se": 0.0118,
+        "lcb90": 0.0275,
+        "e_value": 1.37
+      }
+    },
+    "effect_gate_enabled": {
+      "RESHOOT_PHOTOS": true,
+      "COMPLETE_SPECS": true,
+      "ADD_INSPECTION_REPORT": true
+    },
+    "explanation_accuracy": {
+      "n": 400,
+      "top1_agreement": 0.693,
+      "mean_spearman": 0.81,
+      "sign_agreement": 0.905,
+      "baseline_most_common_driver": 0.48,
+      "uniform_chance": 0.2
+    },
+    "seconds": 255.7
   },
   "weak_lead_signal": {
     "scenario": "weak_lead_signal",
@@ -345,56 +481,57 @@
     "world_overrides": {
       "LEADS_SENSITIVITY": 0.3
     },
+    "transform": null,
     "data": {
       "vehicles": 17970,
-      "observed_retail_sales": 13002,
-      "observed_wholesale": 3430,
-      "on_lot_at_snapshot": 1538,
+      "observed_retail_sales": 12888,
+      "observed_wholesale": 3527,
+      "on_lot_at_snapshot": 1555,
       "median_days_retail_sold": 35.0,
-      "latent_retail_share": 0.7780745687256538,
+      "latent_retail_share": 0.7717863105175292,
       "events_by_type": {
-        "PRICE_CHANGE": 21294,
+        "PRICE_CHANGE": 21533,
         "LISTED": 17970,
-        "SOLD_RETAIL": 13002,
-        "PHOTOS_UPDATED": 7901,
-        "SPECS_UPDATED": 6511,
-        "INSPECTION_ADDED": 3649,
-        "WHOLESALED": 3430
+        "SOLD_RETAIL": 12888,
+        "PHOTOS_UPDATED": 7483,
+        "SPECS_UPDATED": 6151,
+        "WHOLESALED": 3527,
+        "INSPECTION_ADDED": 3463
       }
     },
     "detect": {
-      "uno_c_tau60": 0.6023,
-      "ibs_1_60": 0.1815,
-      "calibration_mae_30d": 0.0444,
-      "stall_brier": 0.2299,
-      "stall_calibration_mae": 0.0335,
-      "stall_precision": 0.7336,
-      "stall_recall": 0.34,
-      "coverage_80": 0.7954
+      "uno_c_tau60": 0.6013,
+      "ibs_1_60": 0.1816,
+      "calibration_mae_30d": 0.0467,
+      "stall_brier": 0.2293,
+      "stall_calibration_mae": 0.0316,
+      "stall_precision": 0.7374,
+      "stall_recall": 0.3618,
+      "coverage_80": 0.7987
     },
     "detect_km": {
-      "uno_c_tau60": 0.5621,
-      "ibs_1_60": 0.1885,
-      "stall_brier": 0.2525
+      "uno_c_tau60": 0.5633,
+      "ibs_1_60": 0.1879,
+      "stall_brier": 0.2521
     },
     "fix": {
       "v2_hybrid": {
-        "queued_tasks": 966,
-        "false_comfort_rate": 0.0352,
-        "net_value_usd": 100111.0,
-        "recall_of_worthwhile_tasks": 0.7475
+        "queued_tasks": 1071,
+        "false_comfort_rate": 0.043,
+        "net_value_usd": 106283.0,
+        "recall_of_worthwhile_tasks": 0.7535
       },
       "v2_causal": {
-        "queued_tasks": 497,
-        "false_comfort_rate": 0.1187,
-        "net_value_usd": 50907.0,
-        "recall_of_worthwhile_tasks": 0.344
+        "queued_tasks": 364,
+        "false_comfort_rate": 0.1209,
+        "net_value_usd": 30704.0,
+        "recall_of_worthwhile_tasks": 0.2245
       },
       "predictive_whatif": {
-        "queued_tasks": 966,
-        "false_comfort_rate": 0.0352,
-        "net_value_usd": 100111.0,
-        "recall_of_worthwhile_tasks": 0.7475
+        "queued_tasks": 1071,
+        "false_comfort_rate": 0.043,
+        "net_value_usd": 106283.0,
+        "recall_of_worthwhile_tasks": 0.7535
       },
       "v1_replica": {
         "queued_tasks": 0,
@@ -403,24 +540,413 @@
         "recall_of_worthwhile_tasks": 0.0
       },
       "oracle": {
-        "queued_tasks": 1192,
+        "queued_tasks": 1274,
         "false_comfort_rate": 0.0,
-        "net_value_usd": 109974.0,
+        "net_value_usd": 117376.0,
         "recall_of_worthwhile_tasks": 1.0
       }
     },
     "fix_share_of_oracle_value": {
-      "v2_hybrid": 0.91,
-      "v2_causal": 0.463,
-      "predictive_whatif": 0.91,
+      "v2_hybrid": 0.905,
+      "v2_causal": 0.262,
+      "predictive_whatif": 0.905,
       "v1_replica": 0.0,
       "oracle": 1.0
     },
     "true_ate": {
-      "RESHOOT_PHOTOS": 0.1186,
-      "COMPLETE_SPECS": 0.0586,
+      "RESHOOT_PHOTOS": 0.1202,
+      "COMPLETE_SPECS": 0.0578,
       "ADD_INSPECTION_REPORT": 0.0521
     },
-    "seconds": 296.9
+    "effect_estimates": {
+      "RESHOOT_PHOTOS": {
+        "effect": 0.094,
+        "se": 0.0095,
+        "lcb90": 0.0819,
+        "e_value": 1.691
+      },
+      "COMPLETE_SPECS": {
+        "effect": 0.0543,
+        "se": 0.0086,
+        "lcb90": 0.0433,
+        "e_value": 1.408
+      },
+      "ADD_INSPECTION_REPORT": {
+        "effect": 0.0452,
+        "se": 0.0118,
+        "lcb90": 0.0302,
+        "e_value": 1.348
+      }
+    },
+    "effect_gate_enabled": {
+      "RESHOOT_PHOTOS": true,
+      "COMPLETE_SPECS": true,
+      "ADD_INSPECTION_REPORT": true
+    },
+    "explanation_accuracy": {
+      "n": 400,
+      "top1_agreement": 0.76,
+      "mean_spearman": 0.813,
+      "sign_agreement": 0.916,
+      "baseline_most_common_driver": 0.415,
+      "uniform_chance": 0.2
+    },
+    "seconds": 316.9
+  },
+  "null_effects": {
+    "scenario": "null_effects",
+    "seed": 42,
+    "world_overrides": {
+      "QUALITY_STRENGTH": 0.0,
+      "ANGLE_EFFECT": 0.0,
+      "PHOTO_COUNT_EFFECT": 0.0,
+      "CLUTTER_EFFECT": 0.0,
+      "MISSING_SPEC_EFFECT": 0.0,
+      "INSPECTION_EFFECT_OLD": 0.0,
+      "INSPECTION_EFFECT_NEW": 0.0
+    },
+    "transform": null,
+    "data": {
+      "vehicles": 17970,
+      "observed_retail_sales": 12515,
+      "observed_wholesale": 3934,
+      "on_lot_at_snapshot": 1521,
+      "median_days_retail_sold": 32.0,
+      "latent_retail_share": 0.7440734557595994,
+      "events_by_type": {
+        "PRICE_CHANGE": 22162,
+        "LISTED": 17970,
+        "SOLD_RETAIL": 12515,
+        "PHOTOS_UPDATED": 6757,
+        "SPECS_UPDATED": 5778,
+        "WHOLESALED": 3934,
+        "INSPECTION_ADDED": 3258
+      }
+    },
+    "detect": {
+      "uno_c_tau60": 0.6018,
+      "ibs_1_60": 0.185,
+      "calibration_mae_30d": 0.0386,
+      "stall_brier": 0.2207,
+      "stall_calibration_mae": 0.0288,
+      "stall_precision": 0.753,
+      "stall_recall": 0.4542,
+      "coverage_80": 0.8052
+    },
+    "detect_km": {
+      "uno_c_tau60": 0.5298,
+      "ibs_1_60": 0.1958,
+      "stall_brier": 0.242
+    },
+    "fix": {
+      "v2_hybrid": {
+        "queued_tasks": 0,
+        "false_comfort_rate": null,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": null
+      },
+      "v2_causal": {
+        "queued_tasks": 0,
+        "false_comfort_rate": null,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": null
+      },
+      "predictive_whatif": {
+        "queued_tasks": 16,
+        "false_comfort_rate": 1.0,
+        "net_value_usd": -240.0,
+        "recall_of_worthwhile_tasks": null
+      },
+      "v1_replica": {
+        "queued_tasks": 0,
+        "false_comfort_rate": null,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": null
+      },
+      "oracle": {
+        "queued_tasks": 0,
+        "false_comfort_rate": null,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": null
+      }
+    },
+    "fix_share_of_oracle_value": {
+      "v2_hybrid": null,
+      "v2_causal": null,
+      "predictive_whatif": null,
+      "v1_replica": null,
+      "oracle": null
+    },
+    "true_ate": {
+      "RESHOOT_PHOTOS": -0.0103,
+      "COMPLETE_SPECS": 0.0,
+      "ADD_INSPECTION_REPORT": 0.0
+    },
+    "effect_estimates": {
+      "RESHOOT_PHOTOS": {
+        "effect": -0.0045,
+        "se": 0.01,
+        "lcb90": -0.0173,
+        "e_value": 1.215
+      },
+      "COMPLETE_SPECS": {
+        "effect": -0.0012,
+        "se": 0.0089,
+        "lcb90": -0.0126,
+        "e_value": 1.23
+      },
+      "ADD_INSPECTION_REPORT": {
+        "effect": 0.0085,
+        "se": 0.0129,
+        "lcb90": -0.008,
+        "e_value": 1.108
+      }
+    },
+    "effect_gate_enabled": {
+      "RESHOOT_PHOTOS": false,
+      "COMPLETE_SPECS": false,
+      "ADD_INSPECTION_REPORT": false
+    },
+    "explanation_accuracy": {
+      "n": 400,
+      "top1_agreement": 0.75,
+      "mean_spearman": 0.702,
+      "sign_agreement": 0.896,
+      "baseline_most_common_driver": 0.598,
+      "uniform_chance": 0.2
+    },
+    "seconds": 335.4
+  },
+  "no_market_feed": {
+    "scenario": "no_market_feed",
+    "seed": 42,
+    "world_overrides": {},
+    "transform": "own_inventory_supply",
+    "data": {
+      "vehicles": 17970,
+      "observed_retail_sales": 13025,
+      "observed_wholesale": 3407,
+      "on_lot_at_snapshot": 1538,
+      "median_days_retail_sold": 35.0,
+      "latent_retail_share": 0.7796327212020033,
+      "events_by_type": {
+        "PRICE_CHANGE": 22027,
+        "LISTED": 17970,
+        "SOLD_RETAIL": 13025,
+        "PHOTOS_UPDATED": 7667,
+        "SPECS_UPDATED": 6272,
+        "INSPECTION_ADDED": 3581,
+        "WHOLESALED": 3407
+      }
+    },
+    "detect": {
+      "uno_c_tau60": 0.6088,
+      "ibs_1_60": 0.1794,
+      "calibration_mae_30d": 0.037,
+      "stall_brier": 0.2286,
+      "stall_calibration_mae": 0.0257,
+      "stall_precision": 0.7207,
+      "stall_recall": 0.347,
+      "coverage_80": 0.8024
+    },
+    "detect_km": {
+      "uno_c_tau60": 0.5633,
+      "ibs_1_60": 0.1875,
+      "stall_brier": 0.2525
+    },
+    "fix": {
+      "v2_hybrid": {
+        "queued_tasks": 794,
+        "false_comfort_rate": 0.0239,
+        "net_value_usd": 83627.0,
+        "recall_of_worthwhile_tasks": 0.6058
+      },
+      "v2_causal": {
+        "queued_tasks": 438,
+        "false_comfort_rate": 0.1324,
+        "net_value_usd": 34249.0,
+        "recall_of_worthwhile_tasks": 0.2733
+      },
+      "predictive_whatif": {
+        "queued_tasks": 907,
+        "false_comfort_rate": 0.0287,
+        "net_value_usd": 93983.0,
+        "recall_of_worthwhile_tasks": 0.6942
+      },
+      "v1_replica": {
+        "queued_tasks": 0,
+        "false_comfort_rate": null,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": 0.0
+      },
+      "oracle": {
+        "queued_tasks": 1200,
+        "false_comfort_rate": 0.0,
+        "net_value_usd": 108496.0,
+        "recall_of_worthwhile_tasks": 1.0
+      }
+    },
+    "fix_share_of_oracle_value": {
+      "v2_hybrid": 0.771,
+      "v2_causal": 0.316,
+      "predictive_whatif": 0.866,
+      "v1_replica": 0.0,
+      "oracle": 1.0
+    },
+    "true_ate": {
+      "RESHOOT_PHOTOS": 0.118,
+      "COMPLETE_SPECS": 0.0572,
+      "ADD_INSPECTION_REPORT": 0.0506
+    },
+    "effect_estimates": {
+      "RESHOOT_PHOTOS": {
+        "effect": 0.1005,
+        "se": 0.0097,
+        "lcb90": 0.088,
+        "e_value": 1.696
+      },
+      "COMPLETE_SPECS": {
+        "effect": 0.0456,
+        "se": 0.0086,
+        "lcb90": 0.0345,
+        "e_value": 1.372
+      },
+      "ADD_INSPECTION_REPORT": {
+        "effect": 0.0388,
+        "se": 0.0117,
+        "lcb90": 0.0238,
+        "e_value": 1.326
+      }
+    },
+    "effect_gate_enabled": {
+      "RESHOOT_PHOTOS": true,
+      "COMPLETE_SPECS": true,
+      "ADD_INSPECTION_REPORT": true
+    },
+    "explanation_accuracy": {
+      "n": 400,
+      "top1_agreement": 0.713,
+      "mean_spearman": 0.813,
+      "sign_agreement": 0.907,
+      "baseline_most_common_driver": 0.502,
+      "uniform_chance": 0.2
+    },
+    "seconds": 334.9
+  },
+  "weekly_snapshots": {
+    "scenario": "weekly_snapshots",
+    "seed": 42,
+    "world_overrides": {},
+    "transform": "weekly_snapshots",
+    "data": {
+      "vehicles": 17970,
+      "observed_retail_sales": 13025,
+      "observed_wholesale": 3407,
+      "on_lot_at_snapshot": 1538,
+      "median_days_retail_sold": 35.0,
+      "latent_retail_share": 0.7796327212020033,
+      "events_by_type": {
+        "PRICE_CHANGE": 22027,
+        "LISTED": 17970,
+        "SOLD_RETAIL": 13025,
+        "PHOTOS_UPDATED": 7667,
+        "SPECS_UPDATED": 6272,
+        "INSPECTION_ADDED": 3581,
+        "WHOLESALED": 3407
+      }
+    },
+    "detect": {
+      "uno_c_tau60": 0.6091,
+      "ibs_1_60": 0.1794,
+      "calibration_mae_30d": 0.0369,
+      "stall_brier": 0.2282,
+      "stall_calibration_mae": 0.0245,
+      "stall_precision": 0.7312,
+      "stall_recall": 0.3517,
+      "coverage_80": 0.8012
+    },
+    "detect_km": {
+      "uno_c_tau60": 0.5633,
+      "ibs_1_60": 0.1875,
+      "stall_brier": 0.2525
+    },
+    "fix": {
+      "v2_hybrid": {
+        "queued_tasks": 703,
+        "false_comfort_rate": 0.0384,
+        "net_value_usd": 77916.0,
+        "recall_of_worthwhile_tasks": 0.5213
+      },
+      "v2_causal": {
+        "queued_tasks": 826,
+        "false_comfort_rate": 0.1513,
+        "net_value_usd": 57566.0,
+        "recall_of_worthwhile_tasks": 0.469
+      },
+      "predictive_whatif": {
+        "queued_tasks": 884,
+        "false_comfort_rate": 0.0385,
+        "net_value_usd": 94719.0,
+        "recall_of_worthwhile_tasks": 0.6613
+      },
+      "v1_replica": {
+        "queued_tasks": 0,
+        "false_comfort_rate": null,
+        "net_value_usd": 0.0,
+        "recall_of_worthwhile_tasks": 0.0
+      },
+      "oracle": {
+        "queued_tasks": 1243,
+        "false_comfort_rate": 0.0,
+        "net_value_usd": 111425.0,
+        "recall_of_worthwhile_tasks": 1.0
+      }
+    },
+    "fix_share_of_oracle_value": {
+      "v2_hybrid": 0.699,
+      "v2_causal": 0.517,
+      "predictive_whatif": 0.85,
+      "v1_replica": 0.0,
+      "oracle": 1.0
+    },
+    "true_ate": {
+      "RESHOOT_PHOTOS": 0.1182,
+      "COMPLETE_SPECS": 0.056,
+      "ADD_INSPECTION_REPORT": 0.0505
+    },
+    "effect_estimates": {
+      "RESHOOT_PHOTOS": {
+        "effect": 0.0982,
+        "se": 0.0078,
+        "lcb90": 0.0882,
+        "e_value": 1.678
+      },
+      "COMPLETE_SPECS": {
+        "effect": 0.0515,
+        "se": 0.007,
+        "lcb90": 0.0424,
+        "e_value": 1.366
+      },
+      "ADD_INSPECTION_REPORT": {
+        "effect": 0.0291,
+        "se": 0.0099,
+        "lcb90": 0.0165,
+        "e_value": 1.329
+      }
+    },
+    "effect_gate_enabled": {
+      "RESHOOT_PHOTOS": false,
+      "COMPLETE_SPECS": false,
+      "ADD_INSPECTION_REPORT": false
+    },
+    "explanation_accuracy": {
+      "n": 400,
+      "top1_agreement": 0.685,
+      "mean_spearman": 0.762,
+      "sign_agreement": 0.9,
+      "baseline_most_common_driver": 0.455,
+      "uniform_chance": 0.2
+    },
+    "seconds": 364.0
   }
 }

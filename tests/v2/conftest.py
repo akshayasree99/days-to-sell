@@ -2,7 +2,15 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import pytest
+
+# Make ``dts`` importable when these tests run from another checkout root (e.g. the Tekion suite).
+_V2_ROOT = str(Path(__file__).resolve().parents[2])
+if _V2_ROOT not in sys.path:
+    sys.path.insert(0, _V2_ROOT)
 
 from dts.config import CONFIG_PATH, load_config
 
@@ -57,3 +65,25 @@ def bundle_root(tmp_path_factory, cfg, world_tables):
 def signing_key(monkeypatch):
     monkeypatch.setenv("DTS_BUNDLE_SIGNING_KEY", TEST_KEY)
     return TEST_KEY
+
+
+@pytest.fixture(scope="session")
+def loaded_bundle(bundle_root):
+    from dts.serve import bundle as B
+
+    root, version = bundle_root
+    import os
+
+    os.environ["DTS_BUNDLE_SIGNING_KEY"] = TEST_KEY
+    return B.load_bundle(version, root)
+
+
+@pytest.fixture(scope="session")
+def world_records(loaded_bundle, world_tables):
+    import pandas as pd
+
+    from dts.features import inventory_state
+    from dts.serve.service import records_from_inventory
+
+    inv = inventory_state(world_tables, pd.Timestamp("2026-01-01"), loaded_bundle["context"])
+    return records_from_inventory(inv)

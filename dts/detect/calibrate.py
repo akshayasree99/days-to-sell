@@ -89,7 +89,7 @@ class HazardPowerRecalibrator:
 
         time, event = np.asarray(time, float), np.asarray(event, bool)
         gt, gs = censoring_survival(time, event)
-        cols, ys, ws, rows = [], [], [], []
+        ys, ws, rows = [], [], []
         for h in self.horizons:
             if h >= surv.shape[1]:
                 continue

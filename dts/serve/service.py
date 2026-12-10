@@ -9,8 +9,11 @@ contract (``REQUEST_FIELDS``). The service:
    dealer rate, calendar);
 3. forecasts the conditional survival curve with the landmark risk model and
    turns it into stall signals;
-4. for at-risk units, optionally explains them against quick-selling peers
-   and plans tasks with the causal effect models and the randomized holdout;
+4. plans tasks with the causal effect models and the randomized holdout, and
+   (optionally) explains every unit that is flagged, in the WATCH tier or has
+   a decision other than MONITOR against quick-selling peers;
+   records may carry ``photos`` (base64), which are audited with the bundle's
+   pinned photo scorer to fill the photo fields (``dts.serve.photo_intake``);
 5. checks the batch for drift against the bundle's reference sample.
 
 Inputs outside the training ranges, unknown categories or an unknown dealer
@@ -30,6 +33,7 @@ from dts.detect.stall import risk_signals
 from dts.explain.contrast import explain_units, narrative, select_peers
 from dts.features import _calendar
 from dts.fix.policy import apply_capacity, decision_id, plan
+from dts.serve.photo_intake import apply_to_records
 
 LOG = logging.getLogger("dts.service")
 SCHEMA_VERSION = "2"
@@ -63,11 +67,13 @@ def _check_id(v) -> bool:
     return isinstance(v, str) and 0 < len(v) <= ID_MAX and v.strip() == v and v.isprintable()
 
 
-def validate_records(records: list[dict], as_of: pd.Timestamp) -> tuple[pd.DataFrame, list[dict]]:
+def validate_records(records: list[dict], as_of: pd.Timestamp,
+                     extra_errors: dict[int, str] | None = None) -> tuple[pd.DataFrame, list[dict]]:
     """Return (clean frame, rejections). Rejection reasons name fields, never values."""
     good, rejected, seen = [], [], set()
+    extra_errors = extra_errors or {}
     for i, r in enumerate(records):
-        errs = []
+        errs = [f"photos: {extra_errors[i]}"] if i in extra_errors else []
         if not isinstance(r, dict):
             rejected.append({"index": i, "errors": ["record is not an object"]})
             continue
@@ -206,7 +212,8 @@ class Scorer:
         if len(records) > int(cfg.get("serving", "max_batch_rows")):
             raise InputError("too many records in one request")
         cycle = cycle_id or f"{as_of_ts.isocalendar().year}-W{as_of_ts.isocalendar().week:02d}"
-        df, rejected = validate_records(records, as_of_ts)
+        records, audits, photo_errors = apply_to_records(records, self.bundle.get("photo_scorer"))
+        df, rejected = validate_records(records, as_of_ts, photo_errors)
         if df.empty:
             return {"bundle_version": self.version, "as_of": str(as_of_ts.date()), "cycle_id": cycle,
                     "decisions": [], "rejected": rejected, "drift": {}, "seconds": round(time.time() - t0, 3)}
@@ -218,6 +225,10 @@ class Scorer:
         cap = None if cap is None or (isinstance(cap, dict) and cap.get("value") is None) \
             else float(cfg.get("fix", "max_queue_share_per_dealer"))
         out = apply_capacity(out, out["dealer_id"].to_numpy(), cap)
+        audit_by_vid = {records[i]["vehicle_id"]: a for i, a in audits.items()}
+        out["photo_source"] = np.where(out["vehicle_id"].isin(list(audit_by_vid)), "audit", "request")
+        out["photo_duplicate_share"] = out["vehicle_id"].map(
+            {k: a["photo_duplicate_share"] for k, a in audit_by_vid.items()})
         drift = self._drift(out)
         return {"bundle_version": self.version, "as_of": str(as_of_ts.date()), "cycle_id": cycle,
                 "decisions": out.drop(columns=[c for c in out.columns if c.startswith("_")]).to_dict("records"),
@@ -250,8 +261,13 @@ class Scorer:
             out["info_price_drop_effect_point"] = pdm["effect_point"].round(4).to_numpy()
             out["info_price_drop_effect_lcb"] = pdm["effect_lcb"].round(4).to_numpy()
         out["explanation"] = None
+        out["explanation_status"] = "NOT_REQUESTED" if not explain else "NOT_AT_RISK"
         if explain:
-            risk = np.flatnonzero(sig["stall_flag"].to_numpy())
+            # Every unit someone may act on gets an explanation: flagged stalls, the WATCH tier
+            # and any unit whose decision is not MONITOR (tasks, holdout, reviews).
+            need = (sig["stall_flag"].to_numpy() | sig["fix_eligible"].to_numpy()
+                    | (decisions["decision"].to_numpy() != "MONITOR"))
+            risk = np.flatnonzero(need)
             if len(risk):
                 units = st.iloc[risk].reset_index(drop=True)
                 pool = b["peer_pool"]
@@ -261,6 +277,7 @@ class Scorer:
                 for k, e in zip(risk, exp):
                     e["narrative"] = narrative(e)
                     out.at[k, "explanation"] = e
+                    out.at[k, "explanation_status"] = "EXPLAINED" if e.get("n_peers") else "NO_COMPARABLE_PEERS"
         for c in DRIFT_FEATURES:
             out[f"_{c}"] = st[c].to_numpy() if c in st else out.get(c)
         return out
